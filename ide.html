@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>思想道德与法治刷题室</title>
+<style>
+:root{color-scheme:light;--page:#f5f4ef;--white:#fff;--ink:#23243b;--muted:#666779;--line:#e5e3ec;--accent:#543ac1;--accent-dark:#432ca7;--lilac:#eee9ff;--green:#22664c;--mint:#e8f6ee;--red:#a42c45;--rose:#ffedf0;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.46}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8c72ef;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:#fffdf9;border-bottom:1px solid #e8e5eb}
+.top{max-width:1200px;margin:auto;min-height:73px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{display:grid;place-items:center;width:34px;height:34px;background:var(--accent);color:#fff;border-radius:9px;font-size:18px;font-family:"Songti SC",SimSun,serif}
+.nav,.row,.actions,.meta,.key,.paper-tabs,.legend{display:flex;align-items:center;gap:8px}
+.nav button,.paper-tabs button,.tool,.page-btn,.map button{background:transparent;border:1px solid transparent;border-radius:9px;font-weight:650}
+.nav button{padding:7px 12px;color:var(--muted)}
+.nav button[aria-pressed=true],.paper-tabs button[aria-pressed=true]{background:var(--lilac);color:var(--accent-dark)}
+.nav button:hover,.tool:hover,.page-btn:hover:not(:disabled){background:#f3efff;color:var(--accent-dark)}
+.shell{max-width:1200px;margin:auto;padding:28px 28px 34px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#272044;color:#fff;border-radius:var(--radius);padding:23px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border:1px solid #8270be55;border-radius:50%;width:425px;height:320px;right:115px;top:-110px;transform:rotate(-25deg)}
+.hero::after{right:72px;top:-99px;box-shadow:0 0 0 18px #8270be20,0 0 0 36px #8270be20,0 0 0 54px #8270be20}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3.1vw,37px);letter-spacing:.035em;line-height:1.32}
+.hero p{color:#dfd7f6;margin-top:7px;font-size:14px}
+.hero-count{display:flex;align-items:baseline;gap:8px;color:#eee7ff;white-space:nowrap}
+.hero-count strong{font:700 42px/1 Georgia,serif;color:#fff}
+.controls{padding:19px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.paper-tabs{flex-wrap:wrap}
+.paper-tabs button{padding:7px 12px}
+.paper-tabs button:hover{background:#eee9fa}
+select,.tool,.page-btn{padding:7px 11px;border:1px solid var(--line);background:#fff;border-radius:9px}
+.tool[aria-pressed=true]{border-color:#c6b9f7;background:var(--lilac);color:var(--accent-dark)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start;gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.question{padding:24px 27px}
+.qhead,.qfoot,.sidehead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meta{flex-wrap:wrap;color:var(--muted);font-size:13px}
+.type{display:inline-block;padding:3px 9px;border-radius:6px;background:var(--lilac);color:var(--accent-dark);font-weight:750}
+.stem{font-size:clamp(18px,2vw,23px);line-height:1.55;overflow-wrap:anywhere;margin:16px 0 5px}
+.hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+.options{display:grid;gap:8px}
+.option{width:100%;min-height:49px;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 11px;line-height:1.5}
+.option .letter{flex:none;width:30px;height:30px;border-radius:7px;background:#f2f1f7;display:grid;place-items:center;font-weight:750}
+.option:hover:not([aria-disabled=true]){border-color:#a28be8;background:#faf8ff}
+.option[aria-pressed=true],.option[aria-checked=true]{border-color:#9580df;background:#f5f0ff}
+.option[aria-pressed=true] .letter,.option[aria-checked=true] .letter{background:#e4d9ff;color:var(--accent-dark)}
+.option[aria-disabled=true]{cursor:default}
+.option.good{background:var(--mint);border-color:#a8d3bd;color:var(--green)}
+.option.bad{background:var(--rose);border-color:#e9aaba;color:var(--red)}
+.option.good .letter,.option.bad .letter{background:#ffffffbc;color:inherit}
+.feedback{display:flex;gap:8px 15px;align-items:baseline;flex-wrap:wrap;border-radius:9px;margin-top:12px;padding:8px 12px;background:var(--mint);color:var(--green)}
+.feedback.wrong{background:var(--rose);color:var(--red)}
+.qfoot{border-top:1px solid var(--line);margin-top:17px;padding-top:15px;flex-wrap:wrap}
+.primary{border:1px solid var(--accent);border-radius:9px;padding:8px 15px;background:var(--accent);color:white;font-weight:750}
+.primary:hover:not(:disabled){background:var(--accent-dark)}
+.side{padding:19px}
+.sidehead h2{font-size:16px}
+.sidehead span,.stats,.legend,.keyboard,.empty p,.summary p{color:var(--muted);font-size:13px}
+.bar{height:7px;margin:11px 0;border-radius:10px;background:#efedf5;overflow:hidden}
+.bar span{height:100%;display:block;background:var(--accent);border-radius:inherit}
+.stats{display:flex;justify-content:space-between;gap:6px}
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:7px}
+.map.long{max-height:230px;overflow-y:auto;padding:2px 4px 2px 2px}
+.map button{height:33px;background:#f4f3f8;color:#55556c;font-size:13px;padding:0}
+.map button:hover{border-color:#9884d8}
+.map button.good,.dot.good{background:var(--mint);color:var(--green)}
+.map button.bad,.dot.bad{background:var(--rose);color:var(--red)}
+.map button[aria-current=true]{border:2px solid var(--accent);color:var(--accent-dark)}
+.map-label{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.legend{margin-top:14px;flex-wrap:wrap;font-size:12px;column-gap:10px}
+.dot{display:inline-block;width:10px;height:10px;background:#eeedf4;border-radius:3px;margin-right:4px}
+.sidefooter{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+.link-button{background:none;border:0;color:var(--accent-dark);padding:4px;font-size:13px;font-weight:650}
+.link-button:hover{text-decoration:underline}
+.keyboard{margin-top:13px}
+kbd{border:1px solid #ddd9e9;background:#fff;border-radius:4px;padding:0 4px;font:inherit}
+.empty,.summary{padding:36px 25px}
+.empty p,.summary p{margin:8px 0 16px;font-size:15px}
+.empty h2,.summary h2{font-size:24px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:min(420px,calc(100% - 28px));color:var(--ink)}
+dialog::backdrop{background:#21173570}
+dialog h2{font-size:20px}
+dialog p{margin:8px 0 17px}
+dialog form{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.map{grid-template-columns:repeat(10,minmax(0,1fr))}.map button{height:36px}.hero-count strong{font-size:34px}}
+@media(max-width:540px){.top,.shell{padding-left:14px;padding-right:14px}.top{min-height:62px}.brand{font-size:15px;gap:6px}.mark{width:27px;height:27px;font-size:15px}.nav{gap:3px}.nav button{font-size:13px;padding:6px 7px}.shell{padding-top:14px}.hero{padding:17px 15px;border-radius:14px}.hero p{font-size:12px}.hero-count{gap:3px;font-size:11px}.hero-count strong{font-size:25px}.controls{padding:12px 0;gap:8px}.paper-tabs{gap:2px;display:grid;grid-template-columns:1.35fr repeat(5,1fr);width:100%}.paper-tabs button{font-size:13px;padding:5px 1px;white-space:nowrap}.question{padding:16px 14px}.card{border-radius:15px}.qhead .tool,.qfoot button{font-size:13px}.qfoot{gap:7px}.qfoot .actions{gap:5px}.page-btn,.primary{padding-left:9px;padding-right:9px}.keyboard{display:none}}
+
+#favorite{white-space:nowrap;flex-shrink:0}
+#chapter{max-width:205px;min-width:0}
+#progress-dialog{width:min(490px,calc(100% - 28px));max-width:none}
+#progress-dialog h3{margin-top:14px;font-size:16px}
+#progress-dialog p{margin:6px 0 10px}
+#history-details{margin-top:11px;font-size:13px}
+#history-details summary{cursor:pointer;color:var(--accent-dark)}
+#history-list{max-height:180px;overflow:auto;padding-left:24px}
+.explanation{width:100%;padding-top:7px;border-top:1px solid #22664c33;font-size:14px;color:var(--ink);line-height:1.65}
+.explanation #reference{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.brand a{color:inherit;text-decoration:none}
+@media(max-width:700px){.paper-tabs{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));width:100%;display:grid}}
+@media(max-width:540px){.top{flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}.brand{font-size:14px}.nav button{padding-left:5px;padding-right:5px}#chapter{max-width:150px}.controls>div{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">思</span><a href="./" aria-label="返回课程首页">思想道德与法治刷题室</a></div>
+    <nav class="nav" aria-label="练习模式" id="modes">
+      <button type="button" data-mode="practice">套卷练习</button>
+      <button type="button" data-mode="wrong">错题本</button>
+      <button type="button" data-mode="saved">收藏</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><h1>思想道德与法治</h1><p>4 套原创练习 · 2023 年版教材</p></div>
+    <div class="hero-count"><strong>72</strong> 道题</div>
+  </section>
+  <div class="controls">
+    <nav class="paper-tabs" id="papers" aria-label="选择套卷"></nav>
+    <div class="row" id="filters">
+      <select id="kind" aria-label="筛选题型"><option value="all">全部题型</option><option value="单选">单项选择</option><option value="多选">多项选择</option></select>
+      <select id="chapter" aria-label="筛选考点"><option value="0">全部考点</option></select><button type="button" class="tool" id="shuffle">乱序</button><button type="button" class="tool" id="progress-tools">答题记录</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div>
+      <article class="card question" id="question" aria-labelledby="stem">
+        <div class="qhead">
+          <div class="meta"><span class="type" id="type"></span><span id="origin"></span></div>
+          <button type="button" class="tool" id="favorite"></button>
+        </div>
+        <h2 class="stem" id="stem" tabindex="-1"></h2>
+        <p class="hint" id="hint"></p>
+        <div class="options" id="options" aria-label="答题选项"></div>
+        <div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><span id="answer"></span><div class="explanation"><p id="reason"></p><span id="reference"></span></div></div>
+        <div class="qfoot">
+          <button type="button" class="page-btn" id="prev">上一题</button>
+          <div class="actions">
+            <button type="button" class="page-btn" id="retry" hidden>重做本题</button>
+            <button type="button" class="primary" id="submit">提交答案</button>
+            <button type="button" class="page-btn" id="next">下一题</button>
+          </div>
+        </div>
+      </article>
+      <section class="card empty" id="empty" hidden><h2 id="empty-title"></h2><p id="empty-text"></p><button type="button" class="primary" data-back>去套卷练习</button></section>
+      <section class="card summary" id="summary" hidden><h2>本组答完了</h2><p id="summary-text"></p><div class="actions"><button type="button" class="primary" id="review">返回答题卡</button><button type="button" class="page-btn" id="review-wrong">去错题本</button></div></section>
+      <p class="keyboard" id="keyboard">快捷键 <kbd>1</kbd>–<kbd>4</kbd> 选答案，<kbd>Enter</kbd> 提交或继续</p>
+    </div>
+    <aside class="card side" id="side" aria-label="答题卡">
+      <div class="sidehead"><h2>答题卡</h2><span id="position"></span></div>
+      <div class="bar" role="progressbar" aria-label="本组作答进度" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <div class="stats"><span id="progress"></span><span id="accuracy"></span></div>
+      <div id="maps"></div>
+      <div class="legend"><span><i class="dot"></i>未作答</span><span><i class="dot good"></i>答对</span><span><i class="dot bad"></i>答错</span></div>
+      <div class="sidefooter"><span class="stats" id="storage-status">进度保存在本机</span><button type="button" class="link-button" id="reset">重做本组</button></div>
+    </aside>
+  </div>
+</main>
+<dialog id="reset-dialog">
+  <form method="dialog" style="display:block">
+    <h2>重做本组</h2><p>从头练习这一组。历史作答、错题和收藏会继续保留。</p>
+    <div class="actions" style="justify-content:flex-end"><button class="page-btn" value="cancel">取消</button><button class="primary" value="reset">重做</button></div>
+  </form>
+</dialog>
+<dialog id="progress-dialog" aria-labelledby="progress-title">
+  <div class="qhead"><h2 id="progress-title">答题记录</h2><button type="button" id="close-progress" class="page-btn">关闭</button></div>
+  <p id="history-count"></p>
+  <div class="actions"><button type="button" class="page-btn" id="export-progress">导出记录</button><button type="button" class="page-btn" id="import-progress">合并备份</button></div>
+  <details id="history-details"><summary>查看最近 30 条作答</summary><ol id="history-list"></ol></details>
+  <input type="file" id="progress-file" accept="application/json,.json" hidden>
+  <section id="online-settings">
+    <h3>跨设备同步</h3>
+    <p id="online-instructions"></p>
+    <div class="actions"><button type="button" class="page-btn" id="sync-now" hidden>立即同步</button><button type="button" class="page-btn" id="copy-sync-link" hidden>复制专属入口</button></div>
+  </section>
+  <p id="progress-status" role="status">本机模式</p>
+</dialog>
+<script>
+'use strict';
+const bank = [{"id":"1-单选-1","paper":1,"kind":"单选","number":1,"chapter":1,"stem":"“我为什么而活、愿意把有限生命投向哪里？”主要是在追问什么？","options":["世界观","人生价值","人生态度","人生目的"],"answer":"D","explanation":"人生目的回答人为什么活着，居人生观的核心地位。","reference":"教材第一章第一节"},{"id":"1-单选-2","paper":1,"kind":"单选","number":2,"chapter":2,"stem":"同学经过学习与实践形成稳定确信，并以此长期指导自己的行动。这首先体现什么？","options":["社会理想","信念","理想","信仰"],"answer":"B","explanation":"信念是认知、情感、意志的统一，是对某种观念或理想的确信和持守。","reference":"教材第二章第一、三节"},{"id":"1-单选-3","paper":1,"kind":"单选","number":3,"chapter":3,"stem":"一个民族在长期共同生活与实践中形成、体现共同价值追求的精神面貌，主要属于什么？","options":["时代精神","民族精神","爱国主义","改革创新"],"answer":"B","explanation":"民族精神形成于民族长期共同实践，并有历史延续性。","reference":"教材第三章第一至三节"},{"id":"1-单选-4","paper":1,"kind":"单选","number":4,"chapter":4,"stem":"某人对什么值得追求、怎样衡量行为意义持有基本看法，是在讨论什么？","options":["价值观的概念层面","公民个人层面","国家层面","社会层面"],"answer":"A","explanation":"价值观是关于价值与价值判断的基本观点和取向。","reference":"教材第四章第一节"},{"id":"1-单选-5","paper":1,"kind":"单选","number":5,"chapter":5,"stem":"人们的道德观念随着社会生活条件和交往方式变化。主要说明道德具有什么特点？","options":["集体主义","道德的社会性","道德的调节功能","为人民服务"],"answer":"B","explanation":"马克思主义道德观把道德放在一定的社会关系中理解。","reference":"教材第五章第一节"},{"id":"1-单选-6","paper":1,"kind":"单选","number":6,"chapter":6,"stem":"行政机关依法履行日常监督管理职责。最直接属于哪个环节？","options":["法律遵守","法律制定","法律适用","法律执行"],"answer":"D","explanation":"法律执行在此处主要指行政机关依法行政。","reference":"教材第六章第一节"},{"id":"1-单选-7","paper":1,"kind":"单选","number":7,"chapter":1,"stem":"一个人利用专业能力解决社区无障碍问题，为他人增加服务机会。突出人生价值的哪一方面？","options":["积极进取的人生态度","人生社会价值","人生自我价值","时代新人"],"answer":"B","explanation":"社会价值表现为个人的实践有益于他人和社会。","reference":"教材绪论、第一章第二至三节"},{"id":"1-单选-8","paper":1,"kind":"单选","number":8,"chapter":2,"stem":"备考遇到多次挫折，一个长远目标使同学重新振作继续学习。最突出哪项作用？","options":["提高精神境界","指引方向","脚踏实地实践","提供动力"],"answer":"D","explanation":"理想信念能成为克服困难、坚持行动的精神动力。","reference":"教材第二章第一至三节"},{"id":"1-单选-9","paper":1,"kind":"单选","number":9,"chapter":3,"stem":"不同地区、不同民族在共同任务中相互协助、共同克服困难，主要体现哪一精神？","options":["伟大团结精神","伟大创造精神","伟大梦想精神","伟大奋斗精神"],"answer":"A","explanation":"团结精神强调共同奋斗和互相支持。","reference":"教材第三章第一至三节"},{"id":"1-单选-10","paper":1,"kind":"单选","number":10,"chapter":4,"stem":"把承诺展开为可执行的步骤并在日常实践坚持，最贴近哪项要求？","options":["明辨","笃实","勤学","修德"],"answer":"B","explanation":"笃实强调稳扎稳打，在行动中落实价值追求。","reference":"教材第四章第三节"},{"id":"1-单选-11","paper":1,"kind":"单选","number":11,"chapter":5,"stem":"乘车时守序、爱护公共设施，主要属于哪个道德实践领域？","options":["职业道德","家庭美德","社会公德","个人品德"],"answer":"C","explanation":"社会公德规范社会交往和公共生活。","reference":"教材第五章第三节"},{"id":"1-单选-12","paper":1,"kind":"单选","number":12,"chapter":6,"stem":"相同法律规则适用于同等处境者，任何人没有超越法律的特权。这突出什么？","options":["法律面前人人平等","程序正当","权利与义务相统一","宪法权威"],"answer":"A","explanation":"法律面前人人平等要求依法平等对待并排除法律之外的特权。","reference":"教材第六章第二至四节"},{"id":"1-多选-1","paper":1,"kind":"多选","number":1,"chapter":1,"stem":"哪些认识有助于理解个人价值与社会价值的关系？","options":["个人的劳动和创造可以回馈社会","追求个人发展与服务社会只能二选一","个人的成长需要一定社会条件","只有得到可见名利才可能具有社会价值"],"answer":"AC","explanation":"社会给个人成长提供条件，个人实践也能为社会创造价值，两方面有内在联系。","reference":"教材第一章第一至二节"},{"id":"1-多选-2","paper":1,"kind":"多选","number":2,"chapter":2,"stem":"关于理想与信念的关系，下列哪些理解合理？","options":["理想为信念提供所追求的目标","只要提出目标就自动具备实现它的坚定信念","信念为实现理想提供精神支撑","理想和信念都与现实实践相联系"],"answer":"ACD","explanation":"理想和信念相互联系，但形成坚定信念需要认知、情感与意志的积累。","reference":"教材第二章第一节"},{"id":"1-多选-3","paper":1,"kind":"多选","number":3,"chapter":3,"stem":"哪些行动符合教材所述新时代爱国者的要求？","options":["把对外交流与维护祖国利益视为必然冲突","尊重和传承中华民族历史文化","把拒绝借鉴其他文明经验作为爱国的必要条件","维护祖国统一和民族团结"],"answer":"BD","explanation":"教材强调统一团结、文化传承和面向世界，爱国主义与开放交流可以统一。","reference":"教材第三章第二节"},{"id":"1-多选-4","paper":1,"kind":"多选","number":4,"chapter":4,"stem":"下列哪些词语属于社会主义核心价值观的公民个人层面？","options":["敬业","诚信","富强","法治"],"answer":"AB","explanation":"个人层面的四项为爱国、敬业、诚信、友善，富强是国家层面。","reference":"教材第四章第一节"},{"id":"1-多选-5","paper":1,"kind":"多选","number":5,"chapter":5,"stem":"哪些理解符合教材对集体主义的阐释？","options":["将损害公共利益的个人要求一概视为正当","重视集体利益与个人利益的辩证统一","承认并保障正当个人利益","在两者发生冲突时考虑集体利益的优先性"],"answer":"BCD","explanation":"集体主义维护集体利益，也承认正当个人利益有合理地位，不能等同于抹去个体利益。","reference":"教材第五章第一节"},{"id":"1-多选-6","paper":1,"kind":"多选","number":6,"chapter":6,"stem":"按教材关于法律运行的框架，哪些配对正确？","options":["在任何场合都以私人意见代替规范—法律遵守","司法机关依据规范处理案件—法律适用","行政机关依职责实施法律—法律执行","依法依程序形成规范—法律制定"],"answer":"BCD","explanation":"立法、执法、司法、守法分别对应法律制定、法律执行、法律适用和法律遵守。","reference":"教材第六章第一节"},{"id":"2-单选-1","paper":2,"kind":"单选","number":1,"chapter":1,"stem":"“遇到困境时应怎样面对生活和工作？”主要涉及哪个范畴？","options":["世界观","人生价值","人生态度","人生目的"],"answer":"C","explanation":"人生态度回答应以何种状态和方式对待生活。","reference":"教材第一章第一节"},{"id":"2-单选-2","paper":2,"kind":"单选","number":2,"chapter":2,"stem":"教材把对某种理论和追求最为坚定、最持久的确信称作什么？","options":["理想","信仰","信念","社会理想"],"answer":"B","explanation":"信仰是信念最集中、最高层次的表现。","reference":"教材第二章第一、三节"},{"id":"2-单选-3","paper":2,"kind":"单选","number":3,"chapter":3,"stem":"一定历史阶段呈现并激励社会回应新任务的共同精神气质，主要属于什么？","options":["爱国主义","时代精神","改革创新","民族精神"],"answer":"B","explanation":"时代精神体现时代条件和社会实践所提出的要求。","reference":"教材第三章第一至三节"},{"id":"2-单选-4","paper":2,"kind":"单选","number":4,"chapter":4,"stem":"“富强、民主、文明、和谐”属于核心价值观的哪个层面？","options":["公民个人层面","价值观的概念层面","国家层面","社会层面"],"answer":"C","explanation":"国家层面表述社会主义现代化国家的价值目标。","reference":"教材第四章第一节"},{"id":"2-单选-5","paper":2,"kind":"单选","number":5,"chapter":5,"stem":"公共生活中，人们依据共同认可的行为规范调节交往。主要体现哪项道德功能？","options":["集体主义","道德的调节功能","为人民服务","道德的社会性"],"answer":"B","explanation":"道德调节功能帮助调整个人、群体间的关系和行为。","reference":"教材第五章第一节"},{"id":"2-单选-6","paper":2,"kind":"单选","number":6,"chapter":6,"stem":"人民法院依据法律和案件事实作出裁判。按教材对运行环节的区分，最直接属于哪个环节？","options":["法律适用","法律遵守","法律制定","法律执行"],"answer":"A","explanation":"法律适用在教材的运行框架中主要指司法机关依法处理案件。","reference":"教材第六章第一节"},{"id":"2-单选-7","paper":2,"kind":"单选","number":7,"chapter":1,"stem":"青年通过学习和工作满足自身成长需要、发展能力，突出人生价值的哪一方面？","options":["人生自我价值","时代新人","人生社会价值","积极进取的人生态度"],"answer":"A","explanation":"自我价值指个人生活实践对于自身生存和发展的意义。","reference":"教材绪论、第一章第二至三节"},{"id":"2-单选-8","paper":2,"kind":"单选","number":8,"chapter":2,"stem":"青年把个人得失放在更广阔的社会使命中理解，形成更高追求。主要体现哪项作用？","options":["指引方向","脚踏实地实践","提高精神境界","提供动力"],"answer":"C","explanation":"远大理想使人的精神追求超越狭小的个人得失。","reference":"教材第二章第一至三节"},{"id":"2-单选-9","paper":2,"kind":"单选","number":9,"chapter":3,"stem":"人们共同向往更美好的生活，并把愿望转化成代际奋斗目标，主要体现哪一精神？","options":["伟大奋斗精神","伟大团结精神","伟大梦想精神","伟大创造精神"],"answer":"C","explanation":"梦想精神体现对未来的追求与实现目标的努力。","reference":"教材第三章第一至三节"},{"id":"2-单选-10","paper":2,"kind":"单选","number":10,"chapter":4,"stem":"先在读书和调查中积累理解社会的知识，这最贴近哪项践行要求？","options":["勤学","修德","明辨","笃实"],"answer":"A","explanation":"勤学强调借助学习增进知识与价值理解。","reference":"教材第四章第三节"},{"id":"2-单选-11","paper":2,"kind":"单选","number":11,"chapter":5,"stem":"从业者遵守岗位职责，诚信处理业务并维护服务质量，主要属于哪个领域？","options":["个人品德","职业道德","家庭美德","社会公德"],"answer":"B","explanation":"职业道德规范职业活动中应遵循的行为。","reference":"教材第五章第三节"},{"id":"2-单选-12","paper":2,"kind":"单选","number":12,"chapter":6,"stem":"处理争议时依照规则告知当事人并听取双方陈述，主要体现什么要求？","options":["程序正当","宪法权威","权利与义务相统一","法律面前人人平等"],"answer":"A","explanation":"程序正当重视按规定的程序保障参与、沟通及公正。","reference":"教材第六章第二至四节"},{"id":"2-多选-1","paper":2,"kind":"多选","number":1,"chapter":1,"stem":"评价人生价值时，以下哪些做法符合教材取向？","options":["考察对社会和他人的实际贡献","只以耗费时间长短衡量社会贡献","结合个人能力、条件和实践判断","只用财富和名气给所有人统一排序"],"answer":"AC","explanation":"人生价值的评价不能缩成单一的财富地位尺度，应结合贡献和具体社会实践。","reference":"教材第一章第二节"},{"id":"2-多选-2","paper":2,"kind":"多选","number":2,"chapter":2,"stem":"教材把哪些内容列入“坚定信仰信念信心”的论述？","options":["增强对马克思主义、共产主义的信仰","增强对中国特色社会主义的信念","增强对中华民族伟大复兴的信心","把任何个人成功经验提升为普遍信仰"],"answer":"ABC","explanation":"第二章第二节围绕信仰、信念、信心三个层次展开。","reference":"教材第二章第二节"},{"id":"2-多选-3","paper":2,"kind":"多选","number":3,"chapter":3,"stem":"大学生培养改革创新本领时，哪些做法恰当？","options":["在真实问题中识别现有做法的不足","把任何冒险行为都等同于创新","补足知识与技能后参与实践验证","以提出的想法数量代替实践效果评估"],"answer":"AC","explanation":"创新要有问题意识和实践能力，重在提出并检验有效做法。","reference":"教材第三章第三节"},{"id":"2-多选-4","paper":2,"kind":"多选","number":4,"chapter":4,"stem":"下列哪些属于教材概括的社会主义核心价值观显著特征？","options":["因真实可信而具有道义力量","仅在脱离实际生活的抽象讨论中发挥作用","反映人类社会发展进步的价值理念","彰显人民至上的价值立场"],"answer":"ACD","explanation":"教材从进步价值理念、人民立场、真实可信的道义力量来概括特征。","reference":"教材第四章第二节"},{"id":"2-多选-5","paper":2,"kind":"多选","number":5,"chapter":5,"stem":"传承和借鉴优秀道德成果时，哪些做法恰当？","options":["结合当代社会条件阐发传统美德","照搬其他社会的规范，无需考虑本地条件","学习中国革命道德中体现的理想和责任","因文化来源不同而一概拒绝借鉴"],"answer":"AC","explanation":"教材倡导传承传统美德、发扬革命道德，并开放地借鉴优秀成果。","reference":"教材第五章第二节"},{"id":"2-多选-6","paper":2,"kind":"多选","number":6,"chapter":6,"stem":"关于我国宪法的地位和基本原则，哪些表述符合教材？","options":["宪法是国家根本法","其他法律的制定应符合宪法","最高法律效力意味着普通机构可依自身便利改变宪法","尊重和保障人权是宪法应体现的原则"],"answer":"ABD","explanation":"宪法具有最高法律效力，修改、实施和监督应依相应制度和程序进行。","reference":"教材第六章第三节"},{"id":"3-单选-1","paper":3,"kind":"单选","number":1,"chapter":1,"stem":"“这项人生选择对自己和社会有何意义？”主要是在评价什么？","options":["人生态度","人生目的","世界观","人生价值"],"answer":"D","explanation":"人生价值涉及人的生命实践对自身与社会所具的意义。","reference":"教材第一章第一节"},{"id":"3-单选-2","paper":3,"kind":"单选","number":2,"chapter":2,"stem":"“希望整个社会未来达到怎样的状态”主要属于哪一种理想？","options":["信仰","社会理想","理想","信念"],"answer":"B","explanation":"社会理想指人们对未来社会发展状态的期待与追求。","reference":"教材第二章第一、三节"},{"id":"3-单选-3","paper":3,"kind":"单选","number":3,"chapter":3,"stem":"中国民族精神的核心是什么？","options":["爱国主义","时代精神","民族精神","改革创新"],"answer":"A","explanation":"爱国主义是民族精神的核心，体现对祖国的认同和责任。","reference":"教材第三章第一至三节"},{"id":"3-单选-4","paper":3,"kind":"单选","number":4,"chapter":4,"stem":"“自由、平等、公正、法治”属于哪个层面？","options":["公民个人层面","社会层面","价值观的概念层面","国家层面"],"answer":"B","explanation":"社会层面描述面向社会生活及其制度安排的价值取向。","reference":"教材第四章第一节"},{"id":"3-单选-5","paper":3,"kind":"单选","number":5,"chapter":5,"stem":"社会主义道德以保障人民利益、服务人民为出发点。这体现其核心是什么？","options":["为人民服务","集体主义","道德的社会性","道德的调节功能"],"answer":"A","explanation":"为人民服务是社会主义道德的核心。","reference":"教材第五章第一节"},{"id":"3-单选-6","paper":3,"kind":"单选","number":6,"chapter":6,"stem":"公民和组织依照法定规则行为、履行义务。最直接属于哪个环节？","options":["法律执行","法律适用","法律制定","法律遵守"],"answer":"D","explanation":"法律遵守要求相关主体按法律规范行使权利并履行义务。","reference":"教材第六章第一节"},{"id":"3-单选-7","paper":3,"kind":"单选","number":7,"chapter":1,"stem":"同学遭遇一次挫折后反思方法，继续脚踏实地完成计划。最直接体现什么？","options":["积极进取的人生态度","人生社会价值","人生自我价值","时代新人"],"answer":"A","explanation":"积极进取表现为认真务实地面对问题、持续行动并承担责任。","reference":"教材绪论、第一章第二至三节"},{"id":"3-单选-8","paper":3,"kind":"单选","number":8,"chapter":2,"stem":"制定长期目标后，青年先完成现阶段要求的学习训练和服务。主要体现理想实现依靠什么？","options":["提高精神境界","指引方向","脚踏实地实践","提供动力"],"answer":"C","explanation":"理想要在现实条件中通过持续实践转化为现实。","reference":"教材第二章第一至三节"},{"id":"3-单选-9","paper":3,"kind":"单选","number":9,"chapter":3,"stem":"长期探索和改进技术、生产与生活方式，主要体现哪一精神？","options":["伟大创造精神","伟大奋斗精神","伟大团结精神","伟大梦想精神"],"answer":"A","explanation":"创造精神体现人们在实践中不断创造和发明。","reference":"教材第三章第一至三节"},{"id":"3-单选-10","paper":3,"kind":"单选","number":10,"chapter":4,"stem":"主动矫正失信习惯并改善待人方式，最贴近哪项要求？","options":["修德","明辨","笃实","勤学"],"answer":"A","explanation":"修德强调涵养德性并改善行为。","reference":"教材第四章第三节"},{"id":"3-单选-11","paper":3,"kind":"单选","number":11,"chapter":5,"stem":"家庭成员尊重彼此并承担日常照顾责任，主要属于哪个领域？","options":["职业道德","家庭美德","社会公德","个人品德"],"answer":"B","explanation":"家庭美德是处理家庭成员关系的行为准则。","reference":"教材第五章第三节"},{"id":"3-单选-12","paper":3,"kind":"单选","number":12,"chapter":6,"stem":"一个人依法享有相应权益，同时承担法律明确规定的责任。这说明什么？","options":["程序正当","宪法权威","法律面前人人平等","权利与义务相统一"],"answer":"D","explanation":"法律权利与法律义务相互联系，行使权利和履行义务都应依法。","reference":"教材第六章第二至四节"},{"id":"3-多选-1","paper":3,"kind":"多选","number":1,"chapter":1,"stem":"哪些观点有助于辩证处理人生矛盾？","options":["遇到逆境便断定之前的努力完全没有意义","把竞争与合作放在具体目标和关系中认识","遇到挫折时从现实条件中寻找改变办法","在顺境中保持清醒并继续努力"],"answer":"BCD","explanation":"顺境逆境、竞争合作等都要联系条件和变化理解，积极行动可以创造转化条件。","reference":"教材第一章第三节"},{"id":"3-多选-2","paper":3,"kind":"多选","number":2,"chapter":2,"stem":"面对理想和现实之间的差距，哪些理解恰当？","options":["差距可以成为改造现实的行动动力","制定理想后就不必再考虑实现所需的条件","只要存在现实困难，就说明理想毫无价值","理想要从现实出发又指向未来"],"answer":"AD","explanation":"理想和现实对立统一，现实是理想的基础，实践是改变现实的途径。","reference":"教材第二章第三节"},{"id":"3-多选-3","paper":3,"kind":"多选","number":3,"chapter":3,"stem":"关于中国精神的结构与作用，哪些表述符合教材？","options":["只要保留传统形式，就不需要回应当代社会实践","民族精神与时代精神相互联系","民族精神的核心是爱国主义","时代精神的核心是改革创新"],"answer":"BCD","explanation":"中国精神包括民族精神与时代精神，两者在历史继承和时代发展中相互联系。","reference":"教材第三章第一节"},{"id":"3-多选-4","paper":3,"kind":"多选","number":4,"chapter":4,"stem":"关于从价值认同走向践行，下列哪些例子恰当？","options":["认为背出 24 个字就完成了全部践行","用明确且平等适用的规则安排公共活动名额","按约告知同伴调查数据的真实来源","对同一规则根据私人亲疏临时改变尺度"],"answer":"BC","explanation":"价值观需要落实到具体行动和制度安排，仅记忆用语不能代替践行。","reference":"教材第四章第一、三节"},{"id":"3-多选-5","paper":3,"kind":"多选","number":5,"chapter":5,"stem":"下面哪些“场景—规范领域”配对合理？","options":["公共场所文明有序—社会公德","家庭成员尊老爱幼—家庭美德","公共设施人人可任意破坏—社会公德","岗位服务诚实守信—职业道德"],"answer":"ABD","explanation":"公德、职业道德与家庭美德分别回应公共、职业和家庭场景。损坏公共设施违反公德。","reference":"教材第五章第三节"},{"id":"3-多选-6","paper":3,"kind":"多选","number":6,"chapter":6,"stem":"哪些做法体现了社会主义法治思维？","options":["处理争议时依据规则和证据","依法约束权力并不给任何身份以法外特权","认为目标合理就可以省略全部法定程序","尊重权利并遵循法定程序"],"answer":"ABD","explanation":"法治思维强调规则、程序、人权保障及权力制约，目的正当不能替代正当程序。","reference":"教材第六章第四节"},{"id":"4-单选-1","paper":4,"kind":"单选","number":1,"chapter":1,"stem":"“世界的本质是什么，人与世界如何相联系？”最直接属于什么层面的总看法？","options":["人生态度","人生目的","人生价值","世界观"],"answer":"D","explanation":"世界观是人们对生活于其中的世界以及人与世界关系的总体看法。","reference":"教材第一章第一节"},{"id":"4-单选-2","paper":4,"kind":"单选","number":2,"chapter":2,"stem":"小组在分析现状后对未来形成希望实现的目标。这个面向未来的追求称为什么？","options":["信念","理想","社会理想","信仰"],"answer":"B","explanation":"理想是人在实践中形成的对未来的向往和追求。","reference":"教材第二章第一、三节"},{"id":"4-单选-3","paper":4,"kind":"单选","number":3,"chapter":3,"stem":"以教材的概括，时代精神的核心是什么？","options":["民族精神","改革创新","爱国主义","时代精神"],"answer":"B","explanation":"改革创新是当代中国时代精神的核心。","reference":"教材第三章第一至三节"},{"id":"4-单选-4","paper":4,"kind":"单选","number":4,"chapter":4,"stem":"“爱国、敬业、诚信、友善”属于哪个层面？","options":["社会层面","国家层面","价值观的概念层面","公民个人层面"],"answer":"D","explanation":"公民个人层面是行为准则，包括爱国、敬业、诚信和友善。","reference":"教材第四章第一节"},{"id":"4-单选-5","paper":4,"kind":"单选","number":5,"chapter":5,"stem":"考虑个人和集体利益关系，维护集体利益同时尊重正当个人利益，体现什么原则？","options":["道德的调节功能","道德的社会性","为人民服务","集体主义"],"answer":"D","explanation":"集体主义是社会主义道德的原则，关注集体与个人利益的统一。","reference":"教材第五章第一节"},{"id":"4-单选-6","paper":4,"kind":"单选","number":6,"chapter":6,"stem":"有立法权的国家机关按法定程序建立规范。属于法律运行哪一环节？","options":["法律遵守","法律适用","法律执行","法律制定"],"answer":"D","explanation":"法律制定是国家机关依权限和程序形成法律规范的立法活动。","reference":"教材第六章第一节"},{"id":"4-单选-7","paper":4,"kind":"单选","number":7,"chapter":1,"stem":"教材以有理想、敢担当、能吃苦、肯奋斗来描述哪一培养目标？","options":["时代新人","积极进取的人生态度","人生社会价值","人生自我价值"],"answer":"A","explanation":"绪论将这四项要求用于担当民族复兴大任的时代新人。","reference":"教材绪论、第一章第二至三节"},{"id":"4-单选-8","paper":4,"kind":"单选","number":8,"chapter":2,"stem":"在职业道路有多个选择时，稳定的理想帮助青年明确努力去向。最突出理想信念的哪项作用？","options":["提供动力","指引方向","脚踏实地实践","提高精神境界"],"answer":"B","explanation":"理想信念为人生提供行动方向与价值坐标。","reference":"教材第二章第一至三节"},{"id":"4-单选-9","paper":4,"kind":"单选","number":9,"chapter":3,"stem":"面对反复挫折仍主动坚持劳动、开拓建设，主要体现哪一精神？","options":["伟大创造精神","伟大团结精神","伟大奋斗精神","伟大梦想精神"],"answer":"C","explanation":"奋斗精神体现在艰苦条件下持续行动，实现发展。","reference":"教材第三章第一至三节"},{"id":"4-单选-10","paper":4,"kind":"单选","number":10,"chapter":4,"stem":"面对相互冲突的网络说法，核查事实、分清是非，最贴近哪项要求？","options":["笃实","明辨","修德","勤学"],"answer":"B","explanation":"明辨要求提升判断能力，分清是非。","reference":"教材第四章第三节"},{"id":"4-单选-11","paper":4,"kind":"单选","number":11,"chapter":5,"stem":"在无人监督时仍能守住诚信底线并反思自己的行为，主要侧重哪项道德修养？","options":["社会公德","个人品德","家庭美德","职业道德"],"answer":"B","explanation":"个人品德是道德要求在个人修养和实践中形成的稳定品质。","reference":"教材第五章第三节"},{"id":"4-单选-12","paper":4,"kind":"单选","number":12,"chapter":6,"stem":"制定普通法律时须以国家根本法为依据。这突出哪个概念？","options":["法律面前人人平等","程序正当","权利与义务相统一","宪法权威"],"answer":"D","explanation":"宪法具有最高法律地位、权威和效力，是国家根本法。","reference":"教材第六章第二至四节"},{"id":"4-多选-1","paper":4,"kind":"多选","number":1,"chapter":1,"stem":"青年筹划大学阶段的成长时，哪些选择体现教材倡导的方向？","options":["把专业学习和解决现实需要联系起来","在面对困难时承担责任、持续投入","把个人短期收益当作判断全部选择的唯一尺度","通过社会实践检验计划并调整方向"],"answer":"ABD","explanation":"成长成才需要把个人理想、能力提升与社会责任结合起来，通过实践形成积极人生追求。","reference":"教材绪论、第一章第三节"},{"id":"4-多选-2","paper":4,"kind":"多选","number":2,"chapter":2,"stem":"哪些做法体现个人理想和社会理想的有机结合？","options":["把个人愿望凌驾于一切公共利益之上","将共同目标只当作口号，无需落实于行动","从社会需要中寻找个人专业发展的方向","以个人行动参与共同目标的实现"],"answer":"CD","explanation":"个人理想可以汇入社会理想，社会理想也给个人发展开辟具体空间。","reference":"教材第二章第三节"},{"id":"4-多选-3","paper":4,"kind":"多选","number":3,"chapter":3,"stem":"以下哪些选项能把爱国情感与实际行动联系起来？","options":["用守护传统的名义否定不同地区居民平等交流","学习历史文化并在现实生活中有意识传承","用口号替代必要的实际能力和责任承担","提高专业技能并服务国家和社会需要"],"answer":"BD","explanation":"爱国主义需要真实践行，可以体现为成长担当、维护团结和文化传承等行动。","reference":"教材第三章第二至三节"},{"id":"4-多选-4","paper":4,"kind":"多选","number":4,"chapter":4,"stem":"关于三个层面的对应关系，哪些配对正确？","options":["民主—公民个人层面","文明—国家层面","公正—社会层面","诚信—社会层面"],"answer":"BC","explanation":"国家层面包括民主与文明，社会层面包括公正，公民个人层面包括敬业。","reference":"教材第四章第一节"},{"id":"4-多选-5","paper":4,"kind":"多选","number":5,"chapter":5,"stem":"下列哪些有助于锤炼个人品德？","options":["在必要监督之外自觉约束自己的行为","只在容易受到表扬时表现诚信","经常反思承诺和实际行动之间的差距","用一次道德承诺代替长期行动和自我约束"],"answer":"AC","explanation":"道德修养包括自我省察和自律，需要在工作与生活中长期实践。","reference":"教材第五章第三节"},{"id":"4-多选-6","paper":4,"kind":"多选","number":6,"chapter":6,"stem":"下列哪些方式有助于提升大学生法治素养？","options":["学习并理解宪法和基本法律规则","认为只要主观善意就无需考虑他人的合法权益","在社会生活中依法行使权利并履行义务","仅凭熟人意见处理争议，避免查阅适用规则"],"answer":"AC","explanation":"尊法、学法、守法、用法相互贯通，需要在日常选择和争议处理中重视规则与他人权益。","reference":"教材第六章第三、四节"}];
+const byId = new Map(bank.map(q => [q.id, q]));
+const letters = 'ABCD';
+const courseId = "ide";
+const chapters = ["人生观与时代新人","理想与信念","中国精神与创新","社会主义核心价值观","道德规范与实践","法治思想与法治素养"];
+const paperNames = ["全部套卷","第一套","第二套","第三套","第四套"];
+const $ = id => document.getElementById(id);
+const key = "course-practice-share:ideology-law-practice-v1";
+let state = {paper:1, chapter:0, kind:'all', positions:{}, attempts:{}, wrong:{}, saved:{}, order:[]};
+try {
+  const stored = JSON.parse(localStorage.getItem(key));
+  if (stored) Object.assign(state, stored);
+} catch {
+  $('storage-status').textContent = '本机存储不可用';
+}
+function persistState() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    $('storage-status').textContent = '本机存储不可用';
+  }
+}
+
+function persist() { recordChanges(); persistState(); }
+
+let mode = 'practice';
+let collection = [];
+let currentId;
+let selection = '';
+let showSummary = false;
+let scope = [];
+const positionKey = () => mode === 'practice' ? [mode, state.paper, state.kind, state.chapter].join('/') : [mode, state.kind, state.chapter].join('/');
+const attemptKey = q => mode === 'practice' ? q.id : mode + '/' + q.id;
+const result = q => state.attempts[attemptKey(q)];
+const current = () => byId.get(currentId);
+const status = q => !result(q) ? '' : result(q) === q.answer ? 'good' : 'bad';
+
+function rebuild(preferred = state.positions[positionKey()]) {
+  const source = mode === 'practice' ? bank : collection;
+  scope = source.filter(q => (mode !== 'practice' || !state.paper || q.paper === state.paper)
+      && (state.kind === 'all' || q.kind === state.kind)
+      && (!state.chapter || q.chapter === state.chapter));
+  if (state.order.length) {
+    const order = new Map(state.order.map((id, index) => [id, index]));
+    scope.sort((a,b) => order.get(a.id) - order.get(b.id));
+  }
+  const target = scope.find(q => q.id === preferred) || scope.find(q => !result(q)) || scope[0];
+  go(target?.id);
+}
+
+function go(id, focus = false) {
+  showSummary = false;
+  currentId = id;
+  selection = '';
+  if (id) state.positions[positionKey()] = id;
+  persist();
+  render();
+  if (focus && id) $('stem').focus();
+}
+
+function enter(nextMode) {
+  if (mode === nextMode) return;
+  mode = nextMode;
+  if (mode !== 'practice') {
+    collection = bank.filter(q => state[mode][q.id]);
+  }
+  rebuild();
+}
+
+function render() {
+  for (const button of $('modes').children) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    const count = modeName => Object.keys(state[modeName]).length;
+    button.textContent = {practice:'套卷练习', wrong:'错题本 ' + count('wrong'), saved:'收藏 ' + count('saved')}[button.dataset.mode];
+  }
+  $('papers').hidden = mode !== 'practice';
+  for (const button of $('papers').children) button.setAttribute('aria-pressed', Number(button.dataset.paper) === state.paper);
+  $('kind').value = state.kind;
+  $('chapter').value = String(state.chapter);
+  $('shuffle').setAttribute('aria-pressed', Boolean(state.order.length));
+  const q = current();
+  $('empty').hidden = Boolean(q);
+  $('question').hidden = !q || showSummary;
+  $('summary').hidden = !showSummary;
+  $('keyboard').hidden = !q || showSummary;
+  $('side').hidden = !q;
+  if (!q) {
+    $('empty-title').textContent = mode === 'wrong' ? '暂无待复习错题' : mode === 'saved' ? '暂无收藏题目' : '没有符合条件的题目';
+    $('empty-text').textContent = state.kind !== 'all' || state.chapter ? '可切换题型或考点查看其他题目。' : mode === 'wrong' ? '答错的题目会自动收录，复习答对后移出。' : '练习时点击「收藏」，即可在这里回看。';
+    return;
+  }
+  const index = scope.indexOf(q);
+  const answered = scope.filter(result).length;
+  const right = scope.filter(item => status(item) === 'good').length;
+  const percent = Math.round(answered * 100 / scope.length);
+  $('position').textContent = `第 ${index + 1} / ${scope.length} 题`;
+  document.querySelector('.bar').setAttribute('aria-valuenow', percent);
+  document.querySelector('.bar span').style.width = percent + '%';
+  $('progress').textContent = `已答 ${answered} / ${scope.length}`;
+  $('accuracy').textContent = answered ? `正确率 ${Math.round(right * 100 / answered)}%` : '正确率 —';
+  $('reset').disabled = !answered;
+  renderMap();
+  if (showSummary) {
+    $('summary-text').textContent = `共答 ${answered} 题，答对 ${right} 题，答错 ${answered - right} 题。`;
+    return;
+  }
+  $('type').textContent = q.kind === '单选' ? '单项选择' : '多项选择';
+  $('origin').textContent = `${paperNames[q.paper]} · 第 ${q.number} 题${q.chapter ? ' · ' + chapters[q.chapter - 1] : ''}`;
+  $('stem').textContent = q.stem;
+  $('hint').textContent = q.kind === '单选' ? '请选择一个答案' : '请选择所有正确选项，全部选对才得分';
+  const saved = Boolean(state.saved[q.id]);
+  $('favorite').textContent = saved ? '★ 已收藏' : '☆ 收藏';
+  $('favorite').setAttribute('aria-pressed', saved);
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === scope.length - 1 && !result(q) && answered + 1 === scope.length;
+  $('next').textContent = index === scope.length - 1
+    ? answered === scope.length ? '查看结果' : '去未答题'
+    : '下一题';
+  renderOptions();
+}
+
+function renderMap() {
+  const maps = $('maps');
+  const scroll = maps.querySelector('.long')?.scrollTop || 0;
+  maps.replaceChildren();
+  const paperGrid = mode === 'practice' && state.paper && !state.order.length;
+  const groups = paperGrid ? ['单选','多选'].map(kind => [kind, scope.filter(q => q.kind === kind)]) : [['',scope]];
+  for (const [label, list] of groups) {
+    if (!list.length) continue;
+    const heading = document.createElement('h3');
+    heading.className = 'map-label';
+    heading.textContent = label === '单选' ? '单项选择' : label;
+    if (label) maps.append(heading);
+    const grid = document.createElement('div');
+    grid.className = list.length > 40 ? 'map long' : 'map';
+    for (const [index, q] of list.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.id = q.id;
+      button.textContent = paperGrid ? q.number : index + 1;
+      button.className = status(q);
+      button.setAttribute('aria-current', q.id === currentId);
+      button.setAttribute('aria-label', `${paperNames[q.paper]}${q.kind}第${q.number}题，${status(q) === 'good' ? '答对' : status(q) === 'bad' ? '答错' : '未作答'}`);
+      grid.append(button);
+    }
+    maps.append(grid);
+    grid.scrollTop = scroll;
+    const active = grid.querySelector('[aria-current=true]');
+    if (active && grid.classList.contains('long')) {
+      const bounds = grid.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.bottom > bounds.bottom) grid.scrollTop += item.bottom - bounds.bottom + 3;
+      if (item.top < bounds.top) grid.scrollTop -= bounds.top - item.top + 3;
+    }
+  }
+}
+
+function renderOptions(focusLetter) {
+  const q = current();
+  const submitted = result(q);
+  const options = $('options');
+  if (options.dataset.question !== q.id) {
+    options.dataset.question = q.id;
+    options.replaceChildren();
+    for (const [index, value] of q.options.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'option';
+      button.dataset.letter = letters[index];
+      const label = document.createElement('span');
+      label.className = 'letter';
+      label.textContent = letters[index];
+      const text = document.createElement('span');
+      text.textContent = value;
+      button.append(label, text);
+      options.append(button);
+    }
+  }
+  for (const button of options.children) {
+    const letter = button.dataset.letter;
+    const chosen = (submitted || selection).includes(letter);
+    button.setAttribute('aria-pressed', chosen);
+    button.setAttribute('aria-disabled', Boolean(submitted));
+    button.classList.toggle('good', Boolean(submitted && q.answer.includes(letter)));
+    button.classList.toggle('bad', Boolean(submitted && chosen && !q.answer.includes(letter)));
+  }
+  const feedback = $('feedback');
+  feedback.hidden = !submitted;
+  feedback.classList.toggle('wrong', Boolean(submitted && submitted !== q.answer));
+  $('verdict').textContent = !submitted ? '' : submitted === q.answer ? '回答正确' : '回答错误';
+  $('answer').textContent = submitted ? `参考答案 ${[...q.answer].join('、')}${submitted !== q.answer ? '　你的答案 ' + [...submitted].join('、') : ''}` : '';
+  $('reason').textContent = submitted ? q.explanation : '';
+  $('reference').textContent = submitted ? q.reference : '';
+  $('submit').hidden = Boolean(submitted);
+  $('submit').disabled = !selection;
+  $('retry').hidden = !submitted;
+  if (focusLetter) options.querySelector(`[data-letter="${focusLetter}"]`).focus();
+}
+
+function choose(letter) {
+  const q = current();
+  if (!q || showSummary || result(q)) return;
+  if (q.kind === '单选') selection = letter;
+  else selection = selection.includes(letter) ? selection.replace(letter, '') : [...selection, letter].sort().join('');
+  renderOptions(letter);
+}
+
+function submit() {
+  const q = current();
+  if (!q || showSummary || !selection || result(q)) return;
+  state.attempts[attemptKey(q)] = selection;
+  if (selection === q.answer) delete state.wrong[q.id];
+  else state.wrong[q.id] = true;
+  persist();
+  render();
+  $('next').focus();
+}
+
+function nextQuestion() {
+  const index = scope.indexOf(current());
+  const next = scope[index + 1] || scope.find(q => !result(q));
+  if (next && next.id !== currentId) go(next.id, true);
+  else if (!next) {
+    showSummary = true;
+    render();
+    $('review').focus();
+  }
+}
+
+for (const [index, label] of paperNames.entries()) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.dataset.paper = index;
+  $('papers').append(button);
+}
+$('papers').addEventListener('click', event => {
+  const button = event.target.closest('button[data-paper]');
+  if (!button || Number(button.dataset.paper) === state.paper) return;
+  state.paper = Number(button.dataset.paper);
+  rebuild();
+});
+$('modes').addEventListener('click', event => {
+  const button = event.target.closest('button[data-mode]');
+  if (button) enter(button.dataset.mode);
+});
+$('kind').addEventListener('change', event => {
+  state.kind = event.target.value;
+  rebuild();
+});
+for (const [index, label] of chapters.entries()) {
+  $('chapter').add(new Option(label, index + 1));
+}
+$('chapter').addEventListener('change', event => {
+  state.chapter = Number(event.target.value);
+  rebuild();
+});
+$('shuffle').addEventListener('click', () => {
+  if (state.order.length) state.order = [];
+  else {
+    state.order = bank.map(q => q.id);
+    for (let last = state.order.length - 1; last > 0; last--) {
+      const other = Math.floor(Math.random() * (last + 1));
+      [state.order[last], state.order[other]] = [state.order[other], state.order[last]];
+    }
+  }
+  rebuild(currentId);
+});
+$('favorite').addEventListener('click', () => {
+  if (state.saved[currentId]) delete state.saved[currentId];
+  else state.saved[currentId] = true;
+  persist();
+  render();
+});
+$('options').addEventListener('click', event => {
+  const button = event.target.closest('button[data-letter]');
+  if (button) choose(button.dataset.letter);
+});
+$('maps').addEventListener('click', event => {
+  const button = event.target.closest('button[data-id]');
+  if (button) go(button.dataset.id, true);
+});
+$('prev').addEventListener('click', () => go(scope[scope.indexOf(current()) - 1].id, true));
+$('next').addEventListener('click', nextQuestion);
+$('submit').addEventListener('click', submit);
+$('retry').addEventListener('click', () => {
+  delete state.attempts[attemptKey(current())];
+  go(currentId, true);
+});
+$('review').addEventListener('click', () => go(scope[0].id, true));
+$('review-wrong').addEventListener('click', () => {
+  if (mode === 'wrong') {
+    collection = bank.filter(q => state.wrong[q.id]);
+    rebuild();
+  } else enter('wrong');
+});
+document.querySelector('[data-back]').addEventListener('click', () => enter('practice'));
+$('reset').addEventListener('click', () => {
+  const dialog = $('reset-dialog');
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+});
+$('reset-dialog').addEventListener('close', event => {
+  if (event.target.returnValue !== 'reset') return;
+  for (const q of scope) delete state.attempts[attemptKey(q)];
+  go(scope[0].id, true);
+});
+document.addEventListener('keydown', event => {
+  if ($('reset-dialog').open || !current() || showSummary || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select,input,textarea')) return;
+  if (/^[1-4]$/.test(event.key)) {
+    event.preventDefault();
+    choose(letters[Number(event.key) - 1]);
+  }
+  if (event.key === 'Enter' && (!event.target.closest('button') || event.target.closest('#options'))) {
+    event.preventDefault();
+    if (result(current())) nextQuestion();
+    else if (selection) submit();
+    else if (event.target.closest('.option')) choose(event.target.closest('.option').dataset.letter);
+  }
+});
+const progressKey = key + ':history-v2';
+const sessionKey = 'course-practice-share:shared-link-v1';
+const remoteURL = 'https://course-practice-share-sync.autumnzebu.chatgpt.site/v1/progress/' + courseId;
+const homeURL = 'https://rosngagsud.github.io/course-practice-share/';
+const keyPattern = /^[A-Za-z0-9_-]{43}$/;
+const knownRemote = new Set();
+let remoteCursor = 0;
+const fields = ['attempts', 'wrong', 'saved'];
+let journal = new Map();
+let tracked = Object.fromEntries(fields.map(field => [field, {...state[field]}]));
+let lastTime = 0;
+let syncKey = '';
+let synced = false;
+let busy = false;
+let syncTimer;
+let errorMessage = '';
+let canStore = true;
+const legacyId = (field, question, value) => 'legacy:' + [field, question, value].join(':');
+
+function validEvent(event) {
+  if (!event || typeof event.id !== 'string' || event.id.length > 180 ||
+      !fields.includes(event.field) || !Number.isSafeInteger(event.time) ||
+      event.time < 0 || typeof event.question !== 'string') return false;
+  const q = byId.get(event.question.replace(/^(wrong|saved)\//, ''));
+  if (!q || !/^(?:(?:wrong|saved)\/)?[\d\u4e00-\u9fff-]+$/.test(event.question)) return false;
+  if (event.field === 'attempts') {
+    return event.value === null || (typeof event.value === 'string' &&
+      /^(?=.)A?B?C?D?$/.test(event.value) &&
+      (q.kind !== '单选' || event.value.length === 1));
+  }
+  return event.question === q.id && (event.value === true || event.value === null);
+}
+
+function addEvents(events) {
+  if (!Array.isArray(events)) throw new Error('记录格式不正确');
+  for (const event of events) {
+    if (!validEvent(event) || journal.has(event.id)) continue;
+    journal.set(event.id, event);
+    lastTime = Math.max(lastTime, event.time);
+  }
+}
+
+function fromLegacy(legacy) {
+  const events = [];
+  for (const field of fields) {
+    for (const [question, value] of Object.entries(legacy?.[field] || {})) {
+      events.push({id:legacyId(field, question, value), time:0, field, question, value});
+    }
+  }
+  return events;
+}
+
+function compareEvents(a, b) {
+  return a.time - b.time || (a.id > b.id ? 1 : a.id < b.id ? -1 : 0);
+}
+
+function restoreLatest() {
+  const latest = new Map();
+  for (const event of journal.values()) {
+    const index = event.field + '/' + event.question;
+    const old = latest.get(index);
+    if (!old || compareEvents(event, old) > 0) latest.set(index, event);
+  }
+  for (const field of fields) state[field] = {};
+  for (const {field, question, value} of latest.values()) {
+    if (value !== null) state[field][question] = value;
+  }
+  tracked = Object.fromEntries(fields.map(field => [field, {...state[field]}]));
+}
+
+function importStored() {
+  const stored = localStorage.getItem(progressKey);
+  if (stored) addEvents(JSON.parse(stored).events);
+}
+
+function initProgress() {
+  try {
+    const stored = localStorage.getItem(progressKey);
+    if (stored) addEvents(JSON.parse(stored).events);
+    else addEvents(fromLegacy(state));
+  } catch {
+    addEvents(fromLegacy(state));
+  }
+  if (location.protocol === 'https:' && location.origin === new URL(homeURL).origin) {
+    const fragmentKey = new URLSearchParams(location.hash.slice(1)).get('sync') || '';
+    let savedKey = '';
+    try { savedKey = sessionStorage.getItem(sessionKey) || ''; } catch {}
+    syncKey = keyPattern.test(fragmentKey) ? fragmentKey : keyPattern.test(savedKey) ? savedKey : '';
+    if (syncKey) {
+      try { sessionStorage.setItem(sessionKey, syncKey); } catch {}
+      const backlink = document.querySelector('.brand a');
+      if (backlink) backlink.href = homeURL + '#sync=' + syncKey;
+    }
+  }
+  restoreLatest();
+}
+
+function writeHistory() {
+  try {
+    localStorage.setItem(progressKey, JSON.stringify({version:2, course:courseId, events:[...journal.values()]}));
+  } catch {
+    canStore = false;
+  }
+}
+
+function recordChanges() {
+  try { importStored(); } catch {}
+  let changed = false;
+  for (const field of fields) {
+    const old = tracked[field];
+    const current = state[field];
+    for (const question of new Set([...Object.keys(old), ...Object.keys(current)])) {
+      const value = current[question] ?? null;
+      if ((old[question] ?? null) === value) continue;
+      const time = Math.max(Date.now(), lastTime + 1);
+      const random = [...crypto.getRandomValues(new Uint32Array(4))].map(num => num.toString(16)).join('-');
+      addEvents([{id:random, time, field, question, value}]);
+      changed = true;
+    }
+  }
+  restoreLatest();
+  if (changed) { synced = false; scheduleSync(650); }
+  writeHistory();
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const history = [...journal.values()].filter(event => event.field === 'attempts' && event.value !== null).length;
+  $('history-count').textContent = '已留存 ' + history + ' 条作答';
+  $('storage-status').textContent = canStore ? '记录保存在本机' : '本机存储不可用，可立即导出';
+  $('progress-status').textContent = errorMessage || (busy ? '正在同步…' :
+    !syncKey ? '本机模式' : synced ? '已同步' : '待同步');
+  $('sync-now').hidden = !syncKey;
+  $('copy-sync-link').hidden = !syncKey;
+  $('online-instructions').textContent = syncKey
+    ? '打开同一个专属入口，就能在其他设备接着刷。'
+    : '打开你的专属入口，即可自动同步。';
+  if ($('history-details').open) renderHistory();
+}
+
+function renderHistory() {
+  const recent = [...journal.values()]
+    .filter(event => event.field === 'attempts' && event.value !== null)
+    .sort((a, b) => compareEvents(b, a))
+    .slice(0, 30);
+  $('history-list').replaceChildren();
+  for (const event of recent) {
+    const q = byId.get(event.question.split('/').at(-1));
+    const row = document.createElement('li');
+    row.textContent = [event.time ? new Date(event.time).toLocaleString('zh-CN') : '原版记录',
+      paperNames[q.paper], q.kind + '第 ' + q.number + ' 题',
+      '作答 ' + event.value, event.value === q.answer ? '答对' : '答错'].join(' · ');
+    $('history-list').append(row);
+  }
+}
+
+$('history-details').addEventListener('toggle', () => {
+  if ($('history-details').open) renderHistory();
+});
+
+function scheduleSync(delay) {
+  if (!syncKey) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncProgress, delay);
+}
+
+async function requestProgress(method, path = '', body) {
+  return fetch(remoteURL + path, {
+    method,
+    headers:{'X-Practice-Key':syncKey, ...(body ? {'Content-Type':'application/json'} : {})},
+    body:body ? JSON.stringify(body) : undefined,
+    cache:'no-store',
+    referrerPolicy:'no-referrer',
+    signal:AbortSignal.timeout(15000)
+  });
+}
+
+async function readServerProgress() {
+  for (;;) {
+    const response = await requestProgress('GET', '?after=' + remoteCursor);
+    if (!response.ok) throw new Error(response.status === 401
+      ? '这个同步链接无法使用，记录仍在本机。' : '暂时没能读取云端记录，稍后会重试。');
+    const batch = await response.json();
+    if (!Number.isSafeInteger(batch.cursor) || batch.cursor < remoteCursor ||
+        (batch.more && batch.cursor === remoteCursor) || !Array.isArray(batch.events) ||
+        batch.events.some(event => !validEvent(event))) {
+      throw new Error('云端记录格式异常，当前作答已保留。');
+    }
+    addEvents(batch.events);
+    for (const event of batch.events) knownRemote.add(event.id);
+    remoteCursor = batch.cursor;
+    if (!batch.more) return;
+  }
+}
+
+async function syncProgress() {
+  if (!syncKey || busy) return false;
+  busy = true;
+  errorMessage = '';
+  updateProgressUI();
+  const initialId = currentId;
+  const hadAttempts = Object.keys(state.attempts).length > 0;
+  try {
+    await readServerProgress();
+    try { importStored(); } catch {}
+    restoreLatest();
+    writeHistory();
+    persistState();
+    if (!current() && mode !== 'practice') {
+      collection = bank.filter(q => state[mode][q.id]);
+      rebuild();
+    } else if (current() && !hadAttempts && !selection && !showSummary && currentId === initialId && result(current())) {
+      const unanswered = scope.find(question => !result(question));
+      if (unanswered) go(unanswered.id);
+      else render();
+    } else {
+      render();
+    }
+    const pending = [...journal.values()].filter(event => !knownRemote.has(event.id));
+    for (let start = 0; start < pending.length; start += 100) {
+      const events = pending.slice(start, start + 100);
+      const response = await requestProgress('POST', '', {events});
+      if (!response.ok) throw new Error('暂时没能同步新作答，记录仍在本机。');
+      const saved = await response.json();
+      if (!Array.isArray(saved.accepted) || events.some(event => !saved.accepted.includes(event.id))) {
+        throw new Error('云端未确认收到记录，稍后会重试。');
+      }
+      for (const event of events) knownRemote.add(event.id);
+    }
+    synced = [...journal.keys()].every(id => knownRemote.has(id));
+    if (!synced) scheduleSync(100);
+    return true;
+  } catch (error) {
+    synced = false;
+    errorMessage = error instanceof TypeError || error.name === 'TimeoutError'
+      ? '暂时没有连上同步服务，记录仍在本机。' : error.message;
+    return false;
+  } finally {
+    busy = false;
+    updateProgressUI();
+  }
+}
+
+$('progress-tools').addEventListener('click', () => {
+  updateProgressUI();
+  $('progress-dialog').showModal();
+});
+$('close-progress').addEventListener('click', () => $('progress-dialog').close());
+$('export-progress').addEventListener('click', () => {
+  const payload = {version:2, course:courseId, events:[...journal.values()], state};
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}));
+  link.download = courseId + '-progress-' + new Date().toISOString().slice(0,10) + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+$('import-progress').addEventListener('click', () => $('progress-file').click());
+$('progress-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const payload = JSON.parse(await file.text());
+    if (payload.version === 2 && payload.course === courseId) addEvents(payload.events);
+    else if (payload[key]?.attempts) addEvents(fromLegacy(payload[key]));
+    else if (payload.attempts) addEvents(fromLegacy(payload));
+    else throw new Error('该备份没有本课程的记录');
+    restoreLatest();
+    persist();
+    render();
+    errorMessage = '已合并备份，既有作答仍然留存。';
+    scheduleSync(500);
+  } catch (error) {
+    errorMessage = '导入失败。' + error.message;
+  } finally {
+    event.target.value = '';
+    updateProgressUI();
+  }
+});
+$('sync-now').addEventListener('click', () => syncProgress());
+$('copy-sync-link').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(homeURL + '#sync=' + syncKey);
+    errorMessage = '已复制专属入口。';
+  } catch {
+    errorMessage = '可从浏览器地址栏复制专属入口。';
+  }
+  updateProgressUI();
+});
+window.addEventListener('pagehide', () => {
+  if (!syncKey) return;
+  const events = [...journal.values()].filter(event => !knownRemote.has(event.id)).slice(0, 100);
+  if (!events.length) return;
+  fetch(remoteURL, {
+    method:'POST',
+    headers:{'Content-Type':'application/json', 'X-Practice-Key':syncKey},
+    body:JSON.stringify({events}),
+    referrerPolicy:'no-referrer',
+    keepalive:true,
+  }).catch(() => {});
+});
+$('online-settings').hidden = location.protocol !== 'https:';
+window.addEventListener('online', () => scheduleSync(50));
+window.addEventListener('focus', () => scheduleSync(50));
+window.addEventListener('storage', event => {
+  if (event.key !== progressKey || !event.newValue) return;
+  try {
+    addEvents(JSON.parse(event.newValue).events);
+    restoreLatest();
+    render();
+  } catch {}
+});
+setInterval(() => { if (!document.hidden) scheduleSync(50); }, 60000);
+initProgress();
+scheduleSync(50);
+
+rebuild();
+</script>
+</body>
+</html>

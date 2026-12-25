@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f4ef">
+<title>社会工作概论刷题室</title>
+<style>
+:root{color-scheme:light;--page:#f5f4ef;--white:#fff;--ink:#23243b;--muted:#666779;--line:#e5e3ec;--accent:#543ac1;--accent-dark:#432ca7;--lilac:#eee9ff;--green:#22664c;--mint:#e8f6ee;--red:#a42c45;--rose:#ffedf0;--radius:20px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.46}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8c72ef;outline-offset:3px}
+[hidden]{display:none!important}
+header{background:#fffdf9;border-bottom:1px solid #e8e5eb}
+.top{max-width:1200px;margin:auto;min-height:73px;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-size:18px;font-weight:800;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.mark{display:grid;place-items:center;width:34px;height:34px;background:var(--accent);color:#fff;border-radius:9px;font-size:18px;font-family:"Songti SC",SimSun,serif}
+.nav,.row,.actions,.meta,.key,.paper-tabs,.legend{display:flex;align-items:center;gap:8px}
+.nav button,.paper-tabs button,.tool,.page-btn,.map button{background:transparent;border:1px solid transparent;border-radius:9px;font-weight:650}
+.nav button{padding:7px 12px;color:var(--muted)}
+.nav button[aria-pressed=true],.paper-tabs button[aria-pressed=true]{background:var(--lilac);color:var(--accent-dark)}
+.nav button:hover,.tool:hover,.page-btn:hover:not(:disabled){background:#f3efff;color:var(--accent-dark)}
+.shell{max-width:1200px;margin:auto;padding:28px 28px 34px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#272044;color:#fff;border-radius:var(--radius);padding:23px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border:1px solid #8270be55;border-radius:50%;width:425px;height:320px;right:115px;top:-110px;transform:rotate(-25deg)}
+.hero::after{right:72px;top:-99px;box-shadow:0 0 0 18px #8270be20,0 0 0 36px #8270be20,0 0 0 54px #8270be20}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,3.1vw,37px);letter-spacing:.035em;line-height:1.32}
+.hero p{color:#dfd7f6;margin-top:7px;font-size:14px}
+.hero-count{display:flex;align-items:baseline;gap:8px;color:#eee7ff;white-space:nowrap}
+.hero-count strong{font:700 42px/1 Georgia,serif;color:#fff}
+.controls{padding:19px 0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.paper-tabs{flex-wrap:wrap}
+.paper-tabs button{padding:7px 12px}
+.paper-tabs button:hover{background:#eee9fa}
+select,.tool,.page-btn{padding:7px 11px;border:1px solid var(--line);background:#fff;border-radius:9px}
+.tool[aria-pressed=true]{border-color:#c6b9f7;background:var(--lilac);color:var(--accent-dark)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 286px;align-items:start;gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius)}
+.question{padding:24px 27px}
+.qhead,.qfoot,.sidehead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.meta{flex-wrap:wrap;color:var(--muted);font-size:13px}
+.type{display:inline-block;padding:3px 9px;border-radius:6px;background:var(--lilac);color:var(--accent-dark);font-weight:750}
+.stem{font-size:clamp(18px,2vw,23px);line-height:1.55;overflow-wrap:anywhere;margin:16px 0 5px}
+.hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+.options{display:grid;gap:8px}
+.option{width:100%;min-height:49px;display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 11px;line-height:1.5}
+.option .letter{flex:none;width:30px;height:30px;border-radius:7px;background:#f2f1f7;display:grid;place-items:center;font-weight:750}
+.option:hover:not([aria-disabled=true]){border-color:#a28be8;background:#faf8ff}
+.option[aria-pressed=true],.option[aria-checked=true]{border-color:#9580df;background:#f5f0ff}
+.option[aria-pressed=true] .letter,.option[aria-checked=true] .letter{background:#e4d9ff;color:var(--accent-dark)}
+.option[aria-disabled=true]{cursor:default}
+.option.good{background:var(--mint);border-color:#a8d3bd;color:var(--green)}
+.option.bad{background:var(--rose);border-color:#e9aaba;color:var(--red)}
+.option.good .letter,.option.bad .letter{background:#ffffffbc;color:inherit}
+.feedback{display:flex;gap:8px 15px;align-items:baseline;flex-wrap:wrap;border-radius:9px;margin-top:12px;padding:8px 12px;background:var(--mint);color:var(--green)}
+.feedback.wrong{background:var(--rose);color:var(--red)}
+.qfoot{border-top:1px solid var(--line);margin-top:17px;padding-top:15px;flex-wrap:wrap}
+.primary{border:1px solid var(--accent);border-radius:9px;padding:8px 15px;background:var(--accent);color:white;font-weight:750}
+.primary:hover:not(:disabled){background:var(--accent-dark)}
+.side{padding:19px}
+.sidehead h2{font-size:16px}
+.sidehead span,.stats,.legend,.keyboard,.empty p,.summary p{color:var(--muted);font-size:13px}
+.bar{height:7px;margin:11px 0;border-radius:10px;background:#efedf5;overflow:hidden}
+.bar span{height:100%;display:block;background:var(--accent);border-radius:inherit}
+.stats{display:flex;justify-content:space-between;gap:6px}
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-top:7px}
+.map.long{max-height:230px;overflow-y:auto;padding:2px 4px 2px 2px}
+.map button{height:33px;background:#f4f3f8;color:#55556c;font-size:13px;padding:0}
+.map button:hover{border-color:#9884d8}
+.map button.good,.dot.good{background:var(--mint);color:var(--green)}
+.map button.bad,.dot.bad{background:var(--rose);color:var(--red)}
+.map button[aria-current=true]{border:2px solid var(--accent);color:var(--accent-dark)}
+.map-label{margin-top:12px;font-size:13px;font-weight:700;color:var(--muted)}
+.legend{margin-top:14px;flex-wrap:wrap;font-size:12px;column-gap:10px}
+.dot{display:inline-block;width:10px;height:10px;background:#eeedf4;border-radius:3px;margin-right:4px}
+.sidefooter{display:flex;justify-content:space-between;align-items:center;gap:7px;margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
+.link-button{background:none;border:0;color:var(--accent-dark);padding:4px;font-size:13px;font-weight:650}
+.link-button:hover{text-decoration:underline}
+.keyboard{margin-top:13px}
+kbd{border:1px solid #ddd9e9;background:#fff;border-radius:4px;padding:0 4px;font:inherit}
+.empty,.summary{padding:36px 25px}
+.empty p,.summary p{margin:8px 0 16px;font-size:15px}
+.empty h2,.summary h2{font-size:24px}
+dialog{border:1px solid var(--line);border-radius:16px;padding:24px;max-width:min(420px,calc(100% - 28px));color:var(--ink)}
+dialog::backdrop{background:#21173570}
+dialog h2{font-size:20px}
+dialog p{margin:8px 0 17px}
+dialog form{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.map{grid-template-columns:repeat(10,minmax(0,1fr))}.map button{height:36px}.hero-count strong{font-size:34px}}
+@media(max-width:540px){.top,.shell{padding-left:14px;padding-right:14px}.top{min-height:62px}.brand{font-size:15px;gap:6px}.mark{width:27px;height:27px;font-size:15px}.nav{gap:3px}.nav button{font-size:13px;padding:6px 7px}.shell{padding-top:14px}.hero{padding:17px 15px;border-radius:14px}.hero p{font-size:12px}.hero-count{gap:3px;font-size:11px}.hero-count strong{font-size:25px}.controls{padding:12px 0;gap:8px}.paper-tabs{gap:2px;display:grid;grid-template-columns:1.35fr repeat(5,1fr);width:100%}.paper-tabs button{font-size:13px;padding:5px 1px;white-space:nowrap}.question{padding:16px 14px}.card{border-radius:15px}.qhead .tool,.qfoot button{font-size:13px}.qfoot{gap:7px}.qfoot .actions{gap:5px}.page-btn,.primary{padding-left:9px;padding-right:9px}.keyboard{display:none}}
+
+#favorite{white-space:nowrap;flex-shrink:0}
+#chapter{max-width:205px;min-width:0}
+#progress-dialog{width:min(490px,calc(100% - 28px));max-width:none}
+#progress-dialog h3{margin-top:14px;font-size:16px}
+#progress-dialog p{margin:6px 0 10px}
+#history-details{margin-top:11px;font-size:13px}
+#history-details summary{cursor:pointer;color:var(--accent-dark)}
+#history-list{max-height:180px;overflow:auto;padding-left:24px}
+.explanation{width:100%;padding-top:7px;border-top:1px solid #22664c33;font-size:14px;color:var(--ink);line-height:1.65}
+.explanation #reference{display:block;margin-top:4px;color:var(--muted);font-size:12px}
+.brand a{color:inherit;text-decoration:none}
+@media(max-width:700px){.paper-tabs{grid-template-columns:repeat(auto-fit,minmax(58px,1fr));width:100%;display:grid}}
+@media(max-width:540px){.top{flex-wrap:wrap;gap:6px;padding-top:8px;padding-bottom:8px}.brand{font-size:14px}.nav button{padding-left:5px;padding-right:5px}#chapter{max-width:150px}.controls>div{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">社</span><a href="./" aria-label="返回课程首页">社会工作概论刷题室</a></div>
+    <nav class="nav" aria-label="练习模式" id="modes">
+      <button type="button" data-mode="practice">套卷练习</button>
+      <button type="button" data-mode="wrong">错题本</button>
+      <button type="button" data-mode="saved">收藏</button>
+    </nav>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><h1>社会工作概论</h1><p>12 套练习 · 含 4 套新增题</p></div>
+    <div class="hero-count"><strong>288</strong> 道题</div>
+  </section>
+  <div class="controls">
+    <nav class="paper-tabs" id="papers" aria-label="选择套卷"></nav>
+    <div class="row" id="filters">
+      <select id="kind" aria-label="筛选题型"><option value="all">全部题型</option><option value="单选">单项选择</option><option value="多选">多项选择</option></select>
+      <select id="chapter" aria-label="筛选考点"><option value="0">全部考点</option></select><button type="button" class="tool" id="shuffle">乱序</button><button type="button" class="tool" id="progress-tools">答题记录</button>
+    </div>
+  </div>
+  <div class="layout">
+    <div>
+      <article class="card question" id="question" aria-labelledby="stem">
+        <div class="qhead">
+          <div class="meta"><span class="type" id="type"></span><span id="origin"></span></div>
+          <button type="button" class="tool" id="favorite"></button>
+        </div>
+        <h2 class="stem" id="stem" tabindex="-1"></h2>
+        <p class="hint" id="hint"></p>
+        <div class="options" id="options" aria-label="答题选项"></div>
+        <div class="feedback" id="feedback" role="status" hidden><strong id="verdict"></strong><span id="answer"></span><div class="explanation"><p id="reason"></p><span id="reference"></span></div></div>
+        <div class="qfoot">
+          <button type="button" class="page-btn" id="prev">上一题</button>
+          <div class="actions">
+            <button type="button" class="page-btn" id="retry" hidden>重做本题</button>
+            <button type="button" class="primary" id="submit">提交答案</button>
+            <button type="button" class="page-btn" id="next">下一题</button>
+          </div>
+        </div>
+      </article>
+      <section class="card empty" id="empty" hidden><h2 id="empty-title"></h2><p id="empty-text"></p><button type="button" class="primary" data-back>去套卷练习</button></section>
+      <section class="card summary" id="summary" hidden><h2>本组答完了</h2><p id="summary-text"></p><div class="actions"><button type="button" class="primary" id="review">返回答题卡</button><button type="button" class="page-btn" id="review-wrong">去错题本</button></div></section>
+      <p class="keyboard" id="keyboard">快捷键 <kbd>1</kbd>–<kbd>4</kbd> 选答案，<kbd>Enter</kbd> 提交或继续</p>
+    </div>
+    <aside class="card side" id="side" aria-label="答题卡">
+      <div class="sidehead"><h2>答题卡</h2><span id="position"></span></div>
+      <div class="bar" role="progressbar" aria-label="本组作答进度" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+      <div class="stats"><span id="progress"></span><span id="accuracy"></span></div>
+      <div id="maps"></div>
+      <div class="legend"><span><i class="dot"></i>未作答</span><span><i class="dot good"></i>答对</span><span><i class="dot bad"></i>答错</span></div>
+      <div class="sidefooter"><span class="stats" id="storage-status">进度保存在本机</span><button type="button" class="link-button" id="reset">重做本组</button></div>
+    </aside>
+  </div>
+</main>
+<dialog id="reset-dialog">
+  <form method="dialog" style="display:block">
+    <h2>重做本组</h2><p>从头练习这一组。历史作答、错题和收藏会继续保留。</p>
+    <div class="actions" style="justify-content:flex-end"><button class="page-btn" value="cancel">取消</button><button class="primary" value="reset">重做</button></div>
+  </form>
+</dialog>
+<dialog id="progress-dialog" aria-labelledby="progress-title">
+  <div class="qhead"><h2 id="progress-title">答题记录</h2><button type="button" id="close-progress" class="page-btn">关闭</button></div>
+  <p id="history-count"></p>
+  <div class="actions"><button type="button" class="page-btn" id="export-progress">导出记录</button><button type="button" class="page-btn" id="import-progress">合并备份</button></div>
+  <details id="history-details"><summary>查看最近 30 条作答</summary><ol id="history-list"></ol></details>
+  <input type="file" id="progress-file" accept="application/json,.json" hidden>
+  <section id="online-settings">
+    <h3>跨设备同步</h3>
+    <p id="online-instructions"></p>
+    <div class="actions"><button type="button" class="page-btn" id="sync-now" hidden>立即同步</button><button type="button" class="page-btn" id="copy-sync-link" hidden>复制专属入口</button></div>
+  </section>
+  <p id="progress-status" role="status">本机模式</p>
+</dialog>
+<script>
+'use strict';
+const bank = [{"id":"1-单选-1","paper":1,"kind":"单选","number":1,"chapter":1,"stem":"几家慈善机构发现重复发放救济，于是共享访视记录、调查求助者处境，再协调各方资源。这个做法最接近哪一历史传统？","options":["睦邻运动","慈善组织会社","英国战后福利国家的普惠福利","儿童福利运动"],"answer":"B","explanation":"慈善组织会社通过访视、需求评估、文书记录和机构协调来组织救济，推动了个案工作的专业化。","reference":"复习提纲 · 第 1–2 页"},{"id":"1-单选-2","paper":1,"kind":"单选","number":2,"chapter":2,"stem":"社工联系家长，与社区机构合作，并跟进已经离校的学生。这最符合哪种学校社会工作方式？","options":["治疗型","变迁型","社区—学校型","学校内部行政管理"],"answer":"C","explanation":"社区—学校型的关键是把服务延伸到校外，连接家庭、学校与社区，还可开展离校学生的跟踪服务。","reference":"复习提纲 · 第 11 页"},{"id":"1-单选-3","paper":1,"kind":"单选","number":3,"chapter":3,"stem":"督导发现新社工尚不能独立开展某项服务，于是安排培训并请有资质的同事接手。最直接体现哪项专业价值？","options":["能力","诚实","服务","社会关系的重要性"],"answer":"A","explanation":"专业能力要求在自身胜任范围内开展实务，并持续发展知识和技能。","reference":"复习提纲 · 第 19–20 页"},{"id":"1-单选-4","paper":1,"kind":"单选","number":4,"chapter":4,"stem":"第一次面谈时，社工说明机构服务范围，澄清求助者的期望，并判断是否需要转介。最符合哪个阶段？","options":["制订服务计划","介入","结案","接案与建立专业关系"],"answer":"D","explanation":"接案阶段主要明确求助意愿、初步评估、建立关系并决定接案或转介。","reference":"复习提纲 · 第 24–25 页"},{"id":"1-单选-5","paper":1,"kind":"单选","number":5,"chapter":5,"stem":"社工开设小组，主要教授照顾者如何安排照护记录、识别可用资源并练习沟通方法。按首要目标，它属于哪类小组？","options":["成长小组","兴趣小组","教育小组","服务或志愿者小组"],"answer":"C","explanation":"教育小组以学习知识及掌握技能为主要目标。题干的主要活动是结构化学习和练习。","reference":"复习提纲 · 第 32 页"},{"id":"1-单选-6","paper":1,"kind":"单选","number":6,"chapter":6,"stem":"社区服务拟将闲置空间改造为居民阅览室。就“建成并开放阅览室”而言，它是哪种目标？","options":["任务目标","过程目标","直接目标","人际增权目标"],"answer":"A","explanation":"任务目标着重完成具体事项、解决特定问题。相较之下，居民通过参与培养协商能力，才是过程目标。","reference":"复习提纲 · 第 41 页"},{"id":"1-单选-7","paper":1,"kind":"单选","number":7,"chapter":7,"stem":"学生出勤下降时，家庭成员的相处方式、学校回应和朋辈关系也随之改变。社工着重分析这些子系统如何相互影响。最符合哪一理论？","options":["标签理论","行为主义理论","叙事治疗理论","社会系统理论"],"answer":"D","explanation":"社会系统理论把人及其生活环境当作互相依赖的系统，分析不同子系统的循环互动与协调。","reference":"复习提纲 · 第 47–48 页"},{"id":"1-单选-8","paper":1,"kind":"单选","number":8,"chapter":8,"stem":"家庭支持和市场渠道都无法满足基本需求后，公共救济才提供临时帮助。按蒂特马斯的分类，这主要属于哪个模型？","options":["工作能力—成绩模型","剩余福利模型","制度性再分配模型","社区照顾模式"],"answer":"B","explanation":"剩余福利模型优先依赖家庭和市场，二者失灵后福利设施才临时介入。","reference":"复习提纲 · 第 56 页"},{"id":"1-单选-9","paper":1,"kind":"单选","number":9,"chapter":1,"stem":"服务者搬进贫困社区，与居民共同生活，再按居民需要开展法律服务和教育活动。它最典型地体现了哪种历史传统？","options":["慈善组织会社的救助资格调查","济贫院的院内救济","单位体制下的行政服务","睦邻运动"],"answer":"D","explanation":"睦邻运动强调驻入贫困社区，与居民共同生活，从社区实际需要出发，并关注贫困背后的结构因素。","reference":"复习提纲 · 第 3 页"},{"id":"1-单选-10","paper":1,"kind":"单选","number":10,"chapter":2,"stem":"社工联系当地公益机构，为经济困难家庭争取托育名额。按这项具体行动判断，主要体现哪一角色？","options":["政策影响者","资源获取者","治疗者","协调者"],"answer":"B","explanation":"重点是寻找并争取服务对象所需的托育资源。若主要工作是调和多方关系，才更贴近协调者。","reference":"复习提纲 · 第 15 页"},{"id":"1-单选-11","paper":1,"kind":"单选","number":11,"chapter":3,"stem":"按照课程的伦理原则筛查法，当案主自决与保护生命发生冲突时，哪项原则优先？","options":["保护生命","自由自主","隐私保密","真诚"],"answer":"A","explanation":"保护生命在课程所列筛查排序中居首，自由自主和隐私保密排在其后。这里考查的是原则优先级。","reference":"复习提纲 · 第 21–22 页"},{"id":"1-单选-12","paper":1,"kind":"单选","number":12,"chapter":4,"stem":"社工已接案，接下来访谈家庭、了解同伴关系并梳理其与环境的互动，以确定介入点。属于哪一步？","options":["接案决定","结案回访","问题与需求预估","服务效果评估"],"answer":"C","explanation":"预估同时收集个人和环境资料，再据此分析需求和问题的关系，确定介入点。","reference":"复习提纲 · 第 25–26 页"},{"id":"1-单选-13","paper":1,"kind":"单选","number":13,"chapter":5,"stem":"照顾者在小组中互相交流可行做法，互为情绪支持，小组同时链接外部支持网络。最贴近哪种模式？","options":["互动模式","治疗模式","社会目标模式","社会策划模式"],"answer":"A","explanation":"互动模式把小组视为互助系统，通过成员彼此支持及与外部环境的相互作用来增强功能。","reference":"复习提纲 · 第 34 页"},{"id":"1-单选-14","paper":1,"kind":"单选","number":14,"chapter":6,"stem":"一片小区邻里关系疏远。社工先动员楼栋居民共同议事、培养骨干，让居民逐渐能够自主组织事务。主要属于哪种模式？","options":["社会策划模式","社会行动模式","社区照顾模式","地区发展模式"],"answer":"D","explanation":"地区发展强调居民广泛参与、自助互助和社区能力建设，重视过程目标。","reference":"复习提纲 · 第 41–42 页"},{"id":"1-单选-15","paper":1,"kind":"单选","number":15,"chapter":7,"stem":"一名学生两次迟到后被普遍称作“无可救药”，随后逐渐认同这一称呼并持续违反纪律。该转变最符合哪个概念？","options":["初级越轨","次级越轨","基线测量","权力和控制期"],"answer":"B","explanation":"初级越轨指最初的违规行为。标签被他人反复施加并为当事人内化，进而影响后续行为，是次级越轨的典型过程。","reference":"复习提纲 · 第 48–49 页"},{"id":"1-单选-16","paper":1,"kind":"单选","number":16,"chapter":8,"stem":"某福利安排依据员工的工作表现和生产贡献决定待遇，福利被视为经济活动的配套。这最接近哪个模型？","options":["剩余福利模型","制度性再分配模型","工作能力—成绩模型","社会行动模式"],"answer":"C","explanation":"工作能力—成绩模型把福利分配与个人的能力、表现和生产力联系起来。","reference":"复习提纲 · 第 57 页"},{"id":"1-多选-1","paper":1,"kind":"多选","number":1,"chapter":1,"stem":"下列哪些说法符合课程对社会工作两大公认起源的介绍？","options":["慈善组织会社推动跨机构协调并发展访视和个案记录","睦邻运动主要把贫困归因于贫困者个人品格","睦邻运动促进团体工作和社区工作方法的发展","慈善组织会社与睦邻运动都以济贫院强制劳动为主要手段"],"answer":"AC","explanation":"慈善组织会社侧重组织慈善救济并发展个案方法，睦邻运动强调社区需求与结构问题，推动了团体工作和社区工作。","reference":"复习提纲 · 第 1–4 页"},{"id":"1-多选-2","paper":1,"kind":"多选","number":2,"chapter":2,"stem":"哪些因素可以解释社会工作实务领域为什么不断扩大？","options":["所有服务都逐渐缩小为传统物质救济","社会问题增多并趋于复杂","不同地区的基本服务需求逐渐完全一致","人们更重视生活质量"],"answer":"BD","explanation":"课程列出的问题增多、复杂化和生活质量受到关注，都促使实务领域扩大。专业能力增强也是原因。服务扩展并不局限于传统物质救济，不同地区的基本需求也可能有差异。","reference":"复习提纲 · 第 10–11 页"},{"id":"1-多选-3","paper":1,"kind":"多选","number":3,"chapter":3,"stem":"以下哪些是提纲引用的专业伦理守则所列核心价值？","options":["服务","社会公正","机构声誉优先","人的尊严与价值"],"answer":"ABD","explanation":"该守则列出的价值包括服务、社会公正、人的尊严与价值、社会关系的重要性、诚实和能力。","reference":"复习提纲 · 第 19–20 页"},{"id":"1-多选-4","paper":1,"kind":"多选","number":4,"chapter":4,"stem":"编制个案服务计划时，哪些做法符合课程原则？","options":["只要双方同意，目标可以超出机构职能","与案主共同讨论目标","结合案主解题能力与工作者专长","先由工作者单方面敲定目标，案主只在结案时知悉"],"answer":"BC","explanation":"服务目标应在机构职能和专业能力范围内，由双方结合案主情况协商。达成目标后再通过契约确认分工。","reference":"复习提纲 · 第 26 页"},{"id":"1-多选-5","paper":1,"kind":"多选","number":5,"chapter":5,"stem":"下列哪些描述符合小组类型的划分？","options":["成员关系正式、以分工完成任务的团队一定是自然小组","由法院要求参加的矫正小组应归为志愿小组","亲密、直接互动的家庭可以属于初级小组","由机构为特定目的招募成员的教育小组可以属于组成小组"],"answer":"CD","explanation":"初级与次级按关系划分，自然与组成按起源划分，志愿与强制按参与意愿划分。组织正式程度不能说明它是否自然形成。","reference":"复习提纲 · 第 30–31 页"},{"id":"1-多选-6","paper":1,"kind":"多选","number":6,"chapter":6,"stem":"以下哪些是社区工作的过程目标？","options":["培养居民骨干主持会议的能力","建立不同居民群体之间的长期协作关系","完成一项公共通道的翻修","按计划建成一处阅览室"],"answer":"AB","explanation":"过程目标着重居民能力和合作关系，翻修通道、建成阅览室是要交付的具体任务结果。","reference":"复习提纲 · 第 41 页"},{"id":"1-多选-7","paper":1,"kind":"多选","number":7,"chapter":7,"stem":"从增权或倡导理论来看，哪些行动可以回应轮椅使用者面临的出行障碍？","options":["帮助当事人认识到有权使用公共空间","协助多个受影响居民组织起来并提出共同诉求","将个人慰问作为唯一措施，并劝其不再参与公共活动","支持居民与管理方协商制度和环境改造"],"answer":"ABD","explanation":"课程将增权延伸至个人意识、人际联结和社会倡导。三个层面都能提升当事人影响自己生活的能力。","reference":"复习提纲 · 第 50–51 页"},{"id":"1-多选-8","paper":1,"kind":"多选","number":8,"chapter":8,"stem":"按提纲，哪些是社会福利制度的构成要素？","options":["物质与资金等资源","提供服务的组织与人力","服务对象及外部制度、环境系统","仅取决于个人的志愿捐赠意愿"],"answer":"ABC","explanation":"课程列出资源、组织、人力、服务对象、外部制度和环境系统。个人捐赠可以是资源来源之一。","reference":"复习提纲 · 第 56 页"},{"id":"2-单选-1","paper":2,"kind":"单选","number":1,"chapter":1,"stem":"20 世纪上半叶的中国，哪一事例直接体现了医务社会工作的早期实践？","options":["燕京大学设社会学与社会服务系，开设专业课程","国家决定恢复社会学学科建设","北平协和医院设社会服务部，为困难患者联系救助并促进医患沟通","高校恢复社会工作本科专业招生"],"answer":"C","explanation":"协和医院的社会服务部针对患者及其生活环境提供个案援助。燕京大学的例子主要体现专业教育的发展。","reference":"复习提纲 · 第 6 页"},{"id":"2-单选-2","paper":2,"kind":"单选","number":2,"chapter":2,"stem":"夫妻冲突和一方失业影响了家庭分工与亲子关系，社工把整个家庭作为服务对象。这最直接属于什么服务领域？","options":["家庭社会工作","学校社会工作","职业康复服务","老年人社会工作"],"answer":"A","explanation":"家庭社会工作的服务对象是整个家庭，关注家庭关系与失业、疾病、迁移等事件如何共同影响家庭生活。","reference":"复习提纲 · 第 12 页"},{"id":"2-单选-3","paper":2,"kind":"单选","number":3,"chapter":3,"stem":"如果一项资源分配方案造成部分人获得较多利益，但同时使最少受惠者的处境得到改善，最直接对应提纲中罗尔斯的哪项原则？","options":["平等自由原则","隐私保密原则","最小伤害原则","不平等原则"],"answer":"D","explanation":"提纲将第二项称为不平等原则，关注社会经济差异能否给所有人、尤其是处境最不利者带来利益。","reference":"复习提纲 · 第 18–19 页"},{"id":"2-单选-4","paper":2,"kind":"单选","number":4,"chapter":4,"stem":"社工在服务开始前记录案主每周参与社区活动的次数，之后用相同指标连续记录变化。最贴切的评估方法是什么？","options":["服务对象满意度测量","基线测量","任务完成五级评分","初步接案评估"],"answer":"B","explanation":"服务前的记录形成比较基准，服务期间或之后用同一指标与基线比较，适合观察变化趋势。","reference":"复习提纲 · 第 28 页"},{"id":"2-单选-5","paper":2,"kind":"单选","number":5,"chapter":5,"stem":"小组围绕居民公共事务展开，重点培养成员的民主参与意识、公共责任与组织能力。最符合哪种小组工作模式？","options":["治疗模式","互动模式","临床个案模式","社会目标模式"],"answer":"D","explanation":"社会目标模式用集体活动培养参与和领导能力，强调群体力量对社会变迁的作用。","reference":"复习提纲 · 第 33 页"},{"id":"2-单选-6","paper":2,"kind":"单选","number":6,"chapter":6,"stem":"社工团队用问卷和现有设施数据核对停车需求，比较不同方案的成本与效果，再提出改造计划。最符合哪种模式？","options":["地区发展模式","社会策划模式","社会行动模式","社区照顾模式"],"answer":"B","explanation":"社会策划强调利用专业技术和理性分析解决具体问题，比较方案并重视任务结果。","reference":"复习提纲 · 第 42 页"},{"id":"2-单选-7","paper":2,"kind":"单选","number":7,"chapter":7,"stem":"社工和孩子约定把容易失控的愤怒叫“火山”，之后一起讨论“火山”什么时候影响了他。这首先运用了什么技巧？","options":["问题外化","任务完成评分","行为强化","成员甄选"],"answer":"A","explanation":"问题外化把人与问题区分开，以名字描述影响当事人的问题，方便双方观察它产生作用的情境。","reference":"复习提纲 · 第 52 页"},{"id":"2-单选-8","paper":2,"kind":"单选","number":8,"chapter":8,"stem":"政府承担基本福利责任，在市场之外依据需要提供普惠服务。这最接近哪一模型？","options":["剩余福利模型","工作能力—成绩模型","制度性再分配模型","地区发展模式"],"answer":"C","explanation":"制度性再分配模型把福利视为重要社会制度，以公民权和需要为依据，由政府承担首要责任。","reference":"复习提纲 · 第 57 页"},{"id":"2-单选-9","paper":2,"kind":"单选","number":9,"chapter":1,"stem":"按提纲，计划经济体制下由单位及行政干部承担的帮助职能，主要属于哪一种形态？","options":["行政性、非专业的社会工作","以独立执业为基础的专业个案工作","由专业协会统一派驻的社会工作","以志愿团体为主体的社区组织服务"],"answer":"A","explanation":"当时主要依靠政府行政框架和单位提供资源与帮助，提纲将这类职能归为行政性、非专业的社会工作。","reference":"复习提纲 · 第 6 页"},{"id":"2-单选-10","paper":2,"kind":"单选","number":10,"chapter":2,"stem":"社工发现多个服务对象都因一项不合理的资格规则受到排斥，于是汇总案例并向规则制定部门提交修订建议。首要体现哪一角色？","options":["服务提供者","资源获取者","照顾者","政策影响者"],"answer":"D","explanation":"行动针对造成问题的制度，并向制定者提供事实与分析，目的是推动规则调整。","reference":"复习提纲 · 第 14–15 页"},{"id":"2-单选-11","paper":2,"kind":"单选","number":11,"chapter":3,"stem":"机构对同等处境居民提供同质量的服务，同时为听障居民安排手语支持。最直接体现哪一伦理原则？","options":["真诚","差别平等","隐私保密","保护生命"],"answer":"B","explanation":"差别平等既要求同等情况平等对待，也允许按实际需要提供有针对性的支持，以促进实质平等。","reference":"复习提纲 · 第 21 页"},{"id":"2-单选-12","paper":2,"kind":"单选","number":12,"chapter":4,"stem":"个案已经达成目标。社工和案主回顾成果，共同讨论巩固改变及日后支持安排。这属于哪个阶段？","options":["问题与需求预估","制订服务计划","结案","首次接案"],"answer":"C","explanation":"结案包含总结进展、巩固改变、解除专业关系与做好记录，并可进行后续回访。","reference":"复习提纲 · 第 28 页"},{"id":"2-单选-13","paper":2,"kind":"单选","number":13,"chapter":5,"stem":"成员熟悉后开始争夺主持权、试探彼此地位，组内角色和规则逐渐成形。课程把这段发展称为什么？","options":["前属期","权力和控制期","分辨期","分离期"],"answer":"B","explanation":"权力和控制期的典型表现是成员围绕角色、地位和影响力进行竞争，并逐渐形成组织结构。","reference":"复习提纲 · 第 34 页"},{"id":"2-单选-14","paper":2,"kind":"单选","number":14,"chapter":6,"stem":"一群长期受到不合理规定影响的居民组成联盟，争取外部支持，集体要求规则调整和应得资源。主要采用哪种模式？","options":["社会策划模式","社区照顾模式","社会行动模式","治疗模式"],"answer":"C","explanation":"社会行动强调动员被忽视的群体，通过集体行动争取权利、资源与合理的制度改变。","reference":"复习提纲 · 第 42–43 页"},{"id":"2-单选-15","paper":2,"kind":"单选","number":15,"chapter":7,"stem":"社工问：“有没有一次你原本很想发火，却用自己的办法停下来了？”这个问题最直接在寻找什么？","options":["例外或闪亮时刻","最早的问题标签","外部奖励的种类","小组成员的权力排序"],"answer":"A","explanation":"例外指问题原本可能占上风、当事人却成功应对的时刻。它能为新的生活叙事提供真实材料。","reference":"复习提纲 · 第 53 页"},{"id":"2-单选-16","paper":2,"kind":"单选","number":16,"chapter":8,"stem":"在提供基本支持后，项目向参与者提供心理辅导，帮助其积累能力并提高社会参与。按提纲，这最能体现哪一概念？","options":["消极的福利","有条件的惩戒性救济","以生产绩效排序的福利","积极的福利"],"answer":"D","explanation":"积极福利重视人的发展，心理辅导被提纲当作增进能力或人力资本的例子。","reference":"复习提纲 · 第 56 页"},{"id":"2-多选-1","paper":2,"kind":"多选","number":1,"chapter":1,"stem":"下列哪些能体现中国社会工作教育的建立或恢复？","options":["协和医院为困难患者联系医药费减免","燕京大学建立社会学与社会服务系并系统开设课程","1980 年代高校开始招收社会工作与管理专业本科生","传统乡土社会的亲邻互助"],"answer":"BC","explanation":"燕京大学设系和改革开放后高校恢复本科招生属于专业教育。协和医院个案服务体现的是实务，亲邻互助属于传统社会支持。","reference":"复习提纲 · 第 5–7 页"},{"id":"2-多选-2","paper":2,"kind":"多选","number":2,"chapter":2,"stem":"按提纲对直接服务和间接服务的区分，下列哪些活动主要为直接服务创造条件？","options":["在会谈中直接为案主提供情绪支持","为面临生活困难的家庭当面提供物资","整理机构服务文书以支持后续跟进","开展机构服务研究，为调整项目提供依据"],"answer":"CD","explanation":"社会研究和服务文书是典型间接服务。直接面向服务对象提供支持或物资属于直接服务。","reference":"复习提纲 · 第 14 页"},{"id":"2-多选-3","paper":2,"kind":"多选","number":3,"chapter":3,"stem":"下列哪些做法符合提纲所列专业价值？","options":["认真对待案主文化差异并促进其负责任地自决","动员案主与支持者共同参与助人过程","以专业权威为由代替案主作出全部决定","为了让服务显得有效而修改评估数据"],"answer":"AB","explanation":"尊重文化差异和案主自决体现人的尊严与价值，联结支持者体现社会关系的重要性。代替案主决策会削弱自决，篡改数据违反诚实原则。","reference":"复习提纲 · 第 19–20 页"},{"id":"2-多选-4","paper":2,"kind":"多选","number":4,"chapter":4,"stem":"为了解一名青少年持续缺课的原因，哪些资料符合个案预估所要求的范围？","options":["本人对学校生活的感受和已有应对方式","家庭作息与照护安排","只凭登记表上的年龄排除其他资料","同伴、课堂及社区环境与其缺课行为的关系"],"answer":"ABD","explanation":"预估不能停留在个人属性，应结合身体心理、应对能力、家庭、同伴及其他环境，以及个人与环境的相互作用。","reference":"复习提纲 · 第 25–26 页"},{"id":"2-多选-5","paper":2,"kind":"多选","number":5,"chapter":5,"stem":"以下哪些行动适合对应的小组发展阶段？","options":["亲密期把成员对关系的投入视作小组已经结束的信号","前属期用低压力的活动帮助成员认识彼此","权力和控制期忽视角色竞争，假定所有成员已经建立稳定分工","分辨期借助成员成熟的合作能力共同制订实际方案"],"answer":"BD","explanation":"前属期成员仍有戒备，分辨期合作水平提高。亲密期关系变得更开放，真正面临结束的是之后的分离期。角色竞争是权力和控制期的常见现象。","reference":"复习提纲 · 第 34–35 页"},{"id":"2-多选-6","paper":2,"kind":"多选","number":6,"chapter":6,"stem":"采用社会策划模式时，哪些是典型的实施步骤？","options":["界定与分析社区问题","把个人对小组的归属感作为所有方案唯一的评估依据","先决定方案，再拒绝收集需求与环境证据","列出备选方案并比较效果"],"answer":"AD","explanation":"社会策划强调专业的需求分析和理性择优。方案评估要依据预设目标，归属感不能作为所有项目的唯一指标。","reference":"复习提纲 · 第 42 页"},{"id":"2-多选-7","paper":2,"kind":"多选","number":7,"chapter":7,"stem":"哪些做法符合叙事治疗的工作思路？","options":["由社工预先写好新的身份故事，要求当事人采用","与服务对象区分其身份和所经历的问题","寻找问题影响较小、当事人成功应对的经历","用单一负面标签概括当事人的固有人格"],"answer":"BC","explanation":"叙事治疗通过外化、寻找例外和共同重写故事来呈现当事人的能力。问题不等于人格，故事需要和当事人共同建构。","reference":"复习提纲 · 第 52–53 页"},{"id":"2-多选-8","paper":2,"kind":"多选","number":8,"chapter":8,"stem":"下列哪些措施更符合提纲对积极福利的理解？","options":["在满足基本需要的同时提供有助于个人成长的辅导","减少接受福利时的羞辱体验，促进社会融合","将公开羞辱设为接受帮助的先决条件","帮助有就业意愿的人发展相应技能和机会"],"answer":"ABD","explanation":"积极福利支持个人发展与社会融合。带有侮辱化附加条件的给付体现的是提纲所说的消极福利。","reference":"复习提纲 · 第 56 页"},{"id":"3-单选-1","paper":3,"kind":"单选","number":1,"chapter":1,"stem":"按提纲对 1834 年英国《新济贫法》的介绍，当时贫民通常需要通过哪一方式获得救济？","options":["凭公民身份领取普惠福利","由社区中心组织自愿互助后领取救济","凭职业表现领取分等级的福利","进入济贫院接受院内救济"],"answer":"D","explanation":"提纲描述的是以济贫院为核心的院内救济。进入济贫院常伴随强制劳动、限制自由和家庭成员分离。","reference":"复习提纲 · 第 4–5 页"},{"id":"3-单选-2","paper":3,"kind":"单选","number":2,"chapter":2,"stem":"一名居民在突发事件后失去住处，缺乏饮水和基本生活保障，社工先联络紧急安置。这最直接体现哪一功能？","options":["解困","救难","发展","政策评估"],"answer":"B","explanation":"救难针对已危及基本生存的紧急状态。困难尚未危及生存时，提供帮助更接近解困。","reference":"复习提纲 · 第 15–16 页"},{"id":"3-单选-3","paper":3,"kind":"单选","number":3,"chapter":3,"stem":"案主能理解不同日间服务方案的影响，没有明显安全风险。社工帮助比较利弊，由案主自己选择。主要遵循哪一原则？","options":["自由自主","生命质量","差别平等","保护生命"],"answer":"A","explanation":"自由自主强调案主在获得充分信息后按照自身价值作出决定，社工负责赋能和协助。","reference":"复习提纲 · 第 22 页"},{"id":"3-单选-4","paper":3,"kind":"单选","number":4,"chapter":4,"stem":"对一位因突发搬迁而遇到生活困难的案主，哪项更适合作为直接目标？","options":["逐步重建稳定的人际支持系统","形成长期独立应对困境的能力","在近期先落实临时食宿，缓解眼前的生活困难","实现长期自我发展与自我促进"],"answer":"C","explanation":"直接目标面向眼前最紧迫的问题。支持系统重建属中间目标，持续能力与自我发展更接近终极目标。","reference":"复习提纲 · 第 26–27 页"},{"id":"3-单选-5","paper":3,"kind":"单选","number":5,"chapter":5,"stem":"某深度支持小组从首次活动起固定成员，整个周期内通常不再接收新人。按进出自由程度，这是什么小组？","options":["封闭小组","开放小组","强制小组","初级小组"],"answer":"A","explanation":"封闭小组以较稳定的成员构成为特征，有利于信任和深入分享。是否强制加入是另一分类维度。","reference":"复习提纲 · 第 32 页"},{"id":"3-单选-6","paper":3,"kind":"单选","number":6,"chapter":6,"stem":"社区让家属、志愿者与专业机构共同支持需要照护的居民，帮助他们继续在社区生活。最契合哪种模式？","options":["社会行动模式","地区发展模式","社会策划模式","社区照顾模式"],"answer":"D","explanation":"社区照顾把亲友、邻里和志愿者等非正式资源与专业机构等正式系统相联结，帮助服务对象在社区生活。","reference":"复习提纲 · 第 43 页"},{"id":"3-单选-7","paper":3,"kind":"单选","number":7,"chapter":7,"stem":"社工观察到某行为只在特定环境中出现，准备改变相关环境反馈，帮助当事人学习新的反应方式。最贴近哪种理论？","options":["心理分析学理论","行为主义理论","标签理论","马克思主义理论"],"answer":"B","explanation":"行为主义理论聚焦可观察的行为及其环境条件，以学习新的反应方式促进改变。","reference":"复习提纲 · 第 47 页"},{"id":"3-单选-8","paper":3,"kind":"单选","number":8,"chapter":8,"stem":"同一社区中既有政府组织的困难救助，也有志愿机构开展的照顾者支持。按提纲的社会福利定义，应如何理解？","options":["只有政府发放金钱才属于社会福利","只有志愿机构提供的活动才属于社会福利","政府与志愿机构都可能开展有组织的福利活动","社会福利活动只允许在问题发生以后开展"],"answer":"C","explanation":"这一社会福利定义涵盖政府和志愿机构的有组织活动，既可以预防问题，也可以减轻问题或改善福祉。","reference":"复习提纲 · 第 56 页"},{"id":"3-单选-9","paper":3,"kind":"单选","number":9,"chapter":1,"stem":"英国福利国家形成过程中，哪种做法最能减少领取福利时被区分为“值得”或“不值得”的耻辱感？","options":["按道德品行调查结果分配救济","以社会权利为基础提供普惠性公共服务","通过降低济贫院待遇约束求助","将公共福利资格与个人生产力直接挂钩"],"answer":"B","explanation":"国家社会工作强调国家的服务责任和普惠性权利。符合条件的服务可以基于权利获得，减少以道德审查区分求助者带来的污名。","reference":"复习提纲 · 第 5 页"},{"id":"3-单选-10","paper":3,"kind":"单选","number":10,"chapter":2,"stem":"社工持续训练居民骨干主持议事、联络邻里。这项行动最直接体现哪一种助人功能？","options":["救难","解困","发展","社会行政"],"answer":"C","explanation":"训练着重发挥潜能和提高能力，居民今后可以更主动地解决问题，也是预防新问题的手段。","reference":"复习提纲 · 第 16 页"},{"id":"3-单选-11","paper":3,"kind":"单选","number":11,"chapter":3,"stem":"两种服务调整都可能给案主带来不便。社工逐项比较负面后果，选择预计伤害较小的一种。这里最直接体现哪项原则？","options":["最小伤害","生命质量","隐私保密","真诚"],"answer":"A","explanation":"当不同选项都可能产生损害时，最小伤害原则要求比较其影响，选择将伤害降到较低的方案。","reference":"复习提纲 · 第 22 页"},{"id":"3-单选-12","paper":3,"kind":"单选","number":12,"chapter":4,"stem":"社工按服务计划陪案主练习沟通，并随实际反应调整策略。当前主要处于哪个阶段？","options":["接案","制订服务计划","结案","介入"],"answer":"D","explanation":"介入指依计划采取实际行动，并根据案主及环境的变化调整工作方式。","reference":"复习提纲 · 第 27 页"},{"id":"3-单选-13","paper":3,"kind":"单选","number":13,"chapter":5,"stem":"专业人员将小组作为临床介入媒介，主要帮助成员矫正困扰他们的具体行为。哪一种模式最契合？","options":["社会目标模式","互动模式","治疗模式","地区发展模式"],"answer":"C","explanation":"治疗模式借助小组环境和专业干预改善个人心理与行为问题。地区发展是社区工作模式。","reference":"复习提纲 · 第 33–34 页"},{"id":"3-单选-14","paper":3,"kind":"单选","number":14,"chapter":6,"stem":"街道、社会组织、物业和居民代表共同议定公共空间管理规则并分担执行责任。该情境更突出哪种模式？","options":["社区治理模式","社会行动模式","社会策划模式","社区照顾模式"],"answer":"A","explanation":"社区治理强调多方主体协同供给公共物品、解决社区公共问题。题干突出共同决策与共同管理。","reference":"复习提纲 · 第 43–44 页"},{"id":"3-单选-15","paper":3,"kind":"单选","number":15,"chapter":7,"stem":"家庭冲突频发，社工发现成员在转述信息时常作过度推断，回应时又不向对方确认。哪种理论最直接帮助分析这类障碍？","options":["标签理论","社会目标模式","社会策划模式","沟通理论"],"answer":"D","explanation":"沟通理论聚焦信息的接收、评估和反馈，任务之一是改善沟通环节，减少人际误解。","reference":"复习提纲 · 第 49 页"},{"id":"3-单选-16","paper":3,"kind":"单选","number":16,"chapter":8,"stem":"某救助项目发放少量物资，但要求接受者公开接受贬损性审查，项目也无意支持其发展。最符合提纲里的哪一概念？","options":["积极的福利","消极的福利","工作能力—成绩模型的充分定义","制度性再分配模型的典型做法"],"answer":"B","explanation":"题干重点是领取福利带来的羞辱性条件以及对个人发展的忽视，这是提纲区分消极福利的依据。","reference":"复习提纲 · 第 56 页"},{"id":"3-多选-1","paper":3,"kind":"多选","number":1,"chapter":1,"stem":"按课程对社会工作全球定义的解读，哪些属于社会工作的核心原则？","options":["社会公正与人权","集体责任","以市场竞争力作为分配帮助的首要依据","尊重差异"],"answer":"ABD","explanation":"全球定义把社会公正、人权、集体责任和尊重差异列为核心原则，并将它们用于理解个人与社会结构的关系。","reference":"复习提纲 · 第 7–8 页"},{"id":"3-多选-2","paper":3,"kind":"多选","number":2,"chapter":2,"stem":"按提纲，残疾人康复服务可通过哪些方式开展？","options":["机构内康复","社区康复","职业康复","要求所有服务对象退出工作和社会参与"],"answer":"ABC","explanation":"课程列出机构内康复、社区康复和职业康复，并强调通过能力支持与环境改善促进社会参与。","reference":"复习提纲 · 第 12 页"},{"id":"3-多选-3","paper":3,"kind":"多选","number":3,"chapter":3,"stem":"根据课程的伦理筛查排序，哪些原则排在隐私保密之前？","options":["真诚","保护生命","最小伤害","生命质量"],"answer":"BCD","explanation":"隐私保密在第六位，保护生命、最小伤害和生命质量均排在它之前。真诚排第七。","reference":"复习提纲 · 第 21–23 页"},{"id":"3-多选-4","paper":3,"kind":"多选","number":4,"chapter":4,"stem":"哪些做法属于课程列出的个案评估方法？","options":["用服务前记录与服务后的情况比较","只根据社工的直觉给服务效果下结论","让案主用问卷评价接受服务的感受","依据分级尺度判断具体任务完成程度"],"answer":"ACD","explanation":"三项分别是基线测量、服务对象满意度测量和任务完成情况测量。课程还介绍了差别影响评分。","reference":"复习提纲 · 第 28 页"},{"id":"3-多选-5","paper":3,"kind":"多选","number":5,"chapter":5,"stem":"几位同处照顾困境的家属自行发起互助小组，自愿参加，社工偶尔提供场地和建议。可以如何描述这个小组？","options":["从组成方式看属于自然小组","从参与意愿看属于志愿小组","从组成方式看属于机构发起的组成小组","从主要目标和互助方式看属于自助小组"],"answer":"ABD","explanation":"小组由成员自发组成并自愿参与，靠经验分享相互支持。专业人员协助不改变其发起方式。","reference":"复习提纲 · 第 31–33 页"},{"id":"3-多选-6","paper":3,"kind":"多选","number":6,"chapter":6,"stem":"按社区照顾模式，哪些安排有助于服务对象融入社区？","options":["亲友和邻里在社区内提供日常支持","正式服务机构与非正式照顾网络合作","正式服务一旦介入，亲友和邻里的支持就应停止","无论需求如何，一律转入机构并切断原有社区联系"],"answer":"AB","explanation":"社区照顾支持正式服务与非正式网络合作，使当事人能够继续在社区生活和参与。","reference":"复习提纲 · 第 43–44 页"},{"id":"3-多选-7","paper":3,"kind":"多选","number":7,"chapter":7,"stem":"以下哪些“观察重点—理论”配对正确？","options":["观察环境条件对外显行为的影响—标签理论","社会反应与标签被内化—标签理论","家庭、学校等子系统相互依赖—社会系统理论","把问题从当事人身份中分离—叙事治疗理论"],"answer":"BCD","explanation":"前三组分别抓住社会标定、系统互赖和问题外化。外显行为与环境条件的关系更符合行为主义视角。","reference":"复习提纲 · 第 47–49、52 页"},{"id":"3-多选-8","paper":3,"kind":"多选","number":8,"chapter":8,"stem":"蒂特马斯三种模型的特点哪些配对正确？","options":["剩余福利模型—家庭与市场渠道失灵后暂时介入","制度性再分配模型—以家庭和市场完全失灵作为服务前提","工作能力—成绩模型—看重个人表现与生产力","制度性再分配模型—强调公民权利并按需要提供服务"],"answer":"ACD","explanation":"剩余福利、工作能力—成绩和制度性再分配的判别点分别是临时补缺、个人绩效与公民的福利权利。","reference":"复习提纲 · 第 56–57 页"},{"id":"4-单选-1","paper":4,"kind":"单选","number":1,"chapter":1,"stem":"一名社工协助失业者寻找培训机会，同时与机构协商放宽不必要的报名限制。这体现了社会工作使命的哪一特点？","options":["同时关注个人福祉及影响它的社会环境","服务应限于针对个人的情感支持","个人服务与推动社会改变只能择一","制度层面的改变只属于筹资工作"],"answer":"A","explanation":"提纲强调社会工作的双重关切。帮助个人满足需要与改善机构、社会环境可以在同一过程中推进。","reference":"复习提纲 · 第 7–10 页"},{"id":"4-单选-2","paper":4,"kind":"单选","number":2,"chapter":2,"stem":"为帮助学生适应快速变化的社会环境，社工在学校提供生涯规划、升学与就业适应辅导。以下哪类方式与其目的最贴切？","options":["治疗型学校社会工作","社区—学校型学校社会工作","儿童保护中的紧急救助","变迁型学校社会工作"],"answer":"D","explanation":"题干重在帮助学生应对社会变迁及生涯转换。治疗型更着重学生的心理与行为问题，社区—学校型侧重联结学校和社区。","reference":"复习提纲 · 第 11 页"},{"id":"4-单选-3","paper":4,"kind":"单选","number":3,"chapter":3,"stem":"“每个人都应平等享有言论与结社自由”最直接对应提纲中的哪项正义原则？","options":["不平等原则","平等自由原则","差别平等原则","生命质量原则"],"answer":"B","explanation":"罗尔斯的平等自由原则主要涉及基本公民自由。提纲中的不平等原则主要讨论社会经济利益如何分配。","reference":"复习提纲 · 第 18 页"},{"id":"4-单选-4","paper":4,"kind":"单选","number":4,"chapter":4,"stem":"案主说“我试过几次都失败了”。社工回应“反复努力却没有进展，听起来你很沮丧，我们可以慢慢了解发生了什么”。主要运用何种技巧？","options":["用个人经验劝告","对案主进行评价","同理心回应","要求案主回避负面感受"],"answer":"C","explanation":"社工从对方视角理解并回应感受，同时邀请他继续表达，体现接案中的同理心与倾听。","reference":"复习提纲 · 第 25 页"},{"id":"4-单选-5","paper":4,"kind":"单选","number":5,"chapter":5,"stem":"组员接纳彼此差异，较少争夺权力，能够按共同规范讨论并实施复杂的合作项目。这最符合哪个阶段？","options":["前属期","分辨期","权力和控制期","分离期"],"answer":"B","explanation":"分辨期也称差异期，组员认同和合作提升，对差异的接纳增强，并能够承担更复杂的共同任务。","reference":"复习提纲 · 第 35 页"},{"id":"4-单选-6","paper":4,"kind":"单选","number":6,"chapter":6,"stem":"社工已经初步取得居民信任，现在绘制社区地图并访谈居民，了解资源分布和未满足的需要。这主要属于哪个阶段？","options":["制定社区工作计划","实施社区工作计划","认识和分析社区","社区工作评估"],"answer":"C","explanation":"社区地图、访谈和需求梳理属于社区分析，其信息供后续计划与介入使用。","reference":"复习提纲 · 第 44 页"},{"id":"4-单选-7","paper":4,"kind":"单选","number":7,"chapter":7,"stem":"一项理论专门解释社会排斥如何产生，另一项理论则说明社工应如何组织介入。按提纲，前者属于哪一类？","options":["为社会工作的理论","社会工作的理论","直接服务角色模型","社区服务过程模型"],"answer":"A","explanation":"“为社会工作的理论”解释人与社会及问题成因。“社会工作的理论”侧重说明实务的性质、目的、过程和方法。","reference":"复习提纲 · 第 53 页"},{"id":"4-单选-8","paper":4,"kind":"单选","number":8,"chapter":8,"stem":"制度性再分配模型主张通过收入再分配，主要是为了达到什么目标？","options":["按照每人的劳动产出来确定全部福利待遇","奖励最具市场竞争力的人群","逐步把基本福利责任全部交给家庭","缩小贫富差距并保障基本生活水平"],"answer":"D","explanation":"制度性再分配模型把收入再分配视为改善公平和保障基本生活的重要机制。","reference":"复习提纲 · 第 57 页"},{"id":"4-单选-9","paper":4,"kind":"单选","number":9,"chapter":1,"stem":"社区团队把本地居民传授的互助经验与专业调查结合，共同设计一项服务。这最能体现哪项知识观？","options":["以统一理论直接替代当地人的经验","把服务使用者的经验视为无关材料","承认本土知识，知识可由专业人员与居民共同建构","只有正式出版的研究才能构成专业知识"],"answer":"C","explanation":"课程强调跨学科知识、本土知识与实践中共同创造，服务使用者可以通过对话参与知识建构。","reference":"复习提纲 · 第 8 页"},{"id":"4-单选-10","paper":4,"kind":"单选","number":10,"chapter":2,"stem":"服务对象、照顾者和机构对上门时间意见不同，社工召集各方讨论并达成排班共识。主要体现哪个角色？","options":["协调者","政策影响者","资源获取者","公众教育者"],"answer":"A","explanation":"这里需要处理相关各方关系并调和不同支持安排，属于协调者的工作。","reference":"复习提纲 · 第 15 页"},{"id":"4-单选-11","paper":4,"kind":"单选","number":11,"chapter":3,"stem":"社工发现某社区报名渠道完全依赖智能手机，导致一些居民无法参与公共决策，于是推动增设线下渠道。主要彰显哪一价值？","options":["诚实","专业能力","隐私保密","社会公正"],"answer":"D","explanation":"行动着重减少获取服务和参与决策的障碍，回应社会公正所强调的公平机会。","reference":"复习提纲 · 第 19 页"},{"id":"4-单选-12","paper":4,"kind":"单选","number":12,"chapter":4,"stem":"服务目标达成一致后，社工与案主记录双方分工、服务安排和承诺。这一步的主要目的是什么？","options":["取代前期的问题与需求预估","订立工作契约，确认共同计划和各方责任","提前以签字证明服务已经达标","把全部行动责任交由案主承担"],"answer":"B","explanation":"工作契约建立在双方认可目标和计划的基础上，用来确认合作，并促使双方承担各自责任。","reference":"复习提纲 · 第 26 页"},{"id":"4-单选-13","paper":4,"kind":"单选","number":13,"chapter":5,"stem":"一群照顾经历相近的人自行聚会，议程由成员决定，社工仅提供必要建议。最契合哪种小组？","options":["由社工主导的治疗小组","由教师授课的教育小组","面向社区提供志愿服务的小组","自助或互助小组"],"answer":"D","explanation":"同类处境的人自发组成，通过互助和分享缓解困难，专业人员主要扮演协助者或顾问。","reference":"复习提纲 · 第 33 页"},{"id":"4-单选-14","paper":4,"kind":"单选","number":14,"chapter":6,"stem":"一个项目共办了 10 场活动。评估者想知道居民的公共协商能力是否提高，主要需要哪类评估？","options":["产出评估","成效评估","过程评估","服务前的接案预估"],"answer":"B","explanation":"活动场次是产出。居民能力是否发生变化是成效问题，需要针对预期变化取证。","reference":"复习提纲 · 第 44 页"},{"id":"4-单选-15","paper":4,"kind":"单选","number":15,"chapter":7,"stem":"按提纲所列四范式，“主观主义＋秩序性理论”对应哪一种社会工作范式？","options":["互动主义社会工作","传统社会工作","激进主义社会工作","马克思主义社会工作"],"answer":"A","explanation":"互动主义社会工作对应主观主义和秩序取向，强调理解意义。传统社会工作处于客观主义与秩序取向的组合。","reference":"复习提纲 · 第 53–54 页"},{"id":"4-单选-16","paper":4,"kind":"单选","number":16,"chapter":8,"stem":"某制度只在家庭与市场都无法满足基本需求时提供救助。它最关键的资格判断依据是什么？","options":["所有社会成员基于公民身份享有相同服务","申请者在行业中的工作绩效达到标准","两种通常的满足需求渠道已经失灵","公共管理机构需要维护普惠服务的常规预算"],"answer":"C","explanation":"这属于剩余福利模型，其识别点是以家庭和市场作为优先渠道，公共福利承担补缺任务。","reference":"复习提纲 · 第 56–57 页"},{"id":"4-多选-1","paper":4,"kind":"多选","number":1,"chapter":1,"stem":"按提纲对现代社会工作实务与使命的阐释，下列哪些说法恰当？","options":["实务可涵盖直接辅导与政策倡议","社会工作原则上应把居民排除在服务设计之外","需要关注影响生活困境的环境因素","提升受助群体满足自身需要的能力属于专业使命"],"answer":"ACD","explanation":"社会工作可以介入个人、小组、社区与政策，在回应困境的同时提升服务对象的能力，强调参与和同行。","reference":"复习提纲 · 第 8–10 页"},{"id":"4-多选-2","paper":4,"kind":"多选","number":2,"chapter":2,"stem":"按提纲，社会工作可以通过哪些方式发挥社会秩序功能？","options":["解决影响正常生活的社会问题","在问题尚未出现时开展预防","任何制度都须保持原状，避免作出调整","改善不合理的制度，使社会运行更协调"],"answer":"ABD","explanation":"秩序既涉及结构稳定，也涉及动态协调。解决、预防问题和合理调整制度均可促进社会的有序运行。","reference":"复习提纲 · 第 16–17 页"},{"id":"4-多选-3","paper":4,"kind":"多选","number":3,"chapter":3,"stem":"下列哪些是“社会关系的重要性”在服务中的体现？","options":["邀请案主信任的朋辈参与适当的支持活动","帮助家庭成员商定可持续的相互支持方式","将服务效果全部归结为社工单方面的说服能力","把服务对象的所有既有社会关系视为无关变量"],"answer":"AB","explanation":"此项价值把人际关系视为促进改变的重要工具，可以通过参与和关系建设提升个人、家庭及社区福祉。","reference":"复习提纲 · 第 19–20 页"},{"id":"4-多选-4","paper":4,"kind":"多选","number":4,"chapter":4,"stem":"按课程所列个案工作过程，以下哪些先后顺序正确？","options":["先预估问题与需求，再制订服务计划","服务效果评估只应在结案之后才开始","先制订服务计划，再开展计划中的介入","先解除专业服务关系，再开展首次接案会谈"],"answer":"AC","explanation":"课程的六阶段是接案与建立专业关系、预估、制订计划、介入、评估和结案，结案后可继续回访。","reference":"复习提纲 · 第 24、28 页"},{"id":"4-多选-5","paper":4,"kind":"多选","number":5,"chapter":5,"stem":"下列哪些对小组工作模式的描述正确？","options":["社会目标模式关注民主参与、社会责任和社会变迁","三种模式都把个体行为矫正作为唯一目标","治疗模式把小组作为帮助个人改善心理或行为的媒介","互动模式把同伴视为成员应对问题的资源"],"answer":"ACD","explanation":"三大模式的侧重点分别是社会参与与变化、个人治疗、互助及成员与环境的相互作用。","reference":"复习提纲 · 第 33–34 页"},{"id":"4-多选-6","paper":4,"kind":"多选","number":6,"chapter":6,"stem":"按课程对社区工作模式的概括，哪些配对正确？","options":["地区发展—居民能力和参与","社会策划—用专业技术理性解决具体社区问题","社区照顾—以冲突对峙作为常用的主要照顾手段","社会行动—组织受忽视的群体争取权益"],"answer":"ABD","explanation":"不同模式可以配合使用，但各有重点。社区照顾强调社区内部的支持网络和正式服务配合。","reference":"复习提纲 · 第 41–44 页"},{"id":"4-多选-7","paper":4,"kind":"多选","number":7,"chapter":7,"stem":"关于“为社会工作的理论”和“社会工作的理论”，哪些表述符合课程归类？","options":["前者可用于说明人的行为和社会现象如何形成","后者可用于解释实务目的、程序和方法","对问题成因的理解会影响准备采用的实务方法","二者相互隔绝，对前者的选择不会影响实务"],"answer":"ABC","explanation":"前者侧重解释，后者侧重实务指导。对问题成因的认识会影响社工选择何种干预。","reference":"复习提纲 · 第 53–54 页"},{"id":"4-多选-8","paper":4,"kind":"多选","number":8,"chapter":8,"stem":"以下哪些表述属于制度性再分配模型的主张？","options":["把工作绩效作为分配福利的首要标准","只能在家庭和市场同时失灵后短期发放救济","政府为公民基本福利权利承担首要责任","按需要提供普惠性服务"],"answer":"CD","explanation":"制度性再分配把福利作为常设制度。工作绩效优先属于工作能力—成绩模型，临时补缺属于剩余福利模型。","reference":"复习提纲 · 第 57 页"},{"id":"5-单选-1","paper":5,"kind":"单选","number":1,"chapter":1,"stem":"友好访问员查明受助家庭已有支持后，把报告交地区委员会审议。这一做法属于哪一传统？","options":["济贫法公共部门服务","慈善组织会社","睦邻运动","近代中国专业教育"],"answer":"B","explanation":"友好访问制度发展了调查、记录和个案介入。","reference":"PDF 第 1–6 页"},{"id":"5-单选-2","paper":5,"kind":"单选","number":2,"chapter":2,"stem":"设计长者参与社区议事的活动，首先属哪个服务领域？","options":["儿童青少年服务","老年人服务","妇女社会工作","外来农民工服务"],"answer":"B","explanation":"老年服务除照顾外也重视长者发展和社会参与。","reference":"PDF 第 11–13 页"},{"id":"5-单选-3","paper":5,"kind":"单选","number":3,"chapter":3,"stem":"案主同意后，社工邀请其支持者共同修复长期疏离关系。最直接发挥哪项价值？","options":["社会公正","社会关系的重要性","服务","诚实"],"answer":"B","explanation":"人际关系可以带来积极改变，参与助人过程有助于维持福利。","reference":"PDF 第 19–20 页"},{"id":"5-单选-4","paper":5,"kind":"单选","number":4,"chapter":4,"stem":"根据约定落实家校沟通活动，并随反馈调整执行节奏。主要处于哪个阶段？","options":["介入","接案与建立关系","制订服务计划","问题与需求预估"],"answer":"A","explanation":"介入阶段执行并根据情境调整专业行动。","reference":"PDF 第 24–28 页"},{"id":"5-单选-5","paper":5,"kind":"单选","number":5,"chapter":5,"stem":"成员主要按工作角色进行合作，私人关系疏远。按关系判断，属于哪类小组？","options":["正式小组","强制小组","次级小组","开放小组"],"answer":"C","explanation":"次级小组以角色、共同任务和相对正式的关系为主。","reference":"PDF 第 30–33 页"},{"id":"5-单选-6","paper":5,"kind":"单选","number":6,"chapter":6,"stem":"专业团队依据人口和交通数据比较几个服务站布局，以完成建设任务。最接近哪种模式？","options":["社区治理","社会行动","社会策划","地区发展"],"answer":"C","explanation":"社会策划利用专业技术和证据解决具体问题。","reference":"PDF 第 41–44 页"},{"id":"5-单选-7","paper":5,"kind":"单选","number":7,"chapter":7,"stem":"会谈集中处理倾听、反馈和信息误解。最直接对应哪一理论？","options":["叙事治疗理论","行为主义理论","沟通理论","标签理论"],"answer":"C","explanation":"沟通理论关注信息如何被接收、理解和反馈。","reference":"PDF 第 47–53 页"},{"id":"5-单选-8","paper":5,"kind":"单选","number":8,"chapter":8,"stem":"纳入上门照顾计划的失能长者，首先属于什么构成要素？","options":["福利组织","人力","服务对象","福利资源"],"answer":"C","explanation":"服务对象是活动所服务的个人、群体或社区。","reference":"PDF 第 55–57 页"},{"id":"5-单选-9","paper":5,"kind":"单选","number":9,"chapter":1,"stem":"英国公共部门依据社会权利供给服务，以减少领取救助造成的污名。这个思路属于哪一发展阶段？","options":["社会工作的专业知识观","社会工作的参与式实务","国家社会工作","传统守望相助"],"answer":"C","explanation":"英国福利国家形成时，国家社会工作强调普惠服务和国家责任。","reference":"PDF 第 4–10 页"},{"id":"5-单选-10","paper":5,"kind":"单选","number":10,"chapter":2,"stem":"社工鼓励案主用已经掌握的技巧独立预约社区服务，主要体现何种角色或功能？","options":["解困","问题预防","支持者","管理者"],"answer":"C","explanation":"支持者鼓励服务对象发挥能力和实现自助。","reference":"PDF 第 14–17 页"},{"id":"5-单选-11","paper":5,"kind":"单选","number":11,"chapter":3,"stem":"相同需求适用同等标准，对有特殊沟通需要者另行提供辅助。主要体现什么原则？","options":["生命质量","差别平等","真诚","隐私保密"],"answer":"B","explanation":"差别平等兼顾平等对待与按实际处境提供个别化服务。","reference":"PDF 第 20–23 页"},{"id":"5-单选-12","paper":5,"kind":"单选","number":12,"chapter":4,"stem":"将训练前记录的每周主动交流次数，与训练期间的同指标数据比较，属于哪种方法？","options":["基线测量","满意度测量","差别影响评分","任务完成情况测量"],"answer":"A","explanation":"基线测量以介入开始时的状况为比较标准。","reference":"PDF 第 26–28 页"},{"id":"5-单选-13","paper":5,"kind":"单选","number":13,"chapter":5,"stem":"项目着重帮助适应大学生活的学生认识自己、发掘潜能。按目标属于哪类？","options":["社会化小组","前属期","分离期","成长小组"],"answer":"D","explanation":"成长小组重点是潜能、自我认识与适应发展。","reference":"PDF 第 32–35 页"},{"id":"5-单选-14","paper":5,"kind":"单选","number":14,"chapter":6,"stem":"“让楼栋的居民骨干学会主持会议、组织协商”主要是什么目标？","options":["过程目标","任务目标","产出评估","培育社区组织"],"answer":"A","explanation":"过程目标关注参与意识、能力和协作网络。","reference":"PDF 第 41–44 页"},{"id":"5-单选-15","paper":5,"kind":"单选","number":15,"chapter":7,"stem":"居民协作起草社区无障碍改造倡议，并参与和主管方的制度协商。这主要体现什么？","options":["家庭系统关系的协调","传统社会工作范式","人际层面增权","政治或社会层面增权"],"answer":"D","explanation":"推动制度、政策和资源安排变化属于社会层面的增权。","reference":"PDF 第 47–54 页"},{"id":"5-单选-16","paper":5,"kind":"单选","number":16,"chapter":8,"stem":"改善基本生活后，项目继续发展参与者的技能与社会联系。最符合哪一概念？","options":["积极福利","剩余福利模型","制度性再分配模型","工作能力—成绩模型"],"answer":"A","explanation":"积极福利重视能力、人格发展和社会融合。","reference":"PDF 第 56–57 页"},{"id":"5-多选-1","paper":5,"kind":"多选","number":1,"chapter":1,"stem":"比较慈善组织会社与睦邻运动，下列哪些描述有依据？","options":["前者倾向从个体处境和资格评估入手","后者通常远离服务社区以保持中立","后者重视社会结构造成的贫富隔离","两者都只提供短期物质给付"],"answer":"AC","explanation":"慈善组织会社发展个案调查，睦邻运动把服务中心设进贫困社区，并关注结构性不平等。","reference":"PDF 第 2–3 页"},{"id":"5-多选-2","paper":5,"kind":"多选","number":2,"chapter":2,"stem":"下列哪些可纳入针对外来农民工及其家庭的社工服务？","options":["农民工子女的就学与成长支持","城市生活适应教育","把能否领取由企业决定的绩效工资作为社会服务的唯一目标","依照企业产量标准为员工核发工资"],"answer":"AB","explanation":"该服务关注劳动、安全、城市适应和家庭生活。按产量核发工资属于企业薪酬管理。","reference":"PDF 第 12–13 页"},{"id":"5-多选-3","paper":5,"kind":"多选","number":3,"chapter":3,"stem":"依据提纲对罗尔斯正义原则的讲解，哪些配对合理？","options":["不平等原则—只要总财富上涨就足以证明正义","平等自由原则—公民基本自由应平等保障","平等自由原则—只按照收入高低分配言论权","不平等原则—优先关注社会经济分配对最少受惠者的影响"],"answer":"BD","explanation":"两项原则分别关注基本自由和社会经济不平等的后果，总量增长不能代替分析最少受惠者的处境。","reference":"PDF 第 18–19 页"},{"id":"5-多选-4","paper":5,"kind":"多选","number":4,"chapter":4,"stem":"哪些行动可在接案与建关系时恰当开展？","options":["发现本机构无法提供合适服务时按程序转介","用清楚的语言介绍角色和服务范围","澄清服务对象的期望","承诺无论资格条件如何都能办到补助"],"answer":"ABC","explanation":"接案包括澄清与初步判断，适当转介也是接案工作。应避免无法履行的承诺。","reference":"PDF 第 24–25 页"},{"id":"5-多选-5","paper":5,"kind":"多选","number":5,"chapter":5,"stem":"下列哪些现象体现一个小组已具有基本的小组特征？","options":["只在同一候车区短暂停留、彼此毫无关联","成员认同小组存在的目标","成员相互依存并产生影响","成员以共同规范约束互动"],"answer":"BCD","explanation":"小组有共同目标、认同、相互影响、控制方式和一定的文化氛围，偶然同处不必然构成小组。","reference":"PDF 第 30–31 页"},{"id":"5-多选-6","paper":5,"kind":"多选","number":6,"chapter":6,"stem":"一项无障碍改造计划中，哪些属于过程目标？","options":["培养居民主动参与讨论的能力","下个月实际改造 3 处通道","在社区内建立居民合作队伍","促成听障居民和物业建立协商机制"],"answer":"ACD","explanation":"能力、协商和合作网络都属于过程层面的变化，改造数量是具体工作产出。","reference":"PDF 第 41 页"},{"id":"5-多选-7","paper":5,"kind":"多选","number":7,"chapter":7,"stem":"哪些分析符合社会系统理论？","options":["只有受助人一个人能决定系统如何运行","家庭成员的行动可能互相强化","新增一个外部支持者不会影响家庭系统的任何环节","家庭和学校之间的信息交换会影响学生处境"],"answer":"BD","explanation":"系统视角重互赖和循环因果，个人只是系统中的一个组成部分。","reference":"PDF 第 47–48 页"},{"id":"5-多选-8","paper":5,"kind":"多选","number":8,"chapter":8,"stem":"按提纲的社会福利定义，哪些是其可能开展的工作？","options":["预防社会问题","改善社群福祉","只为市场销售活动核算利润","减轻已有社会问题"],"answer":"ABD","explanation":"社会福利是政府或志愿机构有组织的行动，可预防、减轻、处理社会问题或改善福祉。","reference":"PDF 第 55–56 页"},{"id":"6-单选-1","paper":6,"kind":"单选","number":1,"chapter":1,"stem":"居民与志愿者以社区中心为据点，一起办夜校并讨论劳动条件。这最贴近哪个传统？","options":["济贫法公共部门服务","近代中国专业教育","慈善组织会社","睦邻运动"],"answer":"D","explanation":"睦邻运动以共同生活和社区需要为出发点。","reference":"PDF 第 1–6 页"},{"id":"6-单选-2","paper":6,"kind":"单选","number":2,"chapter":2,"stem":"帮助遭受性别歧视的女性获得平等机会并开展能力发展活动，最符合哪个领域？","options":["老年人服务","妇女社会工作","儿童青少年服务","外来农民工服务"],"answer":"B","explanation":"妇女社会工作回应性别伤害与歧视，支持女性参与。","reference":"PDF 第 11–13 页"},{"id":"6-单选-3","paper":6,"kind":"单选","number":3,"chapter":3,"stem":"项目未达目标，社工仍向机构如实报告并沟通过程中的困难。最直接体现哪项价值？","options":["社会关系的重要性","服务","社会公正","诚实"],"answer":"D","explanation":"诚实要求言行可靠，专业记录与沟通应反映事实。","reference":"PDF 第 19–20 页"},{"id":"6-单选-4","paper":6,"kind":"单选","number":4,"chapter":4,"stem":"第一次接触时，案主解释为什么来，社工说明服务和转介条件。主要处于哪个阶段？","options":["介入","问题与需求预估","接案与建立关系","制订服务计划"],"answer":"C","explanation":"接案澄清求助请求、建立关系并判断是否受理。","reference":"PDF 第 24–28 页"},{"id":"6-单选-5","paper":6,"kind":"单选","number":5,"chapter":5,"stem":"小组在启动前规定负责人、流程和明确职责。按结构判断，属于哪类？","options":["开放小组","次级小组","强制小组","正式小组"],"answer":"D","explanation":"正式小组具有既定规则、结构和分工。","reference":"PDF 第 30–33 页"},{"id":"6-单选-6","paper":6,"kind":"单选","number":6,"chapter":6,"stem":"关注低收入租户长期遭遇的资源排斥，组织当事人共同争取政策调整。最接近哪种模式？","options":["社会策划","地区发展","社区治理","社会行动"],"answer":"D","explanation":"社会行动动员利益受忽视的群体争取权利与资源。","reference":"PDF 第 41–44 页"},{"id":"6-单选-7","paper":6,"kind":"单选","number":7,"chapter":7,"stem":"社工和案主为长期困扰命名，再找出主流故事忽略的成功经历。最直接对应哪一理论？","options":["行为主义理论","标签理论","沟通理论","叙事治疗理论"],"answer":"D","explanation":"叙事治疗重视问题外化、例外与新的生活故事。","reference":"PDF 第 47–53 页"},{"id":"6-单选-8","paper":6,"kind":"单选","number":8,"chapter":8,"stem":"一项援助计划获得的物资和资金，首先属于什么构成要素？","options":["人力","福利组织","福利资源","服务对象"],"answer":"C","explanation":"资源包括投入到福利活动的物质与资金。","reference":"PDF 第 55–57 页"},{"id":"6-单选-9","paper":6,"kind":"单选","number":9,"chapter":1,"stem":"传统乡村以家族、邻里协力济贫和照顾老人为主。这首先体现了哪种机制？","options":["国家社会工作","社会工作的专业知识观","传统守望相助","社会工作的参与式实务"],"answer":"C","explanation":"亲族与邻里互助是传统支持，并未自行形成现代专业。","reference":"PDF 第 4–10 页"},{"id":"6-单选-10","paper":6,"kind":"单选","number":10,"chapter":2,"stem":"一位居民基本生活有保障，但因冲突需要帮助恢复与家人的沟通。首先适用哪项功能？","options":["解困","支持者","问题预防","管理者"],"answer":"A","explanation":"困难没有危及生存时，解决现实障碍属于解困。","reference":"PDF 第 14–17 页"},{"id":"6-单选-11","paper":6,"kind":"单选","number":11,"chapter":3,"stem":"在征求服务同意时，社工解释服务内容、费用以及可预见的限制。主要体现什么原则？","options":["差别平等","隐私保密","真诚","生命质量"],"answer":"C","explanation":"真诚要求用准确完整的信息支持知情选择。","reference":"PDF 第 20–23 页"},{"id":"6-单选-12","paper":6,"kind":"单选","number":12,"chapter":4,"stem":"用服务后的问卷了解参加者是否觉得安排合适，属于哪种评估方法？","options":["任务完成情况测量","满意度测量","基线测量","差别影响评分"],"answer":"B","explanation":"满意度测量记录服务对象对服务的主观评价。","reference":"PDF 第 26–28 页"},{"id":"6-单选-13","paper":6,"kind":"单选","number":13,"chapter":5,"stem":"项目重点帮助在人际交往中遇到困难的青少年练习社交。按目标属于哪类？","options":["成长小组","前属期","社会化小组","分离期"],"answer":"C","explanation":"社会化小组训练社交技巧并帮助融入社会。","reference":"PDF 第 32–35 页"},{"id":"6-单选-14","paper":6,"kind":"单选","number":14,"chapter":6,"stem":"走访后把原先零散的热心居民组织为议事小组，主要是哪项社区工作？","options":["任务目标","过程目标","产出评估","培育社区组织"],"answer":"D","explanation":"发现骨干并形成居民组织属于组织培育。","reference":"PDF 第 41–44 页"},{"id":"6-单选-15","paper":6,"kind":"单选","number":15,"chapter":7,"stem":"按课程四范式坐标，“客观主义＋秩序性理论”对应什么？","options":["家庭系统关系的协调","传统社会工作范式","政治或社会层面增权","人际层面增权"],"answer":"B","explanation":"提纲中的传统社会工作对应客观主义与秩序取向。","reference":"PDF 第 47–54 页"},{"id":"6-单选-16","paper":6,"kind":"单选","number":16,"chapter":8,"stem":"经济危机中，家庭与市场都不能给一户人提供最低生计，政府仅短期补缺。最符合哪一概念？","options":["工作能力—成绩模型","积极福利","制度性再分配模型","剩余福利模型"],"answer":"D","explanation":"家庭和市场失灵以后临时介入是剩余模型的核心。","reference":"PDF 第 56–57 页"},{"id":"6-多选-1","paper":6,"kind":"多选","number":1,"chapter":1,"stem":"按复习提纲，哪些属于改革开放后中国社会工作专业化恢复的表现？","options":["北平协和医院创设社会服务部","高校逐步恢复社会工作相关课程","计划经济时期由单位包揽福利服务","发展社会工作与管理本科教育"],"answer":"BD","explanation":"课程恢复和专业本科教育属于改革开放后。协和医院的服务部创立于 20 世纪上半叶。","reference":"PDF 第 6–7 页"},{"id":"6-多选-2","paper":6,"kind":"多选","number":2,"chapter":2,"stem":"根据提纲，哪些“情境—角色”配对恰当？","options":["链接慈善组织以争取辅具—资源获取者","评估不合理制度并提交修订建议—治疗者","安排小组项目人员和时间—管理者","鼓励案主练习自己处理困难—政策影响者"],"answer":"AC","explanation":"资源获取、过程管理和助人自助分别对应前三项。推动制度调整是政策影响者的典型行动。","reference":"PDF 第 14–15 页"},{"id":"6-多选-3","paper":6,"kind":"多选","number":3,"chapter":3,"stem":"案主希望自己选择就业方向，且没有明显安全风险。哪些做法体现负责任的自决？","options":["由案主在理解后选择","只提供机构偏好的路径并隐去其他选择","说明各方案可能影响","因社工更有经验而替案主决定"],"answer":"AC","explanation":"社工可帮助了解利弊和资源，案主保有作出知情决定的权利。","reference":"PDF 第 19–22 页"},{"id":"6-多选-4","paper":6,"kind":"多选","number":4,"chapter":4,"stem":"按提纲，哪些可以作为个案预估的资料收集途径？","options":["不接触任何资料，直接把同类案例结论当作本案事实","在适当范围查阅已有资料","与服务对象会谈","观察实际互动"],"answer":"BCD","explanation":"询问、观察、家访、咨询及利用已有资料是提纲列出的途径。","reference":"PDF 第 25–26 页"},{"id":"6-多选-5","paper":6,"kind":"多选","number":5,"chapter":5,"stem":"哪些小组类型描述可以同时成立？","options":["允许中途加入的组必然没有章程和固定角色","机构开办的亲职课堂可以同时是组成小组和教育小组","成员自行组队且自愿加入，可以是自然小组和志愿小组","固定名单的组一定是强制组"],"answer":"BC","explanation":"组成、目标、参与意愿、结构和进出自由度是不同维度，可以交叉组合。","reference":"PDF 第 31–33 页"},{"id":"6-多选-6","paper":6,"kind":"多选","number":6,"chapter":6,"stem":"下列哪些策略适用于提纲所指的社会行动模式？","options":["由具体的权益问题切入并争取外部支持","让利益受忽视的当事人形成集体诉求","只检查参加次数，避免衡量弱势群体是否得到资源","把居民利益分歧假定为完全不存在"],"answer":"AB","explanation":"社会行动正视利益冲突，组织当事人表达诉求并取得更合理的资源与权利。","reference":"PDF 第 42–44 页"},{"id":"6-多选-7","paper":6,"kind":"多选","number":7,"chapter":7,"stem":"按标签理论，下列哪些判断恰当？","options":["次级越轨指完全未受社会反应影响的首次行为","对行为的命名方式可能影响他人反应","初次违规行为与长期越轨身份并不等同","只要已产生标签，当事人就必然完全认同它"],"answer":"BC","explanation":"区分初次行为、社会反应和标签内化有助于理解次级越轨。","reference":"PDF 第 48–49 页"},{"id":"6-多选-8","paper":6,"kind":"多选","number":8,"chapter":8,"stem":"如果要同时判断制度性再分配和剩余福利模型，哪些线索最值得关注？","options":["政府是否承担基本福利的首要责任","服务是否以需要为基础按普惠逻辑提供","机构统一使用蓝色标志","家庭和市场失灵是否为介入的前置条件"],"answer":"ABD","explanation":"政府责任、何时介入以及如何分配，是区分两种模型的关键。","reference":"PDF 第 56–57 页"},{"id":"7-单选-1","paper":7,"kind":"单选","number":1,"chapter":1,"stem":"专职济贫官员受聘探访无家可归儿童，后来又增设个案文书记录员。这个事例体现了哪类社会工作起源？","options":["近代中国专业教育","济贫法公共部门服务","慈善组织会社","睦邻运动"],"answer":"B","explanation":"济贫法体系下的公共部门服务推动了带薪岗位和服务程序发展。","reference":"PDF 第 1–6 页"},{"id":"7-单选-2","paper":7,"kind":"单选","number":2,"chapter":2,"stem":"面向新入城务工者组织劳动安全学习，主要属哪个领域？","options":["老年人服务","妇女社会工作","外来农民工服务","儿童青少年服务"],"answer":"C","explanation":"务工者的城市适应、劳动安全和权益支持是这一领域的内容。","reference":"PDF 第 11–13 页"},{"id":"7-单选-3","paper":7,"kind":"单选","number":3,"chapter":3,"stem":"社工运用专业技能主动为有困难的居民提供帮助。题干最直接突出哪项价值？","options":["社会公正","社会关系的重要性","服务","诚实"],"answer":"C","explanation":"服务价值着眼于帮助有困难的人和回应社会问题。","reference":"PDF 第 19–20 页"},{"id":"7-单选-4","paper":7,"kind":"单选","number":4,"chapter":4,"stem":"收集家庭、学校和朋辈的资料，辨认困境和可动员资源。主要处于哪个阶段？","options":["接案与建立关系","介入","制订服务计划","问题与需求预估"],"answer":"D","explanation":"预估整合个体与环境信息，识别需求和介入点。","reference":"PDF 第 24–28 页"},{"id":"7-单选-5","paper":7,"kind":"单选","number":5,"chapter":5,"stem":"成员由于学校规定参加活动。按参与意愿判断，属于哪类？","options":["开放小组","次级小组","正式小组","强制小组"],"answer":"D","explanation":"因机构要求而参加属于非完全自愿的强制小组。","reference":"PDF 第 30–33 页"},{"id":"7-单选-6","paper":7,"kind":"单选","number":6,"chapter":6,"stem":"居委会、社会组织、物业与居民共同承担公共空间的供给和维护。最接近哪种模式？","options":["社区治理","社会行动","社会策划","地区发展"],"answer":"A","explanation":"社区治理着重多方共同预防、应对公共问题。","reference":"PDF 第 41–44 页"},{"id":"7-单选-7","paper":7,"kind":"单选","number":7,"chapter":7,"stem":"老师调整课堂反馈方式，学生逐步习得新的参与行为。最直接对应哪一理论？","options":["沟通理论","行为主义理论","标签理论","叙事治疗理论"],"answer":"B","explanation":"行为主义关注可观察行为及环境反馈如何影响学习。","reference":"PDF 第 47–53 页"},{"id":"7-单选-8","paper":7,"kind":"单选","number":8,"chapter":8,"stem":"承接养老项目的社会服务机构，首先属于什么构成要素？","options":["福利组织","人力","服务对象","福利资源"],"answer":"A","explanation":"福利组织是实施、组织和供给服务的机构。","reference":"PDF 第 55–57 页"},{"id":"7-单选-9","paper":7,"kind":"单选","number":9,"chapter":1,"stem":"服务研究纳入地方经验，也使用心理学和教育学成果。这主要体现什么？","options":["社会工作的专业知识观","社会工作的参与式实务","国家社会工作","传统守望相助"],"answer":"A","explanation":"社会工作知识具有跨学科、本土性和共同创造的特点。","reference":"PDF 第 4–10 页"},{"id":"7-单选-10","paper":7,"kind":"单选","number":10,"chapter":2,"stem":"社工在校园矛盾尚未升级时开展同伴调解训练，目标是减少新冲突。突出了哪项功能？","options":["解困","问题预防","支持者","管理者"],"answer":"B","explanation":"在问题形成或升级前行动属于预防，可以维护有序社会关系。","reference":"PDF 第 14–17 页"},{"id":"7-单选-11","paper":7,"kind":"单选","number":11,"chapter":3,"stem":"社工将案主身份资料限定给有工作需要的人员查看。主要遵循什么原则？","options":["差别平等","生命质量","隐私保密","真诚"],"answer":"C","explanation":"保密原则保护专业关系中获得的个人信息。","reference":"PDF 第 20–23 页"},{"id":"7-单选-12","paper":7,"kind":"单选","number":12,"chapter":4,"stem":"按从未进展到全部完成的五级量表为行动任务评分，属于哪种方法？","options":["基线测量","差别影响评分","满意度测量","任务完成情况测量"],"answer":"D","explanation":"任务完成情况测量使用等级尺度描述任务进度。","reference":"PDF 第 26–28 页"},{"id":"7-单选-13","paper":7,"kind":"单选","number":13,"chapter":5,"stem":"小组首场活动，成员彼此陌生，尝试接近又保持戒备。这表现在哪个阶段？","options":["分离期","前属期","社会化小组","成长小组"],"answer":"B","explanation":"前属期常见观望和戒备，社工可促成初步熟悉。","reference":"PDF 第 32–35 页"},{"id":"7-单选-14","paper":7,"kind":"单选","number":14,"chapter":6,"stem":"结项时统计共办了多少场活动、覆盖了多少人，主要是哪种评估？","options":["任务目标","过程目标","产出评估","培育社区组织"],"answer":"C","explanation":"场次、人数是产出指标，不直接反映居民变化。","reference":"PDF 第 41–44 页"},{"id":"7-单选-15","paper":7,"kind":"单选","number":15,"chapter":7,"stem":"社工组织家庭成员和学校一起调整反复强化缺课行为的互动，主要落在哪个理论要点？","options":["人际层面增权","政治或社会层面增权","传统社会工作范式","家庭系统关系的协调"],"answer":"D","explanation":"系统视角着重使相互影响的子系统恢复有效协调。","reference":"PDF 第 47–54 页"},{"id":"7-单选-16","paper":7,"kind":"单选","number":16,"chapter":8,"stem":"补助额度随岗位表现和技术产出分级，福利与贡献紧密联系。最符合哪一概念？","options":["制度性再分配模型","剩余福利模型","积极福利","工作能力—成绩模型"],"answer":"D","explanation":"绩效与生产贡献是工作能力—成绩模型的分配依据。","reference":"PDF 第 56–57 页"},{"id":"7-多选-1","paper":7,"kind":"多选","number":1,"chapter":1,"stem":"社区项目准备在全球定义的指导下形成知识和行动方案，哪些安排有依据？","options":["邀请居民共同解释调查发现","分析自然环境与社会制度怎样影响居民生活","要求放弃本土经验以避免影响标准化","参考公共健康和社会学研究"],"answer":"ABD","explanation":"知识来源包括跨学科与本土知识，实务分析兼顾参与者和影响他们的环境。","reference":"PDF 第 7–8 页"},{"id":"7-多选-2","paper":7,"kind":"多选","number":2,"chapter":2,"stem":"下列哪些“实务领域—服务目标”配对恰当？","options":["家庭社会工作—改善陷入困境家庭的整体关系","残疾人康复—支持功能恢复与社会参与","妇女社会工作—回应性别歧视并促进能力发展","医疗社会工作—仅为机构核对药品库存"],"answer":"ABC","explanation":"实务领域由场域、对象或问题来理解。医务社工关注患者及其心理社会处境，药品盘点是管理职责。","reference":"PDF 第 11–13 页"},{"id":"7-多选-3","paper":7,"kind":"多选","number":3,"chapter":3,"stem":"根据课程伦理原则筛查法，哪些描述符合其层次或含义？","options":["生命质量包括物质条件与个人发展机会","保护生命优先于隐私保密","真诚排在保护生命之前","最小伤害要求比较各可行选项的损害"],"answer":"ABD","explanation":"筛查法将保护生命列首，真诚列后。最小伤害与生命质量分别关注损害最小化和生活改善。","reference":"PDF 第 21–23 页"},{"id":"7-多选-4","paper":7,"kind":"多选","number":4,"chapter":4,"stem":"按个案目标的层级，以下哪些分类合理？","options":["形成稳定应对能力与持续支持网络—终极目标","处理当晚无处居住的需求—终极目标","帮助建立初步支持系统—中间目标","先安顿眼前的基本生活—直接目标"],"answer":"ACD","explanation":"直接目标处理紧迫问题，中间目标侧重能力及支持建设，终极目标关注长期自我力量和支持。","reference":"PDF 第 26–27 页"},{"id":"7-多选-5","paper":7,"kind":"多选","number":5,"chapter":5,"stem":"两个项目都安排同伴分享。哪些线索有助于判断其中一个更侧重互动模式？","options":["把其他成员当作解决问题的资源","重视成员之间的互相影响和支持","把小组和外部社区环境相联结","把专业行为治疗作为唯一问题焦点"],"answer":"ABC","explanation":"互动模式重视小组内部及与外部环境的互助关系。把个体行为治疗作为中心更接近治疗模式。","reference":"PDF 第 33–34 页"},{"id":"7-多选-6","paper":7,"kind":"多选","number":6,"chapter":6,"stem":"拟让独居长者在社区中持续生活，哪些安排体现社区照顾？","options":["用院内集中照顾全面取代所有社区支持","志愿者日常探访并与专业服务方协作","每次都只统计活动数量，从不看长者需求","在尊重意愿的基础上连接邻里、家人和社区服务"],"answer":"BD","explanation":"社区照顾协同正式服务和非正式网络，重在满足需求并提升长者在社区的生活能力。","reference":"PDF 第 43–44 页"},{"id":"7-多选-7","paper":7,"kind":"多选","number":7,"chapter":7,"stem":"哪些行动分别体现了增权或叙事治疗中的恰当工作思路？","options":["给当事人重新贴上负面人格标签以巩固其身份","让当事人与处境相似者联结并参与协商","由社工包办所有行动并要求当事人退出决策","协助当事人辨认过去成功应对的经历"],"answer":"BD","explanation":"增权与叙事治疗都重视当事人的参与和能力。外化与寻找例外属于叙事实务。","reference":"PDF 第 51–53 页"},{"id":"7-多选-8","paper":7,"kind":"多选","number":8,"chapter":8,"stem":"某福利项目想从提纲中的消极福利转向积极福利。哪些改动与该目标一致？","options":["降低申请设置的羞辱感","在保障基本需要的同时注重参与者发展","按工作表现一刀切取消所有基本保障","增设能力发展和社区参与支持"],"answer":"ABD","explanation":"积极福利兼顾基本条件、能力和社会融合，减少接受福利所伴随的贬损体验。","reference":"PDF 第 56 页"},{"id":"8-单选-1","paper":8,"kind":"单选","number":1,"chapter":1,"stem":"大学设置社会服务相关专业，培养人员并开设系统课程。这体现近代中国哪项社工发展？","options":["济贫法公共部门服务","近代中国专业教育","睦邻运动","慈善组织会社"],"answer":"B","explanation":"大学系统授课与人员培养体现专业教育。","reference":"PDF 第 1–6 页"},{"id":"8-单选-2","paper":8,"kind":"单选","number":2,"chapter":2,"stem":"围绕失依儿童提供照料并协助复学，首要服务领域是什么？","options":["儿童青少年服务","外来农民工服务","老年人服务","妇女社会工作"],"answer":"A","explanation":"儿童服务既包括保护和救助，也关注教育权及发展。","reference":"PDF 第 11–13 页"},{"id":"8-单选-3","paper":8,"kind":"单选","number":3,"chapter":3,"stem":"发现残障成员被排除在议事之外，社工推动提供无障碍参与渠道。最直接体现哪项价值？","options":["诚实","社会关系的重要性","社会公正","服务"],"answer":"C","explanation":"社会公正关注消除不公平、拓宽资源和决策的参与机会。","reference":"PDF 第 19–20 页"},{"id":"8-单选-4","paper":8,"kind":"单选","number":4,"chapter":4,"stem":"双方把支持目标写成分阶段行动，明确谁负责什么。主要处于哪个阶段？","options":["制订服务计划","介入","问题与需求预估","接案与建立关系"],"answer":"A","explanation":"计划阶段协商目标、内容和责任。","reference":"PDF 第 24–28 页"},{"id":"8-单选-5","paper":8,"kind":"单选","number":5,"chapter":5,"stem":"成员可以在周期内随时加入或离开。按进出自由程度判断，属于哪类？","options":["开放小组","次级小组","强制小组","正式小组"],"answer":"A","explanation":"开放小组成员构成可随时间动态变动。","reference":"PDF 第 30–33 页"},{"id":"8-单选-6","paper":8,"kind":"单选","number":6,"chapter":6,"stem":"先从居民共同关心的楼道问题入手，培养议事骨干和自助合作。最接近哪种模式？","options":["社区治理","地区发展","社会行动","社会策划"],"answer":"B","explanation":"地区发展重居民参与和社区能力。","reference":"PDF 第 41–44 页"},{"id":"8-单选-7","paper":8,"kind":"单选","number":7,"chapter":7,"stem":"同样的一次违规因学生背景不同被定义为不同性质，并影响后续身份。最直接对应哪一理论？","options":["行为主义理论","标签理论","沟通理论","叙事治疗理论"],"answer":"B","explanation":"标签理论说明社会标定及其内化如何影响身份和行为。","reference":"PDF 第 47–53 页"},{"id":"8-单选-8","paper":8,"kind":"单选","number":8,"chapter":8,"stem":"负责提供评估、辅导和转介的专业工作者，首先属于什么构成要素？","options":["人力","福利组织","福利资源","服务对象"],"answer":"A","explanation":"社会工作者等专业人员属于人力要素。","reference":"PDF 第 55–57 页"},{"id":"8-单选-9","paper":8,"kind":"单选","number":9,"chapter":1,"stem":"居民与工作人员同定议题、同作决定，并一起处理妨碍参与的规则。这主要体现什么？","options":["传统守望相助","国家社会工作","社会工作的参与式实务","社会工作的专业知识观"],"answer":"C","explanation":"参与式实务强调和人同行，并且介入人与结构。","reference":"PDF 第 4–10 页"},{"id":"8-单选-10","paper":8,"kind":"单选","number":10,"chapter":2,"stem":"社工作为项目负责人分配人手、安排场地并追踪服务进度。主要体现何种角色或功能？","options":["支持者","解困","问题预防","管理者"],"answer":"D","explanation":"管理者负责协调安排过程、资源和人员。","reference":"PDF 第 14–17 页"},{"id":"8-单选-11","paper":8,"kind":"单选","number":11,"chapter":3,"stem":"个案危机已解除，社工随后支持其恢复社交、健康与发展机会。主要体现什么原则？","options":["差别平等","真诚","生命质量","隐私保密"],"answer":"C","explanation":"生命质量关心案主在生存之外能否改善生活条件和发展机会。","reference":"PDF 第 20–23 页"},{"id":"8-单选-12","paper":8,"kind":"单选","number":12,"chapter":4,"stem":"请案主自述变化，再辨认哪些变化可归于服务、哪些可归于环境，属于哪种方法？","options":["差别影响评分","基线测量","任务完成情况测量","满意度测量"],"answer":"A","explanation":"差别影响评分尝试区分介入影响和其他影响。","reference":"PDF 第 26–28 页"},{"id":"8-单选-13","paper":8,"kind":"单选","number":13,"chapter":5,"stem":"小组即将结束，成员对离别焦虑，开始寻找项目以外的支持。这表现在哪个阶段？","options":["前属期","成长小组","分离期","社会化小组"],"answer":"C","explanation":"分离期需要处理结束感受并逐步转向其他支持。","reference":"PDF 第 32–35 页"},{"id":"8-单选-14","paper":8,"kind":"单选","number":14,"chapter":6,"stem":"“在本学期增设一处无障碍公共出入口”主要是什么目标？","options":["产出评估","任务目标","过程目标","培育社区组织"],"answer":"B","explanation":"任务目标关注可以具体完成的事项与福利结果。","reference":"PDF 第 41–44 页"},{"id":"8-单选-15","paper":8,"kind":"单选","number":15,"chapter":7,"stem":"原先孤立的服务对象联结其他有相似经历的人，并学习主持互助会。这主要体现什么？","options":["传统社会工作范式","政治或社会层面增权","人际层面增权","家庭系统关系的协调"],"answer":"C","explanation":"人际层面增权强调建立联结、相互支持和集体行动能力。","reference":"PDF 第 47–54 页"},{"id":"8-单选-16","paper":8,"kind":"单选","number":16,"chapter":8,"stem":"按公民福利权利设计常设公共服务，按需要而非工作贡献提供。最符合哪一概念？","options":["制度性再分配模型","工作能力—成绩模型","剩余福利模型","积极福利"],"answer":"A","explanation":"制度性再分配强调福利权利、国家责任和普惠服务。","reference":"PDF 第 56–57 页"},{"id":"8-多选-1","paper":8,"kind":"多选","number":1,"chapter":1,"stem":"哪些项目目标体现了社会工作的社会凝聚、赋权和发展使命？","options":["把服从社工指令视为服务的最终目标","让曾被排斥者有机会组织自助团体","扩大居民参与社区决策的机会","改善使服务对象反复陷入困境的机构规则"],"answer":"BCD","explanation":"使命侧重社会联系、权能发展和社会改变，改善个人所处结构与提高参与能力可以共同进行。","reference":"PDF 第 8–10 页"},{"id":"8-多选-2","paper":8,"kind":"多选","number":2,"chapter":2,"stem":"哪些行动主要体现发挥能力的发展功能？","options":["安排灾后现场物资应急发放","为已无食宿的人提供当晚紧急安置","训练居民自行组织互助活动","支持青少年练习制定个人目标和处理压力"],"answer":"CD","explanation":"发展以能力增长和潜能发挥为重心。紧急安置和物资发放首先是救难。","reference":"PDF 第 15–17 页"},{"id":"8-多选-3","paper":8,"kind":"多选","number":3,"chapter":3,"stem":"哪些做法体现专业能力与诚实？","options":["工作超出专长时请适任同事协作","把尚未测得的效果写成已经证实","在记录中区分事实、判断与不确定信息","定期学习并将新技能用于自己胜任的实务"],"answer":"ACD","explanation":"能力要求在胜任范围内工作和持续提升，诚实要求如实反映记录及证据的状态。","reference":"PDF 第 19–20 页"},{"id":"8-多选-4","paper":8,"kind":"多选","number":4,"chapter":4,"stem":"以下哪些是合适的结案任务？","options":["与案主总结达成的目标","只要服务对象满意就可略过所有结案记录","因为服务结束就抹去曾经约定的后续支持安排","讨论如何巩固已经发生的改变"],"answer":"AD","explanation":"结案需要回顾、巩固改变、解除关系、记录和跟进，必要的回访可以帮助维持成果。","reference":"PDF 第 28 页"},{"id":"8-多选-5","paper":8,"kind":"多选","number":5,"chapter":5,"stem":"按提纲，小组中哪些表现通常出现在能够较稳定合作之前？","options":["逐渐熟悉后为影响力和角色发生竞争","达到目标后转向其他资源","熟悉彼此后接纳差异并实施大型合作项目","刚开始互相观察并对分享有所保留"],"answer":"AD","explanation":"前两项对应前属期和权力控制期，稳定合作通常在分辨期更明显，寻找其他资源见于分离期。","reference":"PDF 第 34–35 页"},{"id":"8-多选-6","paper":8,"kind":"多选","number":6,"chapter":6,"stem":"下列哪些是社区工作过程中适当使用的工具或工作？","options":["制订计划时比较备选策略","初入社区时参与居民活动建立关系","分析社区时绘制社区地图","把产出统计当作居民能力已经提高的充分证据"],"answer":"ABC","explanation":"各步骤有不同任务。产出只能说明做了多少，要证明居民能力提高还需成效资料。","reference":"PDF 第 44 页"},{"id":"8-多选-7","paper":8,"kind":"多选","number":7,"chapter":7,"stem":"关于四范式分类，下列哪些配对与提纲一致？","options":["激进主义社会工作—主观主义、激进变革","互动主义—主观主义、秩序","传统社会工作—主观主义、激进变革","马克思主义社会工作—客观主义、激进变革"],"answer":"ABD","explanation":"模型用两条维度组成四类。传统社会工作对应客观主义与秩序。","reference":"PDF 第 53–54 页"},{"id":"8-多选-8","paper":8,"kind":"多选","number":8,"chapter":8,"stem":"下列政策描述和模型配对中，哪些有依据？","options":["基于公民福利权利按需提供常态服务—制度性再分配模型","在市场与家庭失灵后临时给付—剩余福利模型","以福利奖励生产表现—制度性再分配模型","强调公民权和普惠服务—工作能力—成绩模型"],"answer":"AB","explanation":"三类模型的识别依据分别是绩效、补缺和以权利为基础的制度供给。","reference":"PDF 第 56–57 页"},{"id":"9-单选-1","paper":9,"kind":"单选","number":1,"chapter":1,"stem":"慈善组织会社把预估、介入和文书记录连成一套实务流程。这个史例首先表明什么？","options":["个案方法的发展","职业化的发展","专业教育的发展","国家社会工作的发展"],"answer":"A","explanation":"第 2 页把有步骤的预估、介入与记录列在「专业方法」下。","reference":"PDF 第 2 页"},{"id":"9-单选-2","paper":9,"kind":"单选","number":2,"chapter":2,"stem":"社工为已就业职工协调职业康复与劳动保险支持。按提纲，这类就业后的工作叫什么？","options":["乡村社区发展","矫治服务","职场社会工作","社会救助"],"answer":"C","explanation":"提纲将就业之后在福利、保险和康复等方面的支持归为企业或职场社会工作。","reference":"PDF 第 12–13 页"},{"id":"9-单选-3","paper":9,"kind":"单选","number":3,"chapter":3,"stem":"讨论救助方案时，有人主张不以获得经济补助为代价剥夺基本结社自由。主要对应哪项罗尔斯原则？","options":["价值判断","伦理准则","平等自由原则","不平等原则"],"answer":"C","explanation":"平等自由原则关心基本权利和自由的平等分配。","reference":"PDF 第 18 页"},{"id":"9-单选-4","paper":9,"kind":"单选","number":4,"chapter":4,"stem":"一名居民因相关机构提出要求才前来接受服务，自己起初没有求助意愿。按提纲，这属于哪一种？","options":["主动求助","有关机构要求下接受服务","熟人介绍","其他机构转介"],"answer":"B","explanation":"来访不一定出于自愿。课程列有在有关机构要求下前来的类型。","reference":"PDF 第 24 页"},{"id":"9-单选-5","paper":9,"kind":"单选","number":5,"chapter":5,"stem":"通过有目的的团体经验改善个人的社会功能，并帮助有功能困扰者。按提纲，最符合哪一种小组工作定义或功能？","options":["关注个人成长和社会进步的定义","小组的再社会化功能","关注人的发展的定义","关注人的治疗的定义"],"answer":"D","explanation":"美国社会工作教育委员会的定义强调以有目的的团体经验增进社会功能。","reference":"PDF 第 29–30 页"},{"id":"9-单选-6","paper":9,"kind":"单选","number":6,"chapter":6,"stem":"滕尼斯用哪种理想类型描述更多依靠社会分工与契约维系的关系？","options":["社区的评价意义","社区的行动意义","社会（Gesellschaft）","共同体（Gemeinschaft）"],"answer":"C","explanation":"提纲把分工及法理性契约作为「社会」理想类型的特点。","reference":"PDF 第 37 页"},{"id":"9-单选-7","paper":9,"kind":"单选","number":7,"chapter":7,"stem":"在提纲的心理分析案例里，哪一人格结构代表道德规范和父母的期待？","options":["本我","超我","信念或解释（B）","自我"],"answer":"B","explanation":"第 46 页把超我描述为道德、规范和父母期待的代表。","reference":"PDF 第 46 页"},{"id":"9-单选-8","paper":9,"kind":"单选","number":8,"chapter":8,"stem":"研究福利制度时，将专职社工及其他专业服务人员纳入分析。主要考察哪项构成要素？","options":["有组织的社会福利活动","生活利益或好的生活状态","外在的制度和环境系统","人力"],"answer":"D","explanation":"提纲把社会工作者和其他专业服务人员归为人力。","reference":"PDF 第 56 页"},{"id":"9-单选-9","paper":9,"kind":"单选","number":9,"chapter":1,"stem":"在提纲所列三代权利中，结社和参与公共决策首先归入哪一类？","options":["集体责任","社会、经济及文化权利","公民及政治权利","自然世界、物种多样性和跨代公平的权利"],"answer":"C","explanation":"第一代权利涉及公民及政治生活。","reference":"PDF 第 7–8 页"},{"id":"9-单选-10","paper":9,"kind":"单选","number":10,"chapter":2,"stem":"社工向受助者说明可采用的新行为，并分步指导其学习。根据题中行动，主要扮演哪种角色？","options":["研究者","教育者","提供服务","评估服务"],"answer":"B","explanation":"第 15 页的倡导者或教育者会指导服务对象采取有助于走出困境的合理行动。","reference":"PDF 第 15 页"},{"id":"9-单选-11","paper":9,"kind":"单选","number":11,"chapter":3,"stem":"在解决基本困难后，服务方案重点改善案主的生活条件、社会交往与发展机会。最贴切的原则是什么？","options":["能力","人的尊严与价值","生命质量原则","最小伤害原则"],"answer":"C","explanation":"生命质量原则关心生存之外的物质、社会关系、心理与发展机会。","reference":"PDF 第 22 页"},{"id":"9-单选-12","paper":9,"kind":"单选","number":12,"chapter":4,"stem":"目标和服务计划谈妥后，双方确认各自承诺、分工和协作方式。这具体做的是什么？","options":["终极目标","中间目标","直接目标","工作契约"],"answer":"D","explanation":"订立工作契约的目的是承诺合作和承担各自责任，落实双方认可的计划。","reference":"PDF 第 26 页"},{"id":"9-单选-13","paper":9,"kind":"单选","number":13,"chapter":5,"stem":"组员行为有长处也有不足。社工保有专业判断，同时愿意与其继续建立关系。最直接遵循哪项实践原则？","options":["借助冲突学习解决方式","适时修正小组过程","按成员能力鼓励参与","真诚接纳成员"],"answer":"D","explanation":"第 35 页的接纳原则要求完整接纳每个成员，承认长处和不足，并非给所有行为表示赞同。","reference":"PDF 第 35–36 页"},{"id":"9-单选-14","paper":9,"kind":"单选","number":14,"chapter":6,"stem":"居民结成邻里互助队，并轮流参加公共议事。主要体现哪项功能？","options":["社会化功能","社会控制功能","社会参与和互助功能","心理支持与感情功能"],"answer":"C","explanation":"第 39 页把参与社会事务的机会和成员间互帮互助放在同一功能项。","reference":"PDF 第 39 页"},{"id":"9-单选-15","paper":9,"kind":"单选","number":15,"chapter":7,"stem":"把经济基础和阶级压迫作为解释重点，介入更着重社会结构本身的改变。最符合哪种理论？","options":["马克思主义理论","人文主义理论","女权主义理论","激进的人文主义理论"],"answer":"A","explanation":"提纲指出马克思主义理论较着重社会结构本身，特别是经济关系与阶级压迫。","reference":"PDF 第 50 页"},{"id":"9-单选-16","paper":9,"kind":"单选","number":16,"chapter":8,"stem":"心理辅导以促进个人成长为主要目的，课程用它举例说明哪一概念？","options":["积极的福利","A：剩余福利模型","B：工作能力—成绩模型","C：制度性再分配模型"],"answer":"A","explanation":"第 56 页以心理辅导说明积极福利可着眼人格发展和人力资本。","reference":"PDF 第 56 页"},{"id":"9-多选-1","paper":9,"kind":"多选","number":1,"chapter":1,"stem":"按提纲，除慈善组织会社和睦邻运动外，还有哪些力量推动现代社会工作产生？","options":["儿童福利运动","战后福利国家已经建成","公共部门提供的社会服务","中国高校恢复社会工作本科教育"],"answer":"AC","explanation":"第 1 页明确列出公共部门服务和儿童福利运动为其他起源力量。战后福利国家和中国本科教育的恢复属于后续发展的不同脉络。","reference":"PDF 第 1、4 页"},{"id":"9-多选-2","paper":9,"kind":"多选","number":2,"chapter":2,"stem":"哪些内容属于提纲归纳的专业社会工作者基本特征？","options":["从每次助人活动中谋取个人好处","掌握专业方法并综合运用相关知识","通过教育、培训或考核等方式获得专业认可","遵循专业价值准则"],"answer":"BCD","explanation":"第 14 页强调价值准则、专业方法、职业服务、专业认可和知识综合运用，也明确助人不为自己牟利。","reference":"PDF 第 14 页"},{"id":"9-多选-3","paper":9,"kind":"多选","number":3,"chapter":3,"stem":"有关价值与伦理在社会工作的地位，哪些理解符合提纲？","options":["价值是理解专业定义和方法的重要基础","专业不仅关心可以怎么做，还关心什么做法有价值","伦理主要讨论怎样行动所应遵循的准则","社会福利政策只涉及事实，完全不涉及应该如何分配的价值选择"],"answer":"ABC","explanation":"提纲把价值放在专业的重要地位，并用伦理说明行为准则。福利政策同时涉及事实和价值判断。","reference":"PDF 第 17–18 页"},{"id":"9-多选-4","paper":9,"kind":"多选","number":4,"chapter":4,"stem":"哪些属于提纲所列个案工作要素？","options":["将科学知识和技能结合实际情境加以运用","在互动的工作过程中帮助个人与家庭和环境相调适","只关注案主，工作中不能调动其环境中的资源","以个人与家庭为工作对象"],"answer":"ABD","explanation":"提纲的要素包括方法、对象、过程、科学与艺术，以及人与所处社会环境调适的双向性。","reference":"PDF 第 24 页"},{"id":"9-多选-5","paper":9,"kind":"多选","number":5,"chapter":5,"stem":"按复习提纲的归纳，哪些属于社会小组工作的功能？","options":["以行政处分代替小组经验","借助集体力量解决问题","促使个人发生转变","再社会化"],"answer":"BCD","explanation":"第 30 页列出的四项是影响个人转变、集体解决问题、社会控制和再社会化。","reference":"PDF 第 30 页"},{"id":"9-多选-6","paper":9,"kind":"多选","number":6,"chapter":6,"stem":"按提纲引述的社区概念，下列哪些说法有据？","options":["不同作者都要求用唯一固定的行政区划定义全部社区","地域、人口、组织和文化可以是地域社区的基本要素","当代人可以在同一时间归属于多个社区","共同的身份、兴趣或愿景也可以描述社区"],"answer":"BCD","explanation":"提纲呈现多种定义，从地域共同体到共同依附和多重归属，强调不同理解可以并存。","reference":"PDF 第 37–38 页"},{"id":"9-多选-7","paper":9,"kind":"多选","number":7,"chapter":7,"stem":"提纲指出社会工作理论可发挥哪些功能？","options":["提出达到目标的方法、技巧或模式","解释人的行为与社会过程，分析问题成因","代替调查证据，直接认定每个个案的事实","依据对成因的理解设定实务目标"],"answer":"ABD","explanation":"提纲把解释、设定目标、提出方法列为功能。理论需要结合实际运用。","reference":"PDF 第 45 页"},{"id":"9-多选-8","paper":9,"kind":"多选","number":8,"chapter":8,"stem":"按提纲，哪些说法正确区分了福利概念和福利制度要素？","options":["项目资金属于资源，承担服务的社工属于人力","哲学层面的福利既可作为个人目标，也可作为群体目标","制度和环境不属于福利制度的构成要素","社会福利活动可以预防问题，并非等到困境才实施"],"answer":"ABD","explanation":"第 55 页说明福利的个人和群体意义，第 56 页列出福利定义及包括环境在内的五类要素。","reference":"PDF 第 55–56 页"},{"id":"10-单选-1","paper":10,"kind":"单选","number":1,"chapter":1,"stem":"慈善组织会社设立社会学学院，训练社会工作者。这个史例首先表明什么？","options":["专业教育的发展","个案方法的发展","职业化的发展","国家社会工作的发展"],"answer":"A","explanation":"第 2 页把设立训练机构和开设实务课程列在「专业教育」下。","reference":"PDF 第 2 页"},{"id":"10-单选-2","paper":10,"kind":"单选","number":2,"chapter":2,"stem":"社工与村民、当地政府和专家共同推动社区教育及卫生项目。按提纲，这最贴近哪个领域？","options":["矫治服务","社会救助","职场社会工作","乡村社区发展"],"answer":"D","explanation":"乡村社区发展强调多方合作，涉及经济、教育或卫生等长期发展。","reference":"PDF 第 12–13 页"},{"id":"10-单选-3","paper":10,"kind":"单选","number":3,"chapter":3,"stem":"比较两种分配办法时，负责人重点考察变化能否使最不利人群也获益。主要对应哪项罗尔斯原则？","options":["价值判断","平等自由原则","伦理准则","不平等原则"],"answer":"D","explanation":"提纲中的第二项原则关注社会经济差异给最少受惠成员带来的补偿利益。","reference":"PDF 第 19 页"},{"id":"10-单选-4","paper":10,"kind":"单选","number":4,"chapter":4,"stem":"一位因失业困扰的居民自己联系机构、自行提出求助。按提纲的来访类型，这属于哪一种？","options":["有关机构要求下接受服务","其他机构转介","熟人介绍","主动求助"],"answer":"D","explanation":"提纲把自己提出请求列为主动求助。","reference":"PDF 第 24 页"},{"id":"10-单选-5","paper":10,"kind":"单选","number":5,"chapter":5,"stem":"志愿结合的团体通过教育过程、成员互动和互助来促进个人成长。这最符合哪一种小组工作定义或功能？","options":["小组的再社会化功能","关注人的发展的定义","关注人的治疗的定义","关注个人成长和社会进步的定义"],"answer":"B","explanation":"科伊尔把小组工作看作教育过程，重视志愿参与、成员成长和互助合作。","reference":"PDF 第 30 页"},{"id":"10-单选-6","paper":10,"kind":"单选","number":6,"chapter":6,"stem":"有居民称他的社区珍视关怀、归属和团结。按 Butcher 的分类，突出社区的哪一重意义？","options":["社区的评价意义","社会（Gesellschaft）","共同体（Gemeinschaft）","社区的行动意义"],"answer":"A","explanation":"评价意义指借助温暖、关怀、凝聚力等价值理解社区。","reference":"PDF 第 38 页"},{"id":"10-单选-7","paper":10,"kind":"单选","number":7,"chapter":7,"stem":"在提纲的 A-B-C 情景中，「对方没有回复是因为看不起我」属于哪个部分？","options":["本我","超我","自我","信念或解释（B）"],"answer":"D","explanation":"没有回复是 A，怎样理解对方的行为是 B，由此出现的情绪和反应是 C。","reference":"PDF 第 46 页"},{"id":"10-单选-8","paper":10,"kind":"单选","number":8,"chapter":8,"stem":"教材在哲学层面怎样概括「福利」？","options":["有组织的社会福利活动","生活利益或好的生活状态","人力","外在的制度和环境系统"],"answer":"B","explanation":"第 55 页从哲学意义谈福利，将其视为个人与群体追求的生活利益或良好生活状态。","reference":"PDF 第 55 页"},{"id":"10-单选-9","paper":10,"kind":"单选","number":9,"chapter":1,"stem":"在提纲所列三代权利中，获得教育和参与文化生活首先归入哪一类？","options":["公民及政治权利","自然世界、物种多样性和跨代公平的权利","社会、经济及文化权利","集体责任"],"answer":"C","explanation":"第二代权利涉及社会、经济及文化生活。","reference":"PDF 第 7–8 页"},{"id":"10-单选-10","paper":10,"kind":"单选","number":10,"chapter":2,"stem":"在实务过程模式中，已完成问题分析和诊断，接下来把支持措施落实到服务对象身上。这是哪一步？","options":["研究者","提供服务","教育者","评估服务"],"answer":"B","explanation":"第 17 页在分析和诊断之后列出提供服务。","reference":"PDF 第 17 页"},{"id":"10-单选-11","paper":10,"kind":"单选","number":11,"chapter":3,"stem":"面对几种均会造成一定负面影响的方案，社工比较后选择影响较小的一种。最贴切的原则是什么？","options":["人的尊严与价值","能力","生命质量原则","最小伤害原则"],"answer":"D","explanation":"最小伤害原则适用于各选项均可能带来伤害的取舍。","reference":"PDF 第 22 页"},{"id":"10-单选-12","paper":10,"kind":"单选","number":12,"chapter":4,"stem":"某家遇突发困难，计划写明先稳住食宿和眼前生活。这是哪类目标？","options":["中间目标","直接目标","终极目标","工作契约"],"answer":"B","explanation":"直接目标针对现实和眼下最紧迫的问题。","reference":"PDF 第 26 页"},{"id":"10-单选-13","paper":10,"kind":"单选","number":13,"chapter":5,"stem":"社工发现统一难度容易让部分成员感到力不从心，于是提供可自主选择的参与方式。最直接遵循哪项原则？","options":["借助冲突学习解决方式","适时修正小组过程","按成员能力鼓励参与","真诚接纳成员"],"answer":"C","explanation":"第 35 页要求承认能力差异，按成员自己的能力帮助和鼓励参与。","reference":"PDF 第 35–36 页"},{"id":"10-单选-14","paper":10,"kind":"单选","number":14,"chapter":6,"stem":"社区通过约定提醒成员遵守公共秩序和共同规范。主要体现哪项功能？","options":["心理支持与感情功能","社会化功能","社会控制功能","社会参与和互助功能"],"answer":"C","explanation":"第 39 页把维护规范和秩序列为社会控制功能。","reference":"PDF 第 39 页"},{"id":"10-单选-15","paper":10,"kind":"单选","number":15,"chapter":7,"stem":"分析女性困境背后的性别压制，并讨论如何消除使压制延续的社会条件。最符合哪种理论？","options":["人文主义理论","激进的人文主义理论","女权主义理论","马克思主义理论"],"answer":"C","explanation":"提纲将女权主义理论与妇女运动和消除性别压制相联系。","reference":"PDF 第 51–52 页"},{"id":"10-单选-16","paper":10,"kind":"单选","number":16,"chapter":8,"stem":"提纲把哪一模型也称为残补型、补缺型模型？","options":["B：工作能力—成绩模型","A：剩余福利模型","积极的福利","C：制度性再分配模型"],"answer":"B","explanation":"第 56 页指明剩余福利模型也叫残补型或补缺型。","reference":"PDF 第 56 页"},{"id":"10-多选-1","paper":10,"kind":"多选","number":1,"chapter":1,"stem":"以下哪些人物或机构与提纲中的睦邻运动搭配正确？","options":["巴涅特夫妇—东伦敦汤恩比馆","医务赈济者委员会—英国第一个睦邻馆","亚当斯—美国赫尔馆","友好访问员—赫尔馆访视贫困申请者的制度"],"answer":"AC","explanation":"提纲将汤恩比馆和赫尔馆作为英美睦邻运动的实例。友好访问员和医务赈济组织属于慈善组织会社的叙述。","reference":"PDF 第 2–3 页"},{"id":"10-多选-2","paper":10,"kind":"多选","number":2,"chapter":2,"stem":"按提纲所列巴克模型，哪些“角色—类型”搭配正确？","options":["照顾者—间接服务","研究者—间接服务","调解者—合并服务","支持者—直接服务"],"answer":"BCD","explanation":"巴克模型的直接服务包括支持者和照顾者，间接服务包括研究者，调解者归入合并服务。","reference":"PDF 第 14 页"},{"id":"10-多选-3","paper":10,"kind":"多选","number":3,"chapter":3,"stem":"课程所列专业价值中，哪些搭配正确？","options":["能力—在胜任范围内工作并继续学习","人的尊严与价值—视文化或种族差异为不值得理会","社会关系的重要性—视人际关系为促进改变的资源","诚实—在记录和汇报中如实呈现情况"],"answer":"ACD","explanation":"前三项与提纲对应。人的尊严与价值要求关注个人、文化和种族差异。","reference":"PDF 第 19–20 页"},{"id":"10-多选-4","paper":10,"kind":"多选","number":4,"chapter":4,"stem":"接案时社工发现自己无法提供案主期望的某项服务。哪些行动符合提纲？","options":["说明自己的角色和本机构服务范围","确有需要时按程序转介其他机构","听取请求并澄清案主期待","略过沟通，直接给出保证成功的承诺"],"answer":"ABC","explanation":"接案重沟通、接纳与初步评估。超出能力或机构范围时，提纲提出按必要程序转介。","reference":"PDF 第 24–25 页"},{"id":"10-多选-5","paper":10,"kind":"多选","number":5,"chapter":5,"stem":"在辨认小组类型时，以下哪些关于分类维度的判断正确？","options":["角色、规则、负责人是否明确，回答的是工作结构","小组是否为某项目由机构发起，回答的是组成方式","是否由外部要求参加，回答的是成员能否在中途离开","固定名单和不接收新人，回答的是进出自由程度"],"answer":"ABD","explanation":"是否自愿参与是参与意愿的分类。进出自由、组织结构、发起方式是另外三个维度。","reference":"PDF 第 31–32 页"},{"id":"10-多选-6","paper":10,"kind":"多选","number":6,"chapter":6,"stem":"按米尔斯的社会学想象力分析大范围失业现象，哪些提问符合提纲思路？","options":["产业如何在不同时期变迁","行业分工及用工制度如何影响失业机会","哪些群体较容易处于不利位置","只问个体是否努力，就已穷尽所有公共议题"],"answer":"ABC","explanation":"提纲区分个人困扰与结构性公共议题，并介绍结构、历史及群体视角。","reference":"PDF 第 39–40 页"},{"id":"10-多选-7","paper":10,"kind":"多选","number":7,"chapter":7,"stem":"按提纲的 A-B-C 模式，哪几项配对正确？","options":["收到退回通知这一事件—A","因这样的理解而焦虑并回避再次提交—C","当事人情绪如何只能由事件本身决定—B","「退回就证明我以后一定会失败」这一解释—B"],"answer":"ABD","explanation":"A 是事件，B 是当事人的信念和解释，C 是情绪与行为后果。","reference":"PDF 第 46–47 页"},{"id":"10-多选-8","paper":10,"kind":"多选","number":8,"chapter":8,"stem":"关于提纲中的积极福利与消极福利，哪些表述正确？","options":["消极福利可能把羞辱性要求附在福利给付上","积极福利可以在经济支持基础上发展个体能力","心理辅导只有当场发钱才可能属于积极福利","从消极转向积极的改革关注减少心理负担和促进社会融合"],"answer":"ABD","explanation":"提纲将附有羞辱化条件与消极福利相联系，并用促进个人发展的心理辅导举例积极福利。","reference":"PDF 第 56 页"},{"id":"11-单选-1","paper":11,"kind":"单选","number":1,"chapter":1,"stem":"慈善组织会社聘用受薪秘书长，后来形成受薪、全职且受训的工作队伍。这个史例首先表明什么？","options":["个案方法的发展","国家社会工作的发展","专业教育的发展","职业化的发展"],"answer":"D","explanation":"第 2 页以有薪岗位和全职队伍说明慈善组织会社的职业化。","reference":"PDF 第 2 页"},{"id":"11-单选-2","paper":11,"kind":"单选","number":2,"chapter":2,"stem":"一家服务机构为经济匮乏、基本生活出现危机的家庭提供必要物资。按服务领域划分，最贴近哪一项？","options":["乡村社区发展","社会救助","矫治服务","职场社会工作"],"answer":"B","explanation":"这里要按服务领域判断。社会救助针对因经济匮乏而面临物质生活危机的人。","reference":"PDF 第 12–13 页"},{"id":"11-单选-3","paper":11,"kind":"单选","number":3,"chapter":3,"stem":"社工团队讨论「把困难居民限制在项目门外是否公平」，这最直接属于哪一类判断？","options":["不平等原则","价值判断","平等自由原则","伦理准则"],"answer":"B","explanation":"提纲所说价值涉及对社会中的是非、善恶等的判断和评价。","reference":"PDF 第 18 页"},{"id":"11-单选-4","paper":11,"kind":"单选","number":4,"chapter":4,"stem":"邻里了解到居民的困难，介绍他向社会服务机构咨询。按提纲的来访类型，这属于哪一种？","options":["主动求助","熟人介绍","其他机构转介","有关机构要求下接受服务"],"answer":"B","explanation":"邻居、朋友或熟人引介是单列的来访类型。","reference":"PDF 第 24 页"},{"id":"11-单选-5","paper":11,"kind":"单选","number":5,"chapter":5,"stem":"小组互动既促进个体成长，也培养有公共责任的公民并推动社会改良。这最符合哪一种定义或功能？","options":["关注个人成长和社会进步的定义","关注人的治疗的定义","小组的再社会化功能","关注人的发展的定义"],"answer":"A","explanation":"1949 年美国小组工作者协会的定义同时关注个人成长、适应和社会目标。","reference":"PDF 第 30 页"},{"id":"11-单选-6","paper":11,"kind":"单选","number":6,"chapter":6,"stem":"一群居民基于共同价值发起并持续参与环境改善。按 Butcher 的分类，突出社区的哪一重意义？","options":["社区的评价意义","共同体（Gemeinschaft）","社会（Gesellschaft）","社区的行动意义"],"answer":"D","explanation":"行动意义侧重因共同价值而展开的集体行动。","reference":"PDF 第 38 页"},{"id":"11-单选-7","paper":11,"kind":"单选","number":7,"chapter":7,"stem":"在提纲的心理分析案例里，哪一人格结构代表原始冲动和快乐原则？","options":["自我","信念或解释（B）","本我","超我"],"answer":"C","explanation":"第 46 页把本我概括为欲望、冲动和快乐原则。","reference":"PDF 第 46 页"},{"id":"11-单选-8","paper":11,"kind":"单选","number":8,"chapter":8,"stem":"一个社会服务中心与公共部门合作开展持续的预防和支持活动。这最符合哪一概念？","options":["外在的制度和环境系统","生活利益或好的生活状态","人力","有组织的社会福利活动"],"answer":"D","explanation":"第 56 页的定义涉及政府和志愿机构有组织地预防、减轻社会问题和改善福祉。","reference":"PDF 第 56 页"},{"id":"11-单选-9","paper":11,"kind":"单选","number":9,"chapter":1,"stem":"在提纲所列三代权利中，保护物种多样性并关顾后代首先归入哪一类？","options":["自然世界、物种多样性和跨代公平的权利","公民及政治权利","社会、经济及文化权利","集体责任"],"answer":"A","explanation":"第三代权利涵盖自然世界、物种多样性和跨代公平。","reference":"PDF 第 7–8 页"},{"id":"11-单选-10","paper":11,"kind":"单选","number":10,"chapter":2,"stem":"在实务过程模式中，介入工作已实施，社工开始检查服务是否达到预期。这是哪一步？","options":["研究者","教育者","评估服务","提供服务"],"answer":"C","explanation":"第 17 页把评估服务放在提供服务之后、终结之前。","reference":"PDF 第 17 页"},{"id":"11-单选-11","paper":11,"kind":"单选","number":11,"chapter":3,"stem":"社工尊重一名案主的文化背景，与其商讨由他自己作决定的机会。这首先体现哪个核心价值？","options":["最小伤害原则","生命质量原则","能力","人的尊严与价值"],"answer":"D","explanation":"人的尊严与价值强调尊重个人差异并促进负责任的自决。","reference":"PDF 第 19 页"},{"id":"11-单选-12","paper":11,"kind":"单选","number":12,"chapter":4,"stem":"社工帮助案主逐步认识自身优势，并找到能够继续提供支持的人。这更接近哪类目标？","options":["终极目标","直接目标","中间目标","工作契约"],"answer":"C","explanation":"中间目标包括接纳自己、建立适当生活方式与初步支持系统。","reference":"PDF 第 26 页"},{"id":"11-单选-13","paper":11,"kind":"单选","number":13,"chapter":5,"stem":"连续两次活动偏离小组目标，社工审视互动过程，并在下次活动调整环节安排。最直接遵循哪项原则？","options":["真诚接纳成员","适时修正小组过程","按成员能力鼓励参与","借助冲突学习解决方式"],"answer":"B","explanation":"第 35 页要求了解过程，并适时修正从而促进小组目标实现。","reference":"PDF 第 35–36 页"},{"id":"11-单选-14","paper":11,"kind":"单选","number":14,"chapter":6,"stem":"居民在困难中获得邻里关心，从而产生被理解和联结的感受。主要体现哪项功能？","options":["社会化功能","社会参与和互助功能","心理支持与感情功能","社会控制功能"],"answer":"C","explanation":"第 39 页把提供情感联结与支持称为心理支持与感情功能。","reference":"PDF 第 39 页"},{"id":"11-单选-15","paper":11,"kind":"单选","number":15,"chapter":7,"stem":"介入重点是理解案主对经历的主观意义，帮助他重构自己的意义世界。最符合哪种理论？","options":["女权主义理论","激进的人文主义理论","人文主义理论","马克思主义理论"],"answer":"C","explanation":"人文主义理论强调理解服务对象的意义世界及其矛盾，并帮助重构。","reference":"PDF 第 49–50 页"},{"id":"11-单选-16","paper":11,"kind":"单选","number":16,"chapter":8,"stem":"提纲中「婢女模型」是哪一种政策模型的别称？","options":["C：制度性再分配模型","B：工作能力—成绩模型","积极的福利","A：剩余福利模型"],"answer":"B","explanation":"第 57 页把工作能力—成绩模型称为婢女模型，福利在其中服务于经济运行。","reference":"PDF 第 57 页"},{"id":"11-多选-1","paper":11,"kind":"多选","number":1,"chapter":1,"stem":"按提纲整理中国社会工作发展脉络，哪些事件和历史阶段的搭配正确？","options":["传统中国社会—已普遍形成具有专业教育和职业资格的社工队伍","20 世纪上半叶—协和医院设社会服务部","计划经济时期—依托单位提供行政性社会服务","改革开放以来—中国社会工作教育协会成立"],"answer":"BCD","explanation":"前面三项分别属于三段不同历史。传统社会有守望相助和局部福利，提纲明确说尚未形成现代专业社会工作。","reference":"PDF 第 6–7 页"},{"id":"11-多选-2","paper":11,"kind":"多选","number":2,"chapter":2,"stem":"发现现有政策难以回应一群居民的合理需求时，哪些理解符合提纲对助人与秩序关系的讨论？","options":["助人与秩序在一些情境中可能冲突","只有维持所有现状才能维持社会秩序","恰当修改政策可能有利于形成更协调的秩序","社工可以在法律框架内提出修订建议"],"answer":"ACD","explanation":"提纲区分秩序的稳定和动态协调。制度空间内的服务与合理修订制度都有可能促进协调。","reference":"PDF 第 16–17 页"},{"id":"11-多选-3","paper":11,"kind":"多选","number":3,"chapter":3,"stem":"依据提纲的伦理筛查次序，以下哪些前后关系正确？","options":["真诚排在隐私保密之前","保护生命排在差别平等之前","隐私保密排在生命质量之前","自由自主排在最小伤害之前"],"answer":"BD","explanation":"提纲顺序为保护生命、差别平等、自由自主、最小伤害、生命质量、隐私保密、真诚。","reference":"PDF 第 21–23 页"},{"id":"11-多选-4","paper":11,"kind":"多选","number":4,"chapter":4,"stem":"预估中要区分个人资料和环境资料。哪些归类与提纲一致？","options":["服务对象的价值观—个人资料","同伴及学校情境—个人病史资料","过去处理冲突的方式—个人资料","家庭成员间的关系—环境资料"],"answer":"ACD","explanation":"人的应对能力和价值观在个人资料项下，家庭关系与朋辈、社区等在环境资料项下。","reference":"PDF 第 25–26 页"},{"id":"11-多选-5","paper":11,"kind":"多选","number":5,"chapter":5,"stem":"按课程的小组工作实践原则，面对强弱不一的成员，下列哪些做法恰当？","options":["依据不同需要调整活动方案","规定所有人必须独立达到同一难度，才有资格留下","允许成员以适合能力的方式承担任务","让成员参与判断小组进展，定期评价"],"answer":"ACD","explanation":"提纲要求依能力鼓励参与，区别运作方案，与成员一起定期评估。","reference":"PDF 第 35–36 页"},{"id":"11-多选-6","paper":11,"kind":"多选","number":6,"chapter":6,"stem":"区分个人困扰和公共议题时，哪些表述符合提纲？","options":["在同一产业变化下，许多个体相似的遭遇可能指向共同的结构因素","公共议题必须排除个人经验才能研究","个人困扰通常涉及个体及其直接交往环境","社会结构的公共议题要联系更广泛的制度和历史情境"],"answer":"ACD","explanation":"个人处境是分析的起点，也应联系制度和历史来理解任何可能的公共问题。","reference":"PDF 第 39–40 页"},{"id":"11-多选-7","paper":11,"kind":"多选","number":7,"chapter":7,"stem":"根据提纲第 54 页的范式表，哪些“理论—范式”配对正确？","options":["认知理论—功能主义或传统社会工作","女权主义—激进人文主义","标签理论—互动主义或解释范式","增权或倡导理论—传统社会工作"],"answer":"ABC","explanation":"表格将认知、标签、女权分别列入这些范式。增权或倡导在激进结构主义一栏。","reference":"PDF 第 53–54 页"},{"id":"11-多选-8","paper":11,"kind":"多选","number":8,"chapter":8,"stem":"如果某政策把福利视作对经济表现的奖励，按提纲有哪些识别线索？","options":["将福利设施定位为经济体系的配套","按公民权和需要提供普惠服务是这一模型的核心依据","重视工作表现和生产贡献","把家庭和市场先失灵作为这一模型最核心的前置条件"],"answer":"AC","explanation":"前两项与工作能力—成绩模型一致，后二项分别是剩余福利和制度性再分配的特征。","reference":"PDF 第 56–57 页"},{"id":"12-单选-1","paper":12,"kind":"单选","number":1,"chapter":1,"stem":"战后英国以国家责任和社会权利为依据，通过公共部门输送普惠服务。这个史例首先表明什么？","options":["个案方法的发展","专业教育的发展","国家社会工作的发展","职业化的发展"],"answer":"C","explanation":"第 5 页把福利国家中强调国家社会服务责任的形态称为国家社会工作。","reference":"PDF 第 5 页"},{"id":"12-单选-2","paper":12,"kind":"单选","number":2,"chapter":2,"stem":"一名社工通过辅导和后续跟进帮助刑满释放人员重返正常社会生活。按提纲，这最直接属于哪个实务领域？","options":["乡村社区发展","矫治服务","社会救助","职场社会工作"],"answer":"B","explanation":"提纲把对刑满释放人员的服务列为矫治社会工作方式之一。","reference":"PDF 第 12–13 页"},{"id":"12-单选-3","paper":12,"kind":"单选","number":3,"chapter":3,"stem":"团队形成「如何告知参与者并征求意见」的专业行为规则，这最直接属于什么？","options":["不平等原则","伦理准则","平等自由原则","价值判断"],"answer":"B","explanation":"伦理体现为行为准则，回答应当怎样行动。","reference":"PDF 第 18 页"},{"id":"12-单选-4","paper":12,"kind":"单选","number":4,"chapter":4,"stem":"另一家机构发现服务超出自己的范围，正式把案主转到适合的机构。这属于哪一种？","options":["其他机构转介","有关机构要求下接受服务","熟人介绍","主动求助"],"answer":"A","explanation":"由其他机构正式交接属于机构转介。","reference":"PDF 第 24 页"},{"id":"12-单选-5","paper":12,"kind":"单选","number":5,"chapter":5,"stem":"提纲把「影响个人转变」「用集体力量解决问题」「社会控制」列为小组工作的功能。与它们并列的另一项是什么？","options":["关注人的发展的定义","关注人的治疗的定义","关注个人成长和社会进步的定义","小组的再社会化功能"],"answer":"D","explanation":"第 30 页明确将再社会化和题干所列三项一并列为小组工作功能。","reference":"PDF 第 30 页"},{"id":"12-单选-6","paper":12,"kind":"单选","number":6,"chapter":6,"stem":"滕尼斯用哪种理想类型描述由传统亲属、熟人交往和共同习惯维系的关系？","options":["社区的行动意义","共同体（Gemeinschaft）","社区的评价意义","社会（Gesellschaft）"],"answer":"B","explanation":"提纲将传统亲密关系、地缘和血缘归入共同体理想类型。","reference":"PDF 第 37 页"},{"id":"12-单选-7","paper":12,"kind":"单选","number":7,"chapter":7,"stem":"在提纲的心理分析案例里，哪一人格结构依据现实条件协调冲动和规范之间的冲突？","options":["信念或解释（B）","自我","本我","超我"],"answer":"B","explanation":"第 46 页把自我描述为遵循现实原则、协调本我和超我的部分。","reference":"PDF 第 46 页"},{"id":"12-单选-8","paper":12,"kind":"单选","number":8,"chapter":8,"stem":"研究福利制度时，将影响项目运行的公共规则和地方服务条件纳入分析。主要考察哪项构成要素？","options":["外在的制度和环境系统","生活利益或好的生活状态","人力","有组织的社会福利活动"],"answer":"A","explanation":"提纲把外在制度和环境列为福利制度的要素之一。","reference":"PDF 第 56 页"},{"id":"12-单选-9","paper":12,"kind":"单选","number":9,"chapter":1,"stem":"提纲强调个人行使权利的同时，也对身边人和环境负责并建立互助关系。这里突出什么原则？","options":["集体责任","公民及政治权利","社会、经济及文化权利","自然世界、物种多样性和跨代公平的权利"],"answer":"A","explanation":"提纲强调人权与集体责任并存，个人权利的实现和社区互助有关。","reference":"PDF 第 7–8 页"},{"id":"12-单选-10","paper":12,"kind":"单选","number":10,"chapter":2,"stem":"按提纲的巴克角色模型，社工系统调查某类服务如何改进，主要扮演哪个间接服务角色？","options":["评估服务","教育者","提供服务","研究者"],"answer":"D","explanation":"第 14 页把研究者列在巴克模型的间接服务中。","reference":"PDF 第 14 页"},{"id":"12-单选-11","paper":12,"kind":"单选","number":11,"chapter":3,"stem":"一位社工主动找督导补足技能，再在胜任范围内工作。这首先体现哪个核心价值？","options":["能力","生命质量原则","最小伤害原则","人的尊严与价值"],"answer":"A","explanation":"能力要求在胜任范围内工作，并继续提升专业知识和技能。","reference":"PDF 第 20 页"},{"id":"12-单选-12","paper":12,"kind":"单选","number":12,"chapter":4,"stem":"计划希望个案结束以后，案主仍有长期自我促进能力，并能使用稳定的人际支持网络。这属于哪类目标？","options":["直接目标","工作契约","中间目标","终极目标"],"answer":"D","explanation":"终极目标强调可持续的自我力量和深入、稳定的支持网络。","reference":"PDF 第 26 页"},{"id":"12-单选-13","paper":12,"kind":"单选","number":13,"chapter":5,"stem":"成员对分工发生争执，社工引导他们比较协商、轮流等不同做法。最直接遵循哪项原则？","options":["按成员能力鼓励参与","真诚接纳成员","借助冲突学习解决方式","适时修正小组过程"],"answer":"C","explanation":"第 36 页把冲突看作可学习解决方式的机会。","reference":"PDF 第 35–36 页"},{"id":"12-单选-14","paper":12,"kind":"单选","number":14,"chapter":6,"stem":"青少年在社区活动中学习共同规范，逐渐承担群体角色。主要体现哪项功能？","options":["社会控制功能","社会化功能","社会参与和互助功能","心理支持与感情功能"],"answer":"B","explanation":"第 38 页所列社会化功能关注学习文化、规范和角色。","reference":"PDF 第 38 页"},{"id":"12-单选-15","paper":12,"kind":"单选","number":15,"chapter":7,"stem":"把个人意义困扰联系到社会的反人道处境，并以改变案主的意义世界为最终关注点。最符合哪种理论？","options":["女权主义理论","马克思主义理论","激进的人文主义理论","人文主义理论"],"answer":"C","explanation":"提纲指出激进人文主义主张改造秩序，但主要关注个体意义世界的改变。","reference":"PDF 第 50 页"},{"id":"12-单选-16","paper":12,"kind":"单选","number":16,"chapter":8,"stem":"哪个模型把公民权作为价值支撑，并强调通过再分配保障生活、缩小差距？","options":["A：剩余福利模型","B：工作能力—成绩模型","C：制度性再分配模型","积极的福利"],"answer":"C","explanation":"第 57 页写明制度性再分配以公民福利权利为基础，并以再分配促公平和基本生活保障。","reference":"PDF 第 57 页"},{"id":"12-多选-1","paper":12,"kind":"多选","number":1,"chapter":1,"stem":"按提纲解读，哪些说法能准确说明社会工作对环境及使命的理解？","options":["个人福祉和社会福祉是伦理守则里并列的关切","改善人类福祉只需改变案主，环境条件可一概排除","人与环境的互动可涉及社会制度，也可涉及自然地理环境","专业实践可以通过辅导、社区工作或政策分析响应挑战"],"answer":"ACD","explanation":"提纲在全球定义解读中强调人与结构，并在伦理守则中列出对个人和社会福祉的双重关切。","reference":"PDF 第 8–9 页"},{"id":"12-多选-2","paper":12,"kind":"多选","number":2,"chapter":2,"stem":"关于实务基本领域与拓展领域，哪些说法有依据？","options":["各地的社会情况不同，因此基本领域也可能不同","只要划为拓展领域，就能排除社会工作专业方法的使用","拓展领域可以因新的问题出现或原有问题加重而形成","基本领域通常优先回应困难群体的基本生活问题"],"answer":"ACD","explanation":"提纲以问题变化解释实务领域拓展，同时指出各地的基本领域可能有差异。","reference":"PDF 第 10–11 页"},{"id":"12-多选-3","paper":12,"kind":"多选","number":3,"chapter":3,"stem":"下列哪些做法同时支持差别平等原则的两个层面？","options":["因为服务对象资源较少，就降低其服务质量标准","处境相同的申请者适用同等服务标准","所有人只能使用同一线上流程，即使部分人无法访问","对阅读信息有障碍的申请者另提供口头说明"],"answer":"BD","explanation":"差别平等要求平等对待同等情形，也鼓励因实际需求提供个别化支持，追求实质平等。","reference":"PDF 第 21–22 页"},{"id":"12-多选-4","paper":12,"kind":"多选","number":4,"chapter":4,"stem":"按提纲，即使既定目标尚未完全实现，以下哪些情形也可能导致结案？","options":["社会工作者或服务对象身份发生变化","有客观原因致目标无法实现","服务对象不愿继续接受服务","只要社工在初次接案时完成角色介绍"],"answer":"ABC","explanation":"提纲把不愿继续、有关身份变化和客观上不能实现目标都列为结案类型。初次说明角色属于接案工作。","reference":"PDF 第 28 页"},{"id":"12-多选-5","paper":12,"kind":"多选","number":5,"chapter":5,"stem":"按照提纲五阶段，下列哪些配对合理？","options":["成员刚进入小组、保持观望—前属期","关系更开放，出现类似手足间的竞争并开始思考共同目标—亲密期","实现小组目标后因分开而焦虑并转向后续资源—权力和控制期","能接纳差异、互相支持并推进较复杂方案—分辨期"],"answer":"ABD","explanation":"第四项实际描述分离期。权力和控制期主要探寻角色、地位和成员间的影响力。","reference":"PDF 第 34–35 页"},{"id":"12-多选-6","paper":12,"kind":"多选","number":6,"chapter":6,"stem":"社区有两项任务，一项要科学比较站点布局，另一项要协助照护者与邻里网络合作。哪些做法与提纲一致？","options":["应依问题与目标选择并组合适用的模式元素","照护任务可结合社区照顾中的正式与非正式支持","站点布局可采用社会策划的理性分析","同一个社区的项目只能使用一种模式，不可结合"],"answer":"ABC","explanation":"提纲对两种模式给出不同侧重，也明确指出不同模式可以灵活交融。","reference":"PDF 第 42–44 页"},{"id":"12-多选-7","paper":12,"kind":"多选","number":7,"chapter":7,"stem":"关于人文主义、激进人文主义和马克思主义理论的比较，哪些说法符合提纲？","options":["一般人文主义重在理解和重构个体的意义世界","马克思主义理论较关注社会结构改变","三种理论都把认知错误当作社会问题的唯一原因","激进人文主义注意不公正的社会情境如何影响意义世界"],"answer":"ABD","explanation":"提纲区分理解个体的意义世界、关注结构压迫下的意义世界，以及更侧重改变社会结构等不同着眼点。","reference":"PDF 第 50–51 页"},{"id":"12-多选-8","paper":12,"kind":"多选","number":8,"chapter":8,"stem":"比较提纲里的三个福利政策模型，哪些政策变化体现从剩余福利向制度性再分配的方向移动？","options":["福利可得性更重视公民权利与实际需要","把临时补缺改为政府承担常设的基本保障责任","维持只在家庭和市场失灵时短期介入为唯一规则","新增收入再分配机制以改善生活水平与公平"],"answer":"ABD","explanation":"制度性再分配强调国家的首要责任、普惠服务与收入再分配。临时补缺仍是剩余福利逻辑。","reference":"PDF 第 56–57 页"}];
+const byId = new Map(bank.map(q => [q.id, q]));
+const letters = 'ABCD';
+const courseId = "social";
+const chapters = ["历史与使命","实践领域与角色功能","价值与伦理","个案工作","小组工作","社区工作","社会工作理论","社会福利制度"];
+const paperNames = ["全部套卷","第一套","第二套","第三套","第四套","第五套","第六套","第七套","第八套","第九套","第十套","第十一套","第十二套"];
+const $ = id => document.getElementById(id);
+const key = "course-practice-share:social-work-foundations-v1";
+let state = {paper:1, chapter:0, kind:'all', positions:{}, attempts:{}, wrong:{}, saved:{}, order:[]};
+try {
+  const stored = JSON.parse(localStorage.getItem(key));
+  if (stored) Object.assign(state, stored);
+} catch {
+  $('storage-status').textContent = '本机存储不可用';
+}
+function persistState() {
+  try {
+    localStorage.setItem(key, JSON.stringify(state));
+  } catch {
+    $('storage-status').textContent = '本机存储不可用';
+  }
+}
+
+function persist() { recordChanges(); persistState(); }
+
+let mode = 'practice';
+let collection = [];
+let currentId;
+let selection = '';
+let showSummary = false;
+let scope = [];
+const positionKey = () => mode === 'practice' ? [mode, state.paper, state.kind, state.chapter].join('/') : [mode, state.kind, state.chapter].join('/');
+const attemptKey = q => mode === 'practice' ? q.id : mode + '/' + q.id;
+const result = q => state.attempts[attemptKey(q)];
+const current = () => byId.get(currentId);
+const status = q => !result(q) ? '' : result(q) === q.answer ? 'good' : 'bad';
+
+function rebuild(preferred = state.positions[positionKey()]) {
+  const source = mode === 'practice' ? bank : collection;
+  scope = source.filter(q => (mode !== 'practice' || !state.paper || q.paper === state.paper)
+      && (state.kind === 'all' || q.kind === state.kind)
+      && (!state.chapter || q.chapter === state.chapter));
+  if (state.order.length) {
+    const order = new Map(state.order.map((id, index) => [id, index]));
+    scope.sort((a,b) => order.get(a.id) - order.get(b.id));
+  }
+  const target = scope.find(q => q.id === preferred) || scope.find(q => !result(q)) || scope[0];
+  go(target?.id);
+}
+
+function go(id, focus = false) {
+  showSummary = false;
+  currentId = id;
+  selection = '';
+  if (id) state.positions[positionKey()] = id;
+  persist();
+  render();
+  if (focus && id) $('stem').focus();
+}
+
+function enter(nextMode) {
+  if (mode === nextMode) return;
+  mode = nextMode;
+  if (mode !== 'practice') {
+    collection = bank.filter(q => state[mode][q.id]);
+  }
+  rebuild();
+}
+
+function render() {
+  for (const button of $('modes').children) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    const count = modeName => Object.keys(state[modeName]).length;
+    button.textContent = {practice:'套卷练习', wrong:'错题本 ' + count('wrong'), saved:'收藏 ' + count('saved')}[button.dataset.mode];
+  }
+  $('papers').hidden = mode !== 'practice';
+  for (const button of $('papers').children) button.setAttribute('aria-pressed', Number(button.dataset.paper) === state.paper);
+  $('kind').value = state.kind;
+  $('chapter').value = String(state.chapter);
+  $('shuffle').setAttribute('aria-pressed', Boolean(state.order.length));
+  const q = current();
+  $('empty').hidden = Boolean(q);
+  $('question').hidden = !q || showSummary;
+  $('summary').hidden = !showSummary;
+  $('keyboard').hidden = !q || showSummary;
+  $('side').hidden = !q;
+  if (!q) {
+    $('empty-title').textContent = mode === 'wrong' ? '暂无待复习错题' : mode === 'saved' ? '暂无收藏题目' : '没有符合条件的题目';
+    $('empty-text').textContent = state.kind !== 'all' || state.chapter ? '可切换题型或考点查看其他题目。' : mode === 'wrong' ? '答错的题目会自动收录，复习答对后移出。' : '练习时点击「收藏」，即可在这里回看。';
+    return;
+  }
+  const index = scope.indexOf(q);
+  const answered = scope.filter(result).length;
+  const right = scope.filter(item => status(item) === 'good').length;
+  const percent = Math.round(answered * 100 / scope.length);
+  $('position').textContent = `第 ${index + 1} / ${scope.length} 题`;
+  document.querySelector('.bar').setAttribute('aria-valuenow', percent);
+  document.querySelector('.bar span').style.width = percent + '%';
+  $('progress').textContent = `已答 ${answered} / ${scope.length}`;
+  $('accuracy').textContent = answered ? `正确率 ${Math.round(right * 100 / answered)}%` : '正确率 —';
+  $('reset').disabled = !answered;
+  renderMap();
+  if (showSummary) {
+    $('summary-text').textContent = `共答 ${answered} 题，答对 ${right} 题，答错 ${answered - right} 题。`;
+    return;
+  }
+  $('type').textContent = q.kind === '单选' ? '单项选择' : '多项选择';
+  $('origin').textContent = `${paperNames[q.paper]} · 第 ${q.number} 题${q.chapter ? ' · ' + chapters[q.chapter - 1] : ''}`;
+  $('stem').textContent = q.stem;
+  $('hint').textContent = q.kind === '单选' ? '请选择一个答案' : '请选择所有正确选项，全部选对才得分';
+  const saved = Boolean(state.saved[q.id]);
+  $('favorite').textContent = saved ? '★ 已收藏' : '☆ 收藏';
+  $('favorite').setAttribute('aria-pressed', saved);
+  $('prev').disabled = index === 0;
+  $('next').disabled = index === scope.length - 1 && !result(q) && answered + 1 === scope.length;
+  $('next').textContent = index === scope.length - 1
+    ? answered === scope.length ? '查看结果' : '去未答题'
+    : '下一题';
+  renderOptions();
+}
+
+function renderMap() {
+  const maps = $('maps');
+  const scroll = maps.querySelector('.long')?.scrollTop || 0;
+  maps.replaceChildren();
+  const paperGrid = mode === 'practice' && state.paper && !state.order.length;
+  const groups = paperGrid ? ['单选','多选'].map(kind => [kind, scope.filter(q => q.kind === kind)]) : [['',scope]];
+  for (const [label, list] of groups) {
+    if (!list.length) continue;
+    const heading = document.createElement('h3');
+    heading.className = 'map-label';
+    heading.textContent = label === '单选' ? '单项选择' : label;
+    if (label) maps.append(heading);
+    const grid = document.createElement('div');
+    grid.className = list.length > 40 ? 'map long' : 'map';
+    for (const [index, q] of list.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.id = q.id;
+      button.textContent = paperGrid ? q.number : index + 1;
+      button.className = status(q);
+      button.setAttribute('aria-current', q.id === currentId);
+      button.setAttribute('aria-label', `${paperNames[q.paper]}${q.kind}第${q.number}题，${status(q) === 'good' ? '答对' : status(q) === 'bad' ? '答错' : '未作答'}`);
+      grid.append(button);
+    }
+    maps.append(grid);
+    grid.scrollTop = scroll;
+    const active = grid.querySelector('[aria-current=true]');
+    if (active && grid.classList.contains('long')) {
+      const bounds = grid.getBoundingClientRect();
+      const item = active.getBoundingClientRect();
+      if (item.bottom > bounds.bottom) grid.scrollTop += item.bottom - bounds.bottom + 3;
+      if (item.top < bounds.top) grid.scrollTop -= bounds.top - item.top + 3;
+    }
+  }
+}
+
+function renderOptions(focusLetter) {
+  const q = current();
+  const submitted = result(q);
+  const options = $('options');
+  if (options.dataset.question !== q.id) {
+    options.dataset.question = q.id;
+    options.replaceChildren();
+    for (const [index, value] of q.options.entries()) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'option';
+      button.dataset.letter = letters[index];
+      const label = document.createElement('span');
+      label.className = 'letter';
+      label.textContent = letters[index];
+      const text = document.createElement('span');
+      text.textContent = value;
+      button.append(label, text);
+      options.append(button);
+    }
+  }
+  for (const button of options.children) {
+    const letter = button.dataset.letter;
+    const chosen = (submitted || selection).includes(letter);
+    button.setAttribute('aria-pressed', chosen);
+    button.setAttribute('aria-disabled', Boolean(submitted));
+    button.classList.toggle('good', Boolean(submitted && q.answer.includes(letter)));
+    button.classList.toggle('bad', Boolean(submitted && chosen && !q.answer.includes(letter)));
+  }
+  const feedback = $('feedback');
+  feedback.hidden = !submitted;
+  feedback.classList.toggle('wrong', Boolean(submitted && submitted !== q.answer));
+  $('verdict').textContent = !submitted ? '' : submitted === q.answer ? '回答正确' : '回答错误';
+  $('answer').textContent = submitted ? `参考答案 ${[...q.answer].join('、')}${submitted !== q.answer ? '　你的答案 ' + [...submitted].join('、') : ''}` : '';
+  $('reason').textContent = submitted ? q.explanation : '';
+  $('reference').textContent = submitted ? q.reference : '';
+  $('submit').hidden = Boolean(submitted);
+  $('submit').disabled = !selection;
+  $('retry').hidden = !submitted;
+  if (focusLetter) options.querySelector(`[data-letter="${focusLetter}"]`).focus();
+}
+
+function choose(letter) {
+  const q = current();
+  if (!q || showSummary || result(q)) return;
+  if (q.kind === '单选') selection = letter;
+  else selection = selection.includes(letter) ? selection.replace(letter, '') : [...selection, letter].sort().join('');
+  renderOptions(letter);
+}
+
+function submit() {
+  const q = current();
+  if (!q || showSummary || !selection || result(q)) return;
+  state.attempts[attemptKey(q)] = selection;
+  if (selection === q.answer) delete state.wrong[q.id];
+  else state.wrong[q.id] = true;
+  persist();
+  render();
+  $('next').focus();
+}
+
+function nextQuestion() {
+  const index = scope.indexOf(current());
+  const next = scope[index + 1] || scope.find(q => !result(q));
+  if (next && next.id !== currentId) go(next.id, true);
+  else if (!next) {
+    showSummary = true;
+    render();
+    $('review').focus();
+  }
+}
+
+for (const [index, label] of paperNames.entries()) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.dataset.paper = index;
+  $('papers').append(button);
+}
+$('papers').addEventListener('click', event => {
+  const button = event.target.closest('button[data-paper]');
+  if (!button || Number(button.dataset.paper) === state.paper) return;
+  state.paper = Number(button.dataset.paper);
+  rebuild();
+});
+$('modes').addEventListener('click', event => {
+  const button = event.target.closest('button[data-mode]');
+  if (button) enter(button.dataset.mode);
+});
+$('kind').addEventListener('change', event => {
+  state.kind = event.target.value;
+  rebuild();
+});
+for (const [index, label] of chapters.entries()) {
+  $('chapter').add(new Option(label, index + 1));
+}
+$('chapter').addEventListener('change', event => {
+  state.chapter = Number(event.target.value);
+  rebuild();
+});
+$('shuffle').addEventListener('click', () => {
+  if (state.order.length) state.order = [];
+  else {
+    state.order = bank.map(q => q.id);
+    for (let last = state.order.length - 1; last > 0; last--) {
+      const other = Math.floor(Math.random() * (last + 1));
+      [state.order[last], state.order[other]] = [state.order[other], state.order[last]];
+    }
+  }
+  rebuild(currentId);
+});
+$('favorite').addEventListener('click', () => {
+  if (state.saved[currentId]) delete state.saved[currentId];
+  else state.saved[currentId] = true;
+  persist();
+  render();
+});
+$('options').addEventListener('click', event => {
+  const button = event.target.closest('button[data-letter]');
+  if (button) choose(button.dataset.letter);
+});
+$('maps').addEventListener('click', event => {
+  const button = event.target.closest('button[data-id]');
+  if (button) go(button.dataset.id, true);
+});
+$('prev').addEventListener('click', () => go(scope[scope.indexOf(current()) - 1].id, true));
+$('next').addEventListener('click', nextQuestion);
+$('submit').addEventListener('click', submit);
+$('retry').addEventListener('click', () => {
+  delete state.attempts[attemptKey(current())];
+  go(currentId, true);
+});
+$('review').addEventListener('click', () => go(scope[0].id, true));
+$('review-wrong').addEventListener('click', () => {
+  if (mode === 'wrong') {
+    collection = bank.filter(q => state.wrong[q.id]);
+    rebuild();
+  } else enter('wrong');
+});
+document.querySelector('[data-back]').addEventListener('click', () => enter('practice'));
+$('reset').addEventListener('click', () => {
+  const dialog = $('reset-dialog');
+  dialog.returnValue = 'cancel';
+  dialog.showModal();
+});
+$('reset-dialog').addEventListener('close', event => {
+  if (event.target.returnValue !== 'reset') return;
+  for (const q of scope) delete state.attempts[attemptKey(q)];
+  go(scope[0].id, true);
+});
+document.addEventListener('keydown', event => {
+  if ($('reset-dialog').open || !current() || showSummary || event.altKey || event.ctrlKey || event.metaKey || event.target.matches('select,input,textarea')) return;
+  if (/^[1-4]$/.test(event.key)) {
+    event.preventDefault();
+    choose(letters[Number(event.key) - 1]);
+  }
+  if (event.key === 'Enter' && (!event.target.closest('button') || event.target.closest('#options'))) {
+    event.preventDefault();
+    if (result(current())) nextQuestion();
+    else if (selection) submit();
+    else if (event.target.closest('.option')) choose(event.target.closest('.option').dataset.letter);
+  }
+});
+const progressKey = key + ':history-v2';
+const sessionKey = 'course-practice-share:shared-link-v1';
+const remoteURL = 'https://course-practice-share-sync.autumnzebu.chatgpt.site/v1/progress/' + courseId;
+const homeURL = 'https://rosngagsud.github.io/course-practice-share/';
+const keyPattern = /^[A-Za-z0-9_-]{43}$/;
+const knownRemote = new Set();
+let remoteCursor = 0;
+const fields = ['attempts', 'wrong', 'saved'];
+let journal = new Map();
+let tracked = Object.fromEntries(fields.map(field => [field, {...state[field]}]));
+let lastTime = 0;
+let syncKey = '';
+let synced = false;
+let busy = false;
+let syncTimer;
+let errorMessage = '';
+let canStore = true;
+const legacyId = (field, question, value) => 'legacy:' + [field, question, value].join(':');
+
+function validEvent(event) {
+  if (!event || typeof event.id !== 'string' || event.id.length > 180 ||
+      !fields.includes(event.field) || !Number.isSafeInteger(event.time) ||
+      event.time < 0 || typeof event.question !== 'string') return false;
+  const q = byId.get(event.question.replace(/^(wrong|saved)\//, ''));
+  if (!q || !/^(?:(?:wrong|saved)\/)?[\d\u4e00-\u9fff-]+$/.test(event.question)) return false;
+  if (event.field === 'attempts') {
+    return event.value === null || (typeof event.value === 'string' &&
+      /^(?=.)A?B?C?D?$/.test(event.value) &&
+      (q.kind !== '单选' || event.value.length === 1));
+  }
+  return event.question === q.id && (event.value === true || event.value === null);
+}
+
+function addEvents(events) {
+  if (!Array.isArray(events)) throw new Error('记录格式不正确');
+  for (const event of events) {
+    if (!validEvent(event) || journal.has(event.id)) continue;
+    journal.set(event.id, event);
+    lastTime = Math.max(lastTime, event.time);
+  }
+}
+
+function fromLegacy(legacy) {
+  const events = [];
+  for (const field of fields) {
+    for (const [question, value] of Object.entries(legacy?.[field] || {})) {
+      events.push({id:legacyId(field, question, value), time:0, field, question, value});
+    }
+  }
+  return events;
+}
+
+function compareEvents(a, b) {
+  return a.time - b.time || (a.id > b.id ? 1 : a.id < b.id ? -1 : 0);
+}
+
+function restoreLatest() {
+  const latest = new Map();
+  for (const event of journal.values()) {
+    const index = event.field + '/' + event.question;
+    const old = latest.get(index);
+    if (!old || compareEvents(event, old) > 0) latest.set(index, event);
+  }
+  for (const field of fields) state[field] = {};
+  for (const {field, question, value} of latest.values()) {
+    if (value !== null) state[field][question] = value;
+  }
+  tracked = Object.fromEntries(fields.map(field => [field, {...state[field]}]));
+}
+
+function importStored() {
+  const stored = localStorage.getItem(progressKey);
+  if (stored) addEvents(JSON.parse(stored).events);
+}
+
+function initProgress() {
+  try {
+    const stored = localStorage.getItem(progressKey);
+    if (stored) addEvents(JSON.parse(stored).events);
+    else addEvents(fromLegacy(state));
+  } catch {
+    addEvents(fromLegacy(state));
+  }
+  if (location.protocol === 'https:' && location.origin === new URL(homeURL).origin) {
+    const fragmentKey = new URLSearchParams(location.hash.slice(1)).get('sync') || '';
+    let savedKey = '';
+    try { savedKey = sessionStorage.getItem(sessionKey) || ''; } catch {}
+    syncKey = keyPattern.test(fragmentKey) ? fragmentKey : keyPattern.test(savedKey) ? savedKey : '';
+    if (syncKey) {
+      try { sessionStorage.setItem(sessionKey, syncKey); } catch {}
+      const backlink = document.querySelector('.brand a');
+      if (backlink) backlink.href = homeURL + '#sync=' + syncKey;
+    }
+  }
+  restoreLatest();
+}
+
+function writeHistory() {
+  try {
+    localStorage.setItem(progressKey, JSON.stringify({version:2, course:courseId, events:[...journal.values()]}));
+  } catch {
+    canStore = false;
+  }
+}
+
+function recordChanges() {
+  try { importStored(); } catch {}
+  let changed = false;
+  for (const field of fields) {
+    const old = tracked[field];
+    const current = state[field];
+    for (const question of new Set([...Object.keys(old), ...Object.keys(current)])) {
+      const value = current[question] ?? null;
+      if ((old[question] ?? null) === value) continue;
+      const time = Math.max(Date.now(), lastTime + 1);
+      const random = [...crypto.getRandomValues(new Uint32Array(4))].map(num => num.toString(16)).join('-');
+      addEvents([{id:random, time, field, question, value}]);
+      changed = true;
+    }
+  }
+  restoreLatest();
+  if (changed) { synced = false; scheduleSync(650); }
+  writeHistory();
+  updateProgressUI();
+}
+
+function updateProgressUI() {
+  const history = [...journal.values()].filter(event => event.field === 'attempts' && event.value !== null).length;
+  $('history-count').textContent = '已留存 ' + history + ' 条作答';
+  $('storage-status').textContent = canStore ? '记录保存在本机' : '本机存储不可用，可立即导出';
+  $('progress-status').textContent = errorMessage || (busy ? '正在同步…' :
+    !syncKey ? '本机模式' : synced ? '已同步' : '待同步');
+  $('sync-now').hidden = !syncKey;
+  $('copy-sync-link').hidden = !syncKey;
+  $('online-instructions').textContent = syncKey
+    ? '打开同一个专属入口，就能在其他设备接着刷。'
+    : '打开你的专属入口，即可自动同步。';
+  if ($('history-details').open) renderHistory();
+}
+
+function renderHistory() {
+  const recent = [...journal.values()]
+    .filter(event => event.field === 'attempts' && event.value !== null)
+    .sort((a, b) => compareEvents(b, a))
+    .slice(0, 30);
+  $('history-list').replaceChildren();
+  for (const event of recent) {
+    const q = byId.get(event.question.split('/').at(-1));
+    const row = document.createElement('li');
+    row.textContent = [event.time ? new Date(event.time).toLocaleString('zh-CN') : '原版记录',
+      paperNames[q.paper], q.kind + '第 ' + q.number + ' 题',
+      '作答 ' + event.value, event.value === q.answer ? '答对' : '答错'].join(' · ');
+    $('history-list').append(row);
+  }
+}
+
+$('history-details').addEventListener('toggle', () => {
+  if ($('history-details').open) renderHistory();
+});
+
+function scheduleSync(delay) {
+  if (!syncKey) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(syncProgress, delay);
+}
+
+async function requestProgress(method, path = '', body) {
+  return fetch(remoteURL + path, {
+    method,
+    headers:{'X-Practice-Key':syncKey, ...(body ? {'Content-Type':'application/json'} : {})},
+    body:body ? JSON.stringify(body) : undefined,
+    cache:'no-store',
+    referrerPolicy:'no-referrer',
+    signal:AbortSignal.timeout(15000)
+  });
+}
+
+async function readServerProgress() {
+  for (;;) {
+    const response = await requestProgress('GET', '?papers=12&after=' + remoteCursor);
+    if (!response.ok) throw new Error(response.status === 401
+      ? '这个同步链接无法使用，记录仍在本机。' : '暂时没能读取云端记录，稍后会重试。');
+    const batch = await response.json();
+    if (!Number.isSafeInteger(batch.cursor) || batch.cursor < remoteCursor ||
+        (batch.more && batch.cursor === remoteCursor) || !Array.isArray(batch.events) ||
+        batch.events.some(event => !validEvent(event))) {
+      throw new Error('云端记录格式异常，当前作答已保留。');
+    }
+    addEvents(batch.events);
+    for (const event of batch.events) knownRemote.add(event.id);
+    remoteCursor = batch.cursor;
+    if (!batch.more) return;
+  }
+}
+
+async function syncProgress() {
+  if (!syncKey || busy) return false;
+  busy = true;
+  errorMessage = '';
+  updateProgressUI();
+  const initialId = currentId;
+  const hadAttempts = Object.keys(state.attempts).length > 0;
+  try {
+    await readServerProgress();
+    try { importStored(); } catch {}
+    restoreLatest();
+    writeHistory();
+    persistState();
+    if (!current() && mode !== 'practice') {
+      collection = bank.filter(q => state[mode][q.id]);
+      rebuild();
+    } else if (current() && !hadAttempts && !selection && !showSummary && currentId === initialId && result(current())) {
+      const unanswered = scope.find(question => !result(question));
+      if (unanswered) go(unanswered.id);
+      else render();
+    } else {
+      render();
+    }
+    const pending = [...journal.values()].filter(event => !knownRemote.has(event.id));
+    for (let start = 0; start < pending.length; start += 100) {
+      const events = pending.slice(start, start + 100);
+      const response = await requestProgress('POST', '', {events});
+      if (!response.ok) throw new Error('暂时没能同步新作答，记录仍在本机。');
+      const saved = await response.json();
+      if (!Array.isArray(saved.accepted) || events.some(event => !saved.accepted.includes(event.id))) {
+        throw new Error('云端未确认收到记录，稍后会重试。');
+      }
+      for (const event of events) knownRemote.add(event.id);
+    }
+    synced = [...journal.keys()].every(id => knownRemote.has(id));
+    if (!synced) scheduleSync(100);
+    return true;
+  } catch (error) {
+    synced = false;
+    errorMessage = error instanceof TypeError || error.name === 'TimeoutError'
+      ? '暂时没有连上同步服务，记录仍在本机。' : error.message;
+    return false;
+  } finally {
+    busy = false;
+    updateProgressUI();
+  }
+}
+
+$('progress-tools').addEventListener('click', () => {
+  updateProgressUI();
+  $('progress-dialog').showModal();
+});
+$('close-progress').addEventListener('click', () => $('progress-dialog').close());
+$('export-progress').addEventListener('click', () => {
+  const payload = {version:2, course:courseId, events:[...journal.values()], state};
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)], {type:'application/json'}));
+  link.download = courseId + '-progress-' + new Date().toISOString().slice(0,10) + '.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+});
+$('import-progress').addEventListener('click', () => $('progress-file').click());
+$('progress-file').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try {
+    const payload = JSON.parse(await file.text());
+    if (payload.version === 2 && payload.course === courseId) addEvents(payload.events);
+    else if (payload[key]?.attempts) addEvents(fromLegacy(payload[key]));
+    else if (payload.attempts) addEvents(fromLegacy(payload));
+    else throw new Error('该备份没有本课程的记录');
+    restoreLatest();
+    persist();
+    render();
+    errorMessage = '已合并备份，既有作答仍然留存。';
+    scheduleSync(500);
+  } catch (error) {
+    errorMessage = '导入失败。' + error.message;
+  } finally {
+    event.target.value = '';
+    updateProgressUI();
+  }
+});
+$('sync-now').addEventListener('click', () => syncProgress());
+$('copy-sync-link').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(homeURL + '#sync=' + syncKey);
+    errorMessage = '已复制专属入口。';
+  } catch {
+    errorMessage = '可从浏览器地址栏复制专属入口。';
+  }
+  updateProgressUI();
+});
+window.addEventListener('pagehide', () => {
+  if (!syncKey) return;
+  const events = [...journal.values()].filter(event => !knownRemote.has(event.id)).slice(0, 100);
+  if (!events.length) return;
+  fetch(remoteURL, {
+    method:'POST',
+    headers:{'Content-Type':'application/json', 'X-Practice-Key':syncKey},
+    body:JSON.stringify({events}),
+    referrerPolicy:'no-referrer',
+    keepalive:true,
+  }).catch(() => {});
+});
+$('online-settings').hidden = location.protocol !== 'https:';
+window.addEventListener('online', () => scheduleSync(50));
+window.addEventListener('focus', () => scheduleSync(50));
+window.addEventListener('storage', event => {
+  if (event.key !== progressKey || !event.newValue) return;
+  try {
+    addEvents(JSON.parse(event.newValue).events);
+    restoreLatest();
+    render();
+  } catch {}
+});
+setInterval(() => { if (!document.hidden) scheduleSync(50); }, 60000);
+initProgress();
+scheduleSync(50);
+const requestedPaper = new URLSearchParams(location.search).get("paper");
+if (requestedPaper && /^[1-9]\d?$/.test(requestedPaper) && Number(requestedPaper) < paperNames.length) {
+  state.paper = Number(requestedPaper);
+  state.kind = "all";
+  state.chapter = 0;
+}
+
+rebuild();
+</script>
+</body>
+</html>
